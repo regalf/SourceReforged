@@ -22,7 +22,8 @@ repository; from now on this repository is the canonical public home of the
 
 ## Applying a patch
 
-You need the PrivateDiff tool (`privatediff.py`):
+You need the PrivateDiff tool (`privatediff.py`) from
+https://github.com/regalf/PrivateDiff (public, tool-only repository):
 
 ```sh
 # Dry check against a pristine tree (no changes are written):
