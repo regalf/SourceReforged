@@ -49,6 +49,26 @@ The check verifies every stored hash against the pristine tree before
 anything is modified, so a patch either applies cleanly to the exact
 baseline it was made from, or not at all.
 
+### Quick apply (all patches, in order)
+
+The rounds above are cumulative: `apply_patches.py` in this repository
+applies them in order to a pristine tree. Any new file a round introduces
+— including `CMakeLists.txt` build files — is part of the `.pdiff` itself,
+so applying the patches creates those files in your tree; there is
+nothing separate to copy.
+
+```sh
+git clone https://github.com/regalf/PrivateDiff
+python apply_patches.py --tree <pristine-tree> --tool ./PrivateDiff
+# verify only, write nothing:
+python apply_patches.py --tree <pristine-tree> --tool ./PrivateDiff --check-only
+```
+
+`<pristine-tree>` is the tree root (the directory containing `src_main/`),
+starting from the first round's baseline. The script verifies each
+`.pdiff` file's SHA-256 against the table above, then checks and applies
+it before moving to the next round, stopping at the first failure.
+
 ## Repository layout rules
 
 - The engine tree itself is **not** in this repository and must never be
