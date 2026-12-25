@@ -1,0 +1,67 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/tier2/CMakeLists.txt lines=64
++cmake_minimum_required(VERSION 3.20)
++project(tier2 CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(tier2 STATIC
++    beamsegdraw.cpp
++    defaultfilesystem.cpp
++    dmconnect.cpp
++    fileutils.cpp
++    keybindings.cpp
++    ../public/map_utils.cpp
++    ../public/materialsystem/MaterialSystemUtil.cpp
++    meshutils.cpp
++    p4helpers.cpp
++    renderutils.cpp
++    riff.cpp
++    soundutils.cpp
++    tier2.cpp
++    util_init.cpp
++    utlstreambuffer.cpp
++    vconfig.cpp
++)
++
++target_include_directories(tier2 PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++    ../public/tier2
++)
++
++target_compile_definitions(tier2 PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(tier2 PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET tier2 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++set_target_properties(tier2 PROPERTIES
++    OUTPUT_NAME tier2
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++)
+@end
