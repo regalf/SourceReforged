@@ -1,0 +1,2 @@
+# Keep .pdiff files byte-identical: their SHA-256 hashes are published in README.md.
+*.pdiff -text

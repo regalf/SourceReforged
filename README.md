@@ -1,0 +1,47 @@
+# SourceReforged
+
+Public patch collection for a long-term modernization of the 2007 Source
+Engine (Half-Life 2 / Episode One era) tree.
+
+This repository contains only **`.pdiff` files**: hash-based patches produced
+with the PrivateDiff tool. A `.pdiff` never contains removed or context lines
+from the original sources — it stores SHA-256 hashes of the pristine segments
+plus the newly added lines only. That makes the patches safe to share and
+publish here, while the original tree itself stays private.
+
+## Patches
+
+| File | Baseline | Target | SHA-256 | Contents |
+| --- | --- | --- | --- | --- |
+| `patches/legacy-fix1.pdiff` | `93f9d2c` | `42413ab` | `32f708fb78327d908d0b233ac905eb91e71567d6486f636e5dce452b5446a23d` | Legacy build fixes: x360 stub headers, `soundsystem` mss32.lib removal, `shaderapidx10` dx10sdk lib path |
+| `patches/vs2022-support1.pdiff` | `36676fc` | `186264d` | `92f25ad79a11d0ebf5d4464206b7b19361d16303ed6dad7c06b774f199f56b3e` | VS2022 support layer: per-module CMake for tier0/tier1/mathlib/vstdlib and MSVC 14.44 source fixes |
+
+The first two rounds are also published as release assets on the PrivateDiff
+repository; from now on this repository is the canonical public home of the
+`.pdiff` files.
+
+## Applying a patch
+
+You need the PrivateDiff tool (`privatediff.py`):
+
+```sh
+# Dry check against a pristine tree (no changes are written):
+python privatediff.py check <patch.pdiff> <pristine-tree>
+
+# Apply:
+python privatediff.py apply <patch.pdiff> <target-tree>
+```
+
+The check verifies every stored hash against the pristine tree before
+anything is modified, so a patch either applies cleanly to the exact
+baseline it was made from, or not at all.
+
+## Repository layout rules
+
+- The engine tree itself is **not** in this repository and must never be
+  committed here.
+- Normal unified diffs (`.patch`) must never be committed here either: they
+  would expose original removed/context lines. Only hash-based `.pdiff`
+  files belong in `patches/`.
+- New rounds are added as `patches/<name>.pdiff` and listed in the table
+  above with baseline/target commits and the file SHA-256.

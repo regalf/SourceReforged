@@ -1,0 +1,48 @@
+PRIVATEDIFF/1 sha256
+@file src_main/materialsystem/shaderapidx9/shaderapidx10.vpc
+@hunk at=151 del=3 sha256=aa3e8ab0ac99c0283d4bd9bac2e5376fa35712268d620b336ee7b3eb396f4a99 prev=70a63889decd52e077c6a1b4f11f382d2c27a481cdff0f95ced293a4e572556f next=70a63889decd52e077c6a1b4f11f382d2c27a481cdff0f95ced293a4e572556f csha256=e431ae54d11ce0226e7ae149049939c5732a0ff34c4c73ce8652415bdc857c0b cprev=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++		$File	"$SRCDIR\dx10sdk\lib\d3d9.lib" 
++		$File	"$SRCDIR\dx10sdk\lib\d3d10.lib" 
++		$File	"$SRCDIR\dx10sdk\lib\dxgi.lib" 
+@hunk at=155 del=2 sha256=b4763f01f195ddd390e44193f80607485d21a7629b8da79e38920bc04751e816 prev=70a63889decd52e077c6a1b4f11f382d2c27a481cdff0f95ced293a4e572556f next=e91c84b2697719022e218f79744f69d24c97441d41a2166f980d6ff460b48ca5 csha256=96a24e4928cdb1589fa4caa55fb17a7e844455a81bea63839d2e7b9b72d90308 cprev=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b cnext=89bc7511b22b538df142833751d4a03741bb28393b43f19f8d66d491daf52d9e
++		$File	"$SRCDIR\dx10sdk\lib\d3dx10.lib"	\
++				"$SRCDIR\dx10sdk\lib\d3dx9.lib"
+@hunk at=164 del=2 sha256=3fe22d5f1a1e4bcad92baa0eb63e864f36c92a5d4d38140bd85a5e278524b7f1 prev=70a63889decd52e077c6a1b4f11f382d2c27a481cdff0f95ced293a4e572556f next=e91c84b2697719022e218f79744f69d24c97441d41a2166f980d6ff460b48ca5 csha256=07ffa2ff3a090e052500cdd9d77aae067f77e91b101fe27c08c546aac85bbcb8 cprev=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b cnext=89bc7511b22b538df142833751d4a03741bb28393b43f19f8d66d491daf52d9e
++		$File	"$SRCDIR\dx10sdk\lib\d3dx10d.lib"	\
++				"$SRCDIR\dx10sdk\lib\d3dx9d.lib"
+@file src_main/soundsystem/soundsystem.vpc
+@hunk at=60 del=1 sha256=67c6cbc8e98e80d63ee5b0473a0ecfb83c2b069d6683f145ae08a7c97caf5711 prev=9523493e6d1964ad31d5f9bd59a90a5bec432c76b301a236fc4ef922a7105436 next=045c093f270e3447051a4de548990b784370256fdd82bdbf7a8cace34934c76b csha256=041015201bec38bf474367e60e6918d555d73bdac7170b50cfb0bd2aca000b19 cprev=0f2b5505fe69674dafb7a85a2ce8db7731eaa681205d2348bdcecf831fe3d40f cnext=500aef3d0a389e188a2e4cbcd66fdf8d8da040c103ae3964604f998edfbeb6b3
+@newfile src_main/x360xdk/include/win32/vs2005/XGraphics.h lines=29
++#pragma once
++// Minimal Win32 stub of x360xdk XGraphics endian utilities for bitmap\\ImageByteSwap.cpp on PC.
++#include <string.h>
++typedef enum XGENDIANTYPE { XGENDIAN_8IN16=0, XGENDIAN_16IN32=1, XGENDIAN_8IN32=2, XGENDIAN_16IN64=3, XGENDIAN_32IN64=4, XGENDIAN_8IN64=5 } XGENDIANTYPE;
++#define XGENDIANTYPE_GET_DATA_SIZE(t) ((t)==XGENDIAN_8IN16 ? 2 : (((t)==XGENDIAN_8IN64 || (t)==XGENDIAN_16IN64 || (t)==XGENDIAN_32IN64) ? 8 : 4))
++static inline void XGEndianSwapMemory(void *pDest, const void *pSrc, XGENDIANTYPE eType, unsigned int dataSize, unsigned int count)
++{
++    (void)dataSize;
++    unsigned char *dst = (unsigned char *)pDest;
++    const unsigned char *src = (const unsigned char *)pSrc;
++    unsigned int es = XGENDIANTYPE_GET_DATA_SIZE(eType);
++    for (unsigned int i = 0; i < count; ++i)
++    {
++        unsigned char tmp[8];
++        unsigned char out[8];
++        memcpy(tmp, src + i * es, es);
++        memcpy(out, tmp, sizeof(out));
++        switch (eType)
++        {
++        case XGENDIAN_8IN16: out[0] = tmp[1]; out[1] = tmp[0]; break;
++        case XGENDIAN_16IN32: out[0] = tmp[2]; out[1] = tmp[3]; out[2] = tmp[0]; out[3] = tmp[1]; break;
++        case XGENDIAN_8IN32: for (unsigned int j = 0; j < 4; ++j) out[j] = tmp[3 - j]; break;
++        case XGENDIAN_16IN64: for (unsigned int g = 0; g < 4; ++g) { out[g*2] = tmp[(3-g)*2]; out[g*2+1] = tmp[(3-g)*2+1]; } break;
++        case XGENDIAN_32IN64: for (unsigned int j = 0; j < 4; ++j) { out[j] = tmp[4+j]; out[4+j] = tmp[j]; } break;
++        default: for (unsigned int j = 0; j < 8; ++j) out[j] = tmp[7-j]; break;
++        }
++        memcpy(dst + i * es, out, es);
++    }
++}
+@newfile src_main/x360xdk/include/win32/vs2005/d3d9.h lines=2
++#pragma once
++// stub for missing x360xdk header in this tree; Win32 build of ImageByteSwap.cpp uses no symbols from it
+@end

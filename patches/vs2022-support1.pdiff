@@ -1,0 +1,345 @@
+PRIVATEDIFF/1 sha256
+@file .gitignore
+@hunk at=18 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=0416e8b298d27800f030b7f2ecbc814b26c6c0c064a2f6d09b0cf9bf7908ac10 next=c85a41df545e6ba8b3c107f2bab6afd4f707097e9836df911eff517442245800 csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=d2097261e93ee5665a1f3e625b6eca4ff2037495d180b2a2e1d9c7102f9ba4d4 cnext=df2bd8c8c8bc9b6e2578eca5c25600943b3662776d04e0e77538634e83f5e434
++build2022/
++local_patches/
+@newfile src_main/cmake_compat/afxres.h lines=8
++// Compatibility stub for projects built without MFC (VS2022 Build Tools
++// minimal install). Valve .rc files include "afxres.h" purely as AppStudio
++// boilerplate; the real MFC header mainly pulls in <windows.h> for the RC
++// compiler (LANG_ENGLISH, DS_* styles, etc.). Mirror just that.
++#ifndef AFXRES_H_COMPAT_STUB
++#define AFXRES_H_COMPAT_STUB
++#include <windows.h>
++#endif
+@newfile src_main/mathlib/CMakeLists.txt lines=68
++cmake_minimum_required(VERSION 3.20)
++project(mathlib CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(mathlib STATIC
++    3dnow.cpp
++    anorms.cpp
++    bumpvects.cpp
++    color_conversion.cpp
++    halton.cpp
++    IceKey.cpp
++    imagequant.cpp
++    lightdesc.cpp
++    mathlib_base.cpp
++    polyhedron.cpp
++    powsse.cpp
++    quantize.cpp
++    randsse.cpp
++    simdvectormatrix.cpp
++    sparse_convolution_noise.cpp
++    sse.cpp
++    sseconst.cpp
++    ssenoise.cpp
++    vector.cpp
++    vmatrix.cpp
++)
++
++target_include_directories(mathlib PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++    ../public/mathlib
++)
++
++target_compile_definitions(mathlib PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(mathlib PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET mathlib PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++set_target_properties(mathlib PROPERTIES
++    OUTPUT_NAME mathlib
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++)
+@file src_main/public/tier1/fmtstr.h
+@hunk at=23 del=1 sha256=3b868fc1a20ae8b495cde099e00c4387bfa2a72d0ad4bfca68a0611c41492840 prev=6cde6742c47ffdd0863edd3f22060011b4f1783bd0524101fc52d8611c2de4a5 next=5b32f3ddacc90997f19ebd709a15a85bd42e05c5511cbac142c86b99edf99ca7 csha256=8f39608cac3beb72010c54f7aa2796ef0f3953046af77488424253731d79787a cprev=8ecaff42d08583cf80827885833e2186d262fcbb1ba9bbb9cc36faa672c2df48 cnext=c56b18c1f15b58097f1583c5251f62bdcf1eb806b68ffbeb15570a89e6e02cf9
++// Modern MSVC requires the va_start anchor to be the unparenthesized last
++// named parameter, so callers pass it explicitly as the 4th argument.
++#define FmtStrVSNPrintf( szBuf, nBufSize, pszFormat, pszVaStartParam ) \
+@hunk at=29 del=2 sha256=61b532e4dc9fc101ee91d070b29235d7851f2c1e25b5f2d4b7e601349ee2c877 prev=b1db7c470e2ad65a84da37d7b52913df1af1a511c3bd20e08b2417d1e3396c78 next=5001d69b9e29cdaa96242ceab493fb75a9285b61d30c11cad2c19b8edcb32e6b csha256=396f6effe2941d1bfb9df3745065e616d0eb2baec04069dce5c01097d5b080b6 cprev=53ed85d1cdbb91fc3437e950cebe44794608d237ca775f3a5c9acb490d90e5cd cnext=4b23355a5d461abad715643039e18a9bfa4df39b5a5be93116210ab34f9a3eea
++		va_start(arg_ptr, pszVaStartParam); \
++		result = Q_vsnprintf((szBuf), (nBufSize)-1, (pszFormat), arg_ptr); \
+@hunk at=49 del=1 sha256=944015ec8464491a08d47a725aab871622120b1437e986f3a0c33dbf47d9b072 prev=ee0e5d77e516e7a6191911b2fd63d0e5c49c6e67b5979f3c590f413905ad8529 next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=3564366b088043d645480fa03f03e1f2d7891f45c0e55632f399da85cb8d2fe1 cprev=de4fe6d39843da007e950e37518d2ebd62146ae7e5b754d84e957d4c42acbfed cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++	CFmtStrN(const char *pszFormat, ...)		{ FmtStrVSNPrintf(m_szBuf, SIZE_BUF, pszFormat, pszFormat); }
+@hunk at=52 del=1 sha256=3a8f0c973e8514762ec37f4504accbc2e43992cd2bfb0cce47d16fa570f31573 prev=a746a71613ee4c2b83759d2f5435748d637e75c376980ecb6372ebb315b8f5e8 next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=2b4bcc2b0e3165406d029cd687d87d4af605ac780b9d31a66e16b10d286c86c0 cprev=eb3736ab1453ac6cb237a3e60305473be4224cb4ea28f7d9643722bfc59a92e1 cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++	CFmtStrN(const char ** ppszFormat, ...)		{ FmtStrVSNPrintf(m_szBuf, SIZE_BUF, *ppszFormat, ppszFormat); }
+@hunk at=55 del=1 sha256=f85afe3b78dc00deea2a629b6c109967a2c3af5a70c987ca77da3977fbbd74e2 prev=3b09d269fb17e03decd4a587eac347361b74204f98e9dd450780a7172c424b1c next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=658147e89b368f9fb05793062979b3096accd1a93eb3a8b0f3725d55ac77baf6 cprev=e9ff0ee1b807646559373839b5ec5f8979dd5fd8a93d35ce4745c76b6ba2b369 cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++	const char *sprintf(const char *pszFormat, ...)	{ FmtStrVSNPrintf(m_szBuf, SIZE_BUF, pszFormat, pszFormat); return m_szBuf; }
+@hunk at=58 del=1 sha256=2fb2f8eea6af8429c98ef737d62a25ce720ed957532129156bfe8bc52c7bafb4 prev=a746a71613ee4c2b83759d2f5435748d637e75c376980ecb6372ebb315b8f5e8 next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=46eedd02d1285c235d442300b2fcde0aeb85bc9bd46c31b3549943a6f85f84fa cprev=eb3736ab1453ac6cb237a3e60305473be4224cb4ea28f7d9643722bfc59a92e1 cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++	void VSprintf(const char **ppszFormat, ...)	{ FmtStrVSNPrintf(m_szBuf, SIZE_BUF, *ppszFormat, ppszFormat); }
+@newfile src_main/tier0/CMakeLists.txt lines=79
++cmake_minimum_required(VERSION 3.20)
++project(tier0 CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(tier0 SHARED
++    assert_dialog.cpp
++    assert_dialog.rc
++    commandline.cpp
++    cpu.cpp
++    dbg.cpp
++    fasttimer.cpp
++    mem.cpp
++    mem_helpers.cpp
++    memdbg.cpp
++    memstd.cpp
++    memvalidate.cpp
++    minidump.cpp
++    pch_tier0.cpp
++    platform.cpp
++    pme.cpp
++    PMELib.cpp
++    progressbar.cpp
++    security.cpp
++    systeminformation.cpp
++    thread.cpp
++    threadtools.cpp
++    tslist.cpp
++    vcrmode.cpp
++    vprof.cpp
++    win32consoleio.cpp
++)
++
++target_include_directories(tier0 PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(tier0 PRIVATE
++    WIN32
++    _WINDOWS
++    _USRDLL
++    TIER0_DLL_EXPORT
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(tier0 PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET tier0 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_precompile_headers(tier0 PRIVATE pch_tier0.h)
++set_source_files_properties(minidump.cpp PMELib.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
++
++target_link_libraries(tier0 PRIVATE ws2_32)
++
++set_target_properties(tier0 PROPERTIES
++    OUTPUT_NAME tier0
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/tier0/assert_dialog.cpp
+@hunk at=14 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=9bed8d5909187768a535a1e9151caaa326d60bfd28ece92089209ba6020d2970 next=35925232e8a82399e7610f5ea5df9fe2feb876206db6eb567fcaeff11d7b6bd7 csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=f53e023c2d0d3cb1b9362c551aec5803d0b3acac4b9f02e9f1cf0121f4763d8b cnext=f8b32755b42bffca2cdda23896d91e1808ccc3632a16dcc3a09610f789f8b291
++#ifndef MB_CANCELTRYCONTINUE
++#define MB_CANCELTRYCONTINUE 0x00000006L
++#endif
++#ifndef IDCONTINUE
++#define IDCONTINUE 11
++#endif
+@file src_main/tier0/threadtools.cpp
+@hunk at=7 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=e5a66ce1e20a8979377f9b698cbf60b3d5e2590be14e67c87ae3cf9639873b91 next=a6c5757184cdbe7edf9c426fc489b83bb6de33211f25dd0481ce7ae4bb0df6db csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=45f8300b1574994db93c6abd2b17b0ab52583f23437b7c897a96af2f6fc8cdeb cnext=0e66d364acac56436a8add452b69e6f3bbbe0f4717dd871cb5c1d0dca33114c9
++#include <memory>
+@hunk at=1684 del=1 sha256=4c8e2d25e2284342aac3b1d2bc579a4474eaa3124730e5fff6bb3010191ab436 prev=8ab74238427e99d94a370339dff8d779a8e282e586b3491c4e2794d4eda0fd25 next=adc5b65b303e94d543b101221f9590f7b25e4ac4a4ed4511e594be49e4adf153 csha256=5edcedef1513dd5aee0ec3e33bda481782930d548e4aab861fdade96a1923af0 cprev=a95dbf91f6d6c3dc84eb44907afe37bdec7e3aa1cd0a07042249536df254415c cnext=9a349bbd1a21104f051e34b2c8a9e70cc7fbb50bc19a67781f2a140c386d9438
++  std::unique_ptr<ThreadInit_t> pInit((ThreadInit_t *)pv);
+@newfile src_main/tier1/CMakeLists.txt lines=77
++cmake_minimum_required(VERSION 3.20)
++project(tier1 CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(tier1 STATIC
++    bitbuf.cpp
++    byteswap.cpp
++    characterset.cpp
++    checksum_crc.cpp
++    checksum_md5.cpp
++    commandbuffer.cpp
++    convar.cpp
++    datamanager.cpp
++    diff.cpp
++    generichash.cpp
++    interface.cpp
++    KeyValues.cpp
++    lzmaDecoder.cpp
++    lzss.cpp
++    mempool.cpp
++    memstack.cpp
++    NetAdr.cpp
++    newbitbuf.cpp
++    processor_detect.cpp
++    rangecheckedvar.cpp
++    stringpool.cpp
++    strtools.cpp
++    tier1.cpp
++    tokenreader.cpp
++    uniqueid.cpp
++    utlbuffer.cpp
++    utlbufferutil.cpp
++    utlstring.cpp
++    utlsymbol.cpp
++)
++
++target_include_directories(tier1 PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(tier1 PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    TIER1_STATIC_LIB
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(tier1 PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET tier1 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++set_target_properties(tier1 PROPERTIES
++    OUTPUT_NAME tier1
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++)
+@file src_main/tier1/bitbuf.cpp
+@hunk at=440 del=1 sha256=cf59c5f4635605a68605bd7ca36b0a1311eb37c4706df41f27d1f1153c7c795d prev=91dfc94e1b4c79276cf67a3848261b647a35e024355457d007d4ca0dd5f50e97 next=91185741e0bf4898d3079f9da3fa1811c0388583cc4352532d62d5c5c9e64c74 csha256=472dfbd99d1de1d887c4ecf51f62d11de3c41bc469b22da0141317ead34246f8 cprev=f1a2040df54798621ac4f10e7f5d7ff90bcf7e9c3db50d8425ab124d5fa93598 cnext=a815983bcefd9acae90f760fbc48410ba1b1a7fd239def588e2b0a18f7d72c1c
++	int		intval = abs((int)f);
+@hunk at=500 del=1 sha256=cf59c5f4635605a68605bd7ca36b0a1311eb37c4706df41f27d1f1153c7c795d prev=c0c17f981c4bc9dede532638975f30447218ac3c34b88668e12328c4d2c3b03d next=8b4995c6442093c4ef86fa941570badcce468cf020f87f056d4e037c2d2183f6 csha256=472dfbd99d1de1d887c4ecf51f62d11de3c41bc469b22da0141317ead34246f8 cprev=f834784dd5dd581c598d96158a51987d976d03e2acd14f472eaaf2a08858e23e cnext=de01826ed69898197bdbebb36c7917193d0769f023d705c68a7d7c70cc87835d
++	int		intval = abs((int)f);
+@file src_main/tier1/newbitbuf.cpp
+@hunk at=152 del=1 sha256=cf59c5f4635605a68605bd7ca36b0a1311eb37c4706df41f27d1f1153c7c795d prev=c0c17f981c4bc9dede532638975f30447218ac3c34b88668e12328c4d2c3b03d next=8b4995c6442093c4ef86fa941570badcce468cf020f87f056d4e037c2d2183f6 csha256=472dfbd99d1de1d887c4ecf51f62d11de3c41bc469b22da0141317ead34246f8 cprev=f834784dd5dd581c598d96158a51987d976d03e2acd14f472eaaf2a08858e23e cnext=de01826ed69898197bdbebb36c7917193d0769f023d705c68a7d7c70cc87835d
++	int		intval = abs((int)f);
+@hunk at=184 del=1 sha256=cf59c5f4635605a68605bd7ca36b0a1311eb37c4706df41f27d1f1153c7c795d prev=91dfc94e1b4c79276cf67a3848261b647a35e024355457d007d4ca0dd5f50e97 next=91185741e0bf4898d3079f9da3fa1811c0388583cc4352532d62d5c5c9e64c74 csha256=472dfbd99d1de1d887c4ecf51f62d11de3c41bc469b22da0141317ead34246f8 cprev=f1a2040df54798621ac4f10e7f5d7ff90bcf7e9c3db50d8425ab124d5fa93598 cnext=a815983bcefd9acae90f760fbc48410ba1b1a7fd239def588e2b0a18f7d72c1c
++	int		intval = abs((int)f);
+@newfile src_main/vstdlib/CMakeLists.txt lines=63
++cmake_minimum_required(VERSION 3.20)
++project(vstdlib CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(vstdlib SHARED
++    cvar.cpp
++    jobthread.cpp
++    KeyValuesSystem.cpp
++    # TODO(vs2022): ../public/tier0/memoverride.cpp reimplements VS2005 CRT
++    # internals (_calloc_base, __p__crtDbgFlag, ...); excluded until it is
++    # rewritten on public CRT entry points (malloc/operator new routing).
++    processutils.cpp
++    random.cpp
++    vcover.cpp
++)
++
++target_include_directories(vstdlib PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(vstdlib PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    VSTDLIB_DLL_EXPORT
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(vstdlib PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET vstdlib PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_link_directories(vstdlib PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/$<CONFIG>")
++target_link_libraries(vstdlib PRIVATE tier0 tier1)
++
++set_target_properties(vstdlib PROPERTIES
++    OUTPUT_NAME vstdlib
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end
