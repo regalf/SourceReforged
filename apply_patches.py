@@ -26,13 +26,15 @@ import importlib.util
 import os
 import sys
 
-# Ordered cumulative rounds: (filename, sha256 of the .pdiff file itself).
+# Ordered cumulative rounds: (path under patches/, sha256 of the .pdiff).
+# Paths are grouped by category folder (basic/, engine/, ...); the folder
+# is only organization -- the order patches are applied is this list.
 PATCHES = [
-    ("legacy-fix1.pdiff",
+    ("basic/legacy-fix1.pdiff",
      "32f708fb78327d908d0b233ac905eb91e71567d6486f636e5dce452b5446a23d"),
-    ("vs2022-support1.pdiff",
+    ("basic/vs2022-support1.pdiff",
      "92f25ad79a11d0ebf5d4464206b7b19361d16303ed6dad7c06b774f199f56b3e"),
-    ("vs2022-tier2.pdiff",
+    ("basic/vs2022-tier2.pdiff",
      "c849bc2e2f75d92b1fd1d8ecff34d779781c7d7dad39c0e947c3cdb801bb522e"),
 ]
 
