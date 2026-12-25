@@ -1,0 +1,77 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/bitmap/CMakeLists.txt lines=74
++cmake_minimum_required(VERSION 3.20)
++project(bitmap CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(bitmap STATIC
++    colorconversion.cpp
++    float_bm.cpp
++    float_bm2.cpp
++    float_bm3.cpp
++    float_bm4.cpp
++    float_bm_bilateral_filter.cpp
++    float_cube.cpp
++    ImageByteSwap.cpp
++    imageformat.cpp
++    psd.cpp
++    resample.cpp
++    tgaloader.cpp
++    tgawriter.cpp
++)
++
++target_include_directories(bitmap PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++    # ../dx9sdk/include deliberately omitted: its 2010-era ddraw.h (pulled
++    # in by public/nvtc.h) shadows the Windows SDK one and breaks modern
++    # rpcsal/objidl headers. d3d9types.h is included by relative path.
++    ../x360xdk/include/win32/vs2005
++)
++
++target_compile_definitions(bitmap PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(bitmap PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET bitmap PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++# The original shipped bitmap.lib is a merged archive: these 13 objects
++# plus the prebuilt VC8-era ATI compressor (~37 objects) and S3TC/nvtc
++# (4 objects) -- 56 objects total. The modern equivalent is to propagate
++# the two prebuilt libs as PUBLIC link dependencies instead of merging
++# them into the archive; consumers linking `bitmap` get the same symbols.
++target_link_libraries(bitmap PUBLIC
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/ati_compress_mt_vc8.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/nvtc.lib"
++)
++
++set_target_properties(bitmap PROPERTIES
++    OUTPUT_NAME bitmap
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++)
+@end

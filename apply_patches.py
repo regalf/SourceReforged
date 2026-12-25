@@ -36,6 +36,8 @@ PATCHES = [
      "92f25ad79a11d0ebf5d4464206b7b19361d16303ed6dad7c06b774f199f56b3e"),
     ("basic/vs2022-tier2.pdiff",
      "c849bc2e2f75d92b1fd1d8ecff34d779781c7d7dad39c0e947c3cdb801bb522e"),
+    ("basic/vs2022-bitmap.pdiff",
+     "03685341398c1f0c2e3ff2bd65bc398ba1680d8651bdd06ea11976b545cac917"),
 ]
 
 

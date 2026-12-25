@@ -28,8 +28,8 @@ only organization — the order they are applied in is defined by the
 
 - **`basic/`** — the foundation rounds: everything needed to make the
   2007 tree build in a modern environment (legacy build fixes, the
-  VS2022/CMake support layer, `tier2`, and future modules ported the same
-  way). These come first.
+  VS2022/CMake support layer, `tier2`, `bitmap`, and future modules ported
+  the same way). These come first.
 - **`engine/`** (future) — modifications to engine behaviour and systems,
   once the modern build foundation is in place.
 - Further categories will be added as the project grows, each as its own
@@ -42,6 +42,7 @@ only organization — the order they are applied in is defined by the
 | `patches/basic/legacy-fix1.pdiff` | `93f9d2c` | `42413ab` | `32f708fb78327d908d0b233ac905eb91e71567d6486f636e5dce452b5446a23d` | Legacy build fixes: x360 stub headers, `soundsystem` mss32.lib removal, `shaderapidx10` dx10sdk lib path |
 | `patches/basic/vs2022-support1.pdiff` | `36676fc` | `186264d` | `92f25ad79a11d0ebf5d4464206b7b19361d16303ed6dad7c06b774f199f56b3e` | VS2022 support layer: per-module CMake for tier0/tier1/mathlib/vstdlib and MSVC 14.44 source fixes |
 | `patches/basic/vs2022-tier2.pdiff` | `11c932b` | `153c740` | `c849bc2e2f75d92b1fd1d8ecff34d779781c7d7dad39c0e947c3cdb801bb522e` | VS2022 CMake for the tier2 static lib (builds clean, no source changes) |
+| `patches/basic/vs2022-bitmap.pdiff` | `c290a4a` | `8d0f52c` | `03685341398c1f0c2e3ff2bd65bc398ba1680d8651bdd06ea11976b545cac917` | VS2022 CMake for the bitmap static lib (dx9sdk include omitted; prebuilt ATI/S3TC codecs propagated as PUBLIC link deps) |
 
 The first two rounds are also published as release assets on the PrivateDiff
 repository; from now on this repository is the canonical public home of the
