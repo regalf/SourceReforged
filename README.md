@@ -9,6 +9,17 @@ from the original sources — it stores SHA-256 hashes of the pristine segments
 plus the newly added lines only. That makes the patches safe to share and
 publish here, while the original tree itself stays private.
 
+## Before you start
+
+- **The original sources are not provided here.** This repository does not
+  host, distribute, or link to the 2007 Source Engine sources, and we cannot
+  supply them or a download link for them. If you want to apply these
+  patches you must obtain a matching pristine tree by your own means (you
+  will have to search for it online yourself).
+- **To apply a `.pdiff` you need the PrivateDiff tool.** Download it from
+  https://github.com/regalf/PrivateDiff (public, tool-only repository):
+  `privatediff.py` is all you need, standard library only.
+
 ## Patches
 
 | File | Baseline | Target | SHA-256 | Contents |
@@ -46,3 +57,19 @@ baseline it was made from, or not at all.
   files belong in `patches/`.
 - New rounds are added as `patches/<name>.pdiff` and listed in the table
   above with baseline/target commits and the file SHA-256.
+
+## Disclaimer
+
+- This repository contains **no code belonging to Valve Corporation** (or
+  to any other rights holder). The `.pdiff` files contain only SHA-256
+  hashes and lines added by this project; no original Valve source text,
+  removed lines, or context snippets are reproduced anywhere here.
+- This project is **not affiliated with, endorsed by, or sponsored by
+  Valve Corporation**, and has no connection with Valve Corporation.
+- All trademarks and copyrights — including those of Valve Corporation and
+  of the *Half-Life* and *Source* names — belong to their respective
+  owners and are respected. Mention of those names is purely descriptive
+  of the baseline the patches were made against.
+- If you are a rights holder and believe that anything in this repository
+  infringes your rights, please open an issue; it will be reviewed and
+  addressed promptly.
