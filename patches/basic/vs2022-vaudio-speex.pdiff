@@ -1,0 +1,118 @@
+PRIVATEDIFF/1 sha256
+@file src_main/engine/voice_codecs/frame_encoder/voice_codec_frame.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@newfile src_main/engine/voice_codecs/speex/CMakeLists.txt lines=107
++cmake_minimum_required(VERSION 3.20)
++project(vaudio_speex C CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++# libspeex rebuilt from the vendored in-tree sources
++# (engine/voice_codecs/speex/source, Speex 1.1-era, BSD-style Xiph
++# license in source/COPYING) instead of linking Valve's prebuilt
++# source/win32/libspeex/Release/libspeex.lib.
++add_library(libspeex STATIC
++    source/libspeex/bits.c
++    source/libspeex/cb_search.c
++    source/libspeex/exc_10_16_table.c
++    source/libspeex/exc_10_32_table.c
++    source/libspeex/exc_20_32_table.c
++    source/libspeex/exc_5_256_table.c
++    source/libspeex/exc_5_64_table.c
++    source/libspeex/exc_8_128_table.c
++    source/libspeex/filters.c
++    source/libspeex/gain_table.c
++    source/libspeex/gain_table_lbr.c
++    source/libspeex/hexc_10_32_table.c
++    source/libspeex/hexc_table.c
++    source/libspeex/high_lsp_tables.c
++    source/libspeex/lpc.c
++    source/libspeex/lsp.c
++    source/libspeex/lsp_tables_nb.c
++    source/libspeex/ltp.c
++    source/libspeex/math_approx.c
++    source/libspeex/misc.c
++    source/libspeex/modes.c
++    source/libspeex/nb_celp.c
++    source/libspeex/quant_lsp.c
++    source/libspeex/sb_celp.c
++    source/libspeex/speex_callbacks.c
++    source/libspeex/speex_header.c
++    source/libspeex/stereo.c
++    source/libspeex/vbr.c
++    source/libspeex/vq.c
++)
++target_include_directories(libspeex PUBLIC
++    ${CMAKE_CURRENT_SOURCE_DIR}/source/libspeex
++)
++target_compile_definitions(libspeex PRIVATE
++    _CRT_SECURE_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG>
++)
++set_property(TARGET libspeex PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++set_target_properties(libspeex PROPERTIES
++    OUTPUT_NAME libspeex
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../../lib/public"
++)
++
++add_library(vaudio_speex SHARED
++    VoiceEncoder_Speex.cpp
++    ../frame_encoder/voice_codec_frame.cpp
++    ../../../public/tier0/memoverride.cpp
++)
++
++target_include_directories(vaudio_speex PRIVATE
++    ../../../cmake_compat
++    ../frame_encoder
++    ../../../public
++    ../../../public/tier1
++    ../..
++    ../../../common
++    ../../audio/public
++)
++
++target_compile_definitions(vaudio_speex PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    SPEEX_EXPORTS
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(vaudio_speex PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET vaudio_speex PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_link_directories(vaudio_speex PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../../lib/public/$<CONFIG>")
++target_link_libraries(vaudio_speex PRIVATE tier0 tier1 vstdlib libspeex)
++
++set_target_properties(vaudio_speex PROPERTIES
++    OUTPUT_NAME vaudio_speex
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/engine/voice_codecs/speex/VoiceEncoder_Speex.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@hunk at=11 del=1 sha256=3a0ce2db609e4775bff92b36e0da910b4527c65a798f65144f0bcc9594ed7ebc prev=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=c0bb3249b03200b115344775351344a2de51ba4684dc0ea29d80c09db5000ceb cprev=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++(c) 2002-2003, Jean-Marc Valin/Xiph.Org Foundation
+@end

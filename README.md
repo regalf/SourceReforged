@@ -51,6 +51,7 @@ only organization — the order they are applied in is defined by the
 | `patches/basic/vs2022-soundsystem.pdiff` | `8203753` | `212c66e` | `25e242beb4395fe0b7c136c7d766f6842f8e834734365881d9547d30587f9efe` | VS2022 CMake for soundsystem.dll (software WAV mixer, no Miles — the separate vaudio_miles plugin stays excluded; see engine TODOs for its null guards); touched sources converted to pure ASCII (copyright as `(c)`) |
 | `patches/basic/vs2022-vaudio-minimp3.pdiff` | `6ed56f0` | `b579c56` | `aa1182867b3548e4f0139ff9c548498450effa5657a7b3cb9bd74c69d7246a6e` | Direct IVAudio MP3 decoder plugin (vendored minimp3 via prepare.py, excluded from patch) replacing vaudio_miles MP3; verified decoding episodic music at ~620x realtime with Miles-identical position/seek semantics (input byte offset) |
 | `patches/basic/vs2022-bzip2.pdiff` | `4bfa459` | `c8862c9` | `5668c0c1b7fc11e8c96f9a65e03ba49d617f7808d4cf73083e28f05349437307` | Standalone bzip2 static lib rebuilt from in-tree sources (lib/public/Release/bzip2.lib) replacing the VC7 prebuilt |
+| `patches/basic/vs2022-vaudio-speex.pdiff` | `f234a77` | `6b0339c` | `816e314d0a9d5c8196813f0cc3fb2f03d75376fb0f2bbf1173a5ec2f656f4008` | VS2022 CMake for vaudio_speex.dll voice codec (libspeex rebuilt from vendored in-tree sources); touched sources converted to pure ASCII (copyright as `(c)`) |
 
 ## Prepare external dependencies (before building)
 
