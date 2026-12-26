@@ -1,0 +1,36 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/bzip2/CMakeLists.txt lines=33
++cmake_minimum_required(VERSION 3.20)
++project(bzip2 C)
++
++# Rebuilt from the in-tree bzip2 sources (Valve's utils/bzip2) so modern
++# consumers link a current-CRT bzip2.lib instead of the VC7-era prebuilt
++# in lib/common/vc7 (whose objects reference the removed __iob_func).
++add_library(bzip2 STATIC
++    blocksort.c
++    bzlib.c
++    compress.c
++    crctable.c
++    decompress.c
++    huffman.c
++    randtable.c
++)
++
++target_include_directories(bzip2 PUBLIC
++    ${CMAKE_CURRENT_SOURCE_DIR}
++)
++
++target_compile_definitions(bzip2 PRIVATE
++    _CRT_SECURE_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG>
++)
++
++set_property(TARGET bzip2 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++set_target_properties(bzip2 PROPERTIES
++    OUTPUT_NAME bzip2
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public"
++)
+@end

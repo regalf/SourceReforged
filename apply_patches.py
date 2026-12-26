@@ -59,6 +59,8 @@ PATCHES = [
      "25e242beb4395fe0b7c136c7d766f6842f8e834734365881d9547d30587f9efe"),
     ("basic/vs2022-vaudio-minimp3.pdiff",
      "b53cbdd0977d58abfdfdf6ec0a2fdd01a37c8ed7344be13c438ce51f29971afd"),
+    ("basic/vs2022-bzip2.pdiff",
+     "5668c0c1b7fc11e8c96f9a65e03ba49d617f7808d4cf73083e28f05349437307"),
 ]
 
 
