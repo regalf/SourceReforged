@@ -1,3 +1,5 @@
 # Normal unified diffs expose original source lines: never commit them.
 *.patch
 local_patches/
+__pycache__/
+*.pyc
