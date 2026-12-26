@@ -1,0 +1,59 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/launcher_main/CMakeLists.txt lines=53
++cmake_minimum_required(VERSION 3.20)
++project(launcher_main C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++# Tiny redirector executable: locates launcher.dll and calls its
++# LauncherMain export. No library dependencies.
++add_executable(launcher_main WIN32
++    main.cpp
++    launcher_main.rc
++)
++
++target_include_directories(launcher_main PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(launcher_main PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    "fopen=dont_use_fopen"
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(launcher_main PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET launcher_main PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++# Shipped name is hl2.exe (renamed per game by the launcher scripts).
++set_target_properties(launcher_main PROPERTIES
++    OUTPUT_NAME hl2
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/launcher_main/main.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@end

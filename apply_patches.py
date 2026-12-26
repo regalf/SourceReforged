@@ -73,6 +73,8 @@ PATCHES = [
      "be63824b5986ccbb43953ab385534031aedbf001244016efbe63a66e12b7ecb5"),
     ("basic/vs2022-engine.pdiff",
      "fcab7a0d1d600b958a2c235f3cbfc55b67dcd173adc2ac9f7a4576f8d9a8f3ce"),
+    ("basic/vs2022-launcher.pdiff",
+     "0019813af4ee376d4d697c6cb3d654727362a2f23987bb4c42ae456e2c9dd736"),
 ]
 
 

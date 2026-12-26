@@ -31,6 +31,7 @@ plugins, runtime-library correction, portable fake Steam API).
 | `patches/basic/vs2022-runtime-md.pdiff` | `eebb1bd` | `2571001` | `c95f538ef6288ae3fbedd592a482c24881401391a75567615b057ae14b3914bd` | Switch all modules from static CRT to DLL CRT (/MD): runtime expression fix, memoverride plain CRT declarations (`_CRTIMP` empty) and `/FORCE:MULTIPLE` for UCRT import-alias duplicates |
 | `patches/basic/vs2022-steam-fake.pdiff` | `2571001` | `2a9d58e` | `be63824b5986ccbb43953ab385534031aedbf001244016efbe63a66e12b7ecb5` | Portable fake Steam API (`steam_api` shared lib from source, config-file identity/avatar/friends) + `STEAM_API_MODE=real\|fake` CMake helper for consumers |
 | `patches/basic/vs2022-engine.pdiff` | `faed1e7` | `0a8f7c5` | `fcab7a0d1d600b958a2c235f3cbfc55b67dcd173adc2ac9f7a4576f8d9a8f3ce` | VS2022 CMake for engine.dll (266 files, STEAM_API_MODE=real default, rpcsal forwarder, vaudio null-guards + vaudio_minimp3 load switch, CDKey lib dropped) and standalone jpeglib rebuild; touched sources converted to pure ASCII (copyright as `(c)`) |
+| `patches/basic/vs2022-launcher.pdiff` | `8088125` | `9850a39` | `0019813af4ee376d4d697c6cb3d654727362a2f23987bb4c42ae456e2c9dd736` | VS2022 CMake for launcher_main hl2.exe redirector (smoke-tested: our launcher + engine/core DLLs boot episodic ep1_citadel_00 with retail game DLLs) |
 
 ## engine (future)
 

@@ -63,6 +63,7 @@ $Modules = @(
     "engine/voice_codecs/minimp3",
     "engine/voice_codecs/speex",
     "engine/steam_fake",
+    "launcher_main",
     "engine"
 )
 
