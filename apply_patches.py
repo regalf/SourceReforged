@@ -40,6 +40,8 @@ PATCHES = [
      "03685341398c1f0c2e3ff2bd65bc398ba1680d8651bdd06ea11976b545cac917"),
     ("basic/vs2022-memoverride.pdiff",
      "36952210cb8c14eee41de5690783ba7c1ba978d8cb1afce2f532bf16513fe0bd"),
+    ("basic/vs2022-filesystem_stdio.pdiff",
+     "f25669ec220a1ca7f04c1ecdbc50d3a8a939f637c66627815c27f64ddfd457a1"),
 ]
 
 

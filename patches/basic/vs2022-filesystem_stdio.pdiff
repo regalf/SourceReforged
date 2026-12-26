@@ -1,0 +1,73 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/filesystem/CMakeLists.txt lines=65
++cmake_minimum_required(VERSION 3.20)
++project(filesystem_stdio CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(filesystem_stdio SHARED
++    basefilesystem.cpp
++    filesystem_async.cpp
++    filesystem_stdio.cpp
++    filetracker.cpp
++    ../public/kevvaluescompiler.cpp
++    ../public/tier0/memoverride.cpp
++    QueuedLoader.cpp
++    ../public/zip_utils.cpp
++)
++
++target_include_directories(filesystem_stdio PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(filesystem_stdio PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    FILESYSTEM_STDIO_EXPORTS
++    DONT_PROTECT_FILEIO_FUNCTIONS
++    PROTECTED_THINGS_ENABLE
++    _USE_32BIT_TIME_T
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(filesystem_stdio PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET filesystem_stdio PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_link_directories(filesystem_stdio PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/$<CONFIG>")
++target_link_libraries(filesystem_stdio PRIVATE tier0 tier1 tier2 vstdlib)
++
++set_target_properties(filesystem_stdio PROPERTIES
++    OUTPUT_NAME filesystem_stdio
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/filesystem/filesystem_stdio.cpp
+@hunk at=745 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=11e3e30dfb55d5d7e2fddba81bdc678d99ce17b502f7c8288f5863110ba54b01 next=22faabb005b557530c88bb8764aa496105dbae923e77636af966ecea299256ed csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=58395ef1e06ea7cf195cc097cde3fe9d61da7519c0dca1be4f4500d565086827 cnext=fee182a6a00843bf61d46f9321b868ec9cb54f55274e7efeeb633a8b01a5294d
++#if _MSC_VER < 1900
+@hunk at=747 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=19f8a479a21a64a0d6b389a26cea8e35f3ca5f4c3521029da61721af1257a1f3 next=93d14ab0aa51f130f1e76e20ba20e4d737db0626e566f8b50a8b0c940a169793 csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=af7435b4e701cb86cc9013f15895d5dabcc2bcc72746b7f41f3747d2f6275504 cnext=67cda82da606238e05e62399569c5ee03993419648ae5d43a2bf8cd6347f8263
++#endif // _MSC_VER < 1900 (FILE::_bufsiz does not exist in the modern UCRT)
+@end
