@@ -143,6 +143,19 @@ valid UTF-8 are skipped; line endings and all other bytes are preserved.
   the table above with baseline/target commits and the file SHA-256. The
   application order is the `PATCHES` list in `apply_patches.py`.
 
+## Third-party acknowledgments
+
+This software is based in part on the work of the Independent JPEG Group
+(libjpeg, rebuilt from the in-tree sources in `utils/jpeglib`).
+
+Also included, from sources vendored in the original tree or fetched by
+`prepare.py`: Speex (Xiph.Org Foundation, BSD-style license — see
+`engine/voice_codecs/speex/source/COPYING` in the source tree), bzip2
+(Julian Seward), and minimp3 (CC0 public domain dedication in the
+header). The ATI texture-compression and S3TC/nvtc codec libraries are
+linked as-is from prebuilt binaries shipped in the original tree; they
+are not redistributed by this repository.
+
 ## License
 
 The `.pdiff` files in `patches/` and the scripts in this repository are
