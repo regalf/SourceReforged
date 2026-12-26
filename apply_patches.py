@@ -53,6 +53,8 @@ PATCHES = [
      "35f6e7c628f32c6791cb6a75c8a7e46f1d229b4e0d7a6df20377e5f4cfaaf00f"),
     ("basic/vs2022-shaders.pdiff",
      "50f343f43577d979b1963fce6e33e68f4f8126b9bdc3538412fa76fc6cf12b32"),
+    ("basic/vs2022-inputsystem.pdiff",
+     "eeeb027a76e7294d45041ee2c1221215b60d3e93a34f24c452cd0ab413c55315"),
 ]
 
 
