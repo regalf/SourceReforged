@@ -49,6 +49,24 @@ only organization — the order they are applied in is defined by the
 | `patches/basic/vs2022-shaders.pdiff` | `2ee36d4` | `99b9fbc` | `50f343f43577d979b1963fce6e33e68f4f8126b9bdc3538412fa76fc6cf12b32` | VS2022 CMake for the shader chain: shaderapiempty, shaderapidx9 (generated rpcsal.h forwarder + bzip2 rebuilt from in-tree sources), shaderlib, vtf, materialsystem, stdshader_dx9 (in-tree generated .inc shaders), studiorender; exports 1/1, 1/1, 2/2; touched sources converted to pure ASCII (copyright as `(c)`) |
 | `patches/basic/vs2022-inputsystem.pdiff` | `7223a64` | `fa9c411` | `eeeb027a76e7294d45041ee2c1221215b60d3e93a34f24c452cd0ab413c55315` | VS2022 CMake for inputsystem.dll (modern SDK xinput.h, dynamic XInput loading); touched sources converted to pure ASCII (copyright as `(c)`) |
 | `patches/basic/vs2022-soundsystem.pdiff` | `8203753` | `212c66e` | `25e242beb4395fe0b7c136c7d766f6842f8e834734365881d9547d30587f9efe` | VS2022 CMake for soundsystem.dll (software WAV mixer, no Miles — the separate vaudio_miles plugin stays excluded; see engine TODOs for its null guards); touched sources converted to pure ASCII (copyright as `(c)`) |
+| `patches/basic/vs2022-vaudio-minimp3.pdiff` | `6ed56f0` | `b579c56` | `f28c2ea58e5d89f6f05a858f53b7fcbae40db77befd86598952db48ef84b93d2` | Direct IVAudio MP3 decoder plugin (vendored minimp3 via prepare.py, excluded from patch) replacing vaudio_miles MP3; verified decoding episodic music at ~580x realtime |
+
+## Prepare external dependencies (before building)
+
+Third-party single-file libraries that rounds build against are **not**
+inside the `.pdiff` files (patches carry only this project's own changes).
+Fetch them first with the pinned prepare script (URL + SHA-256 verified,
+idempotent):
+
+```sh
+python prepare.py <tree-root>
+```
+
+This places e.g. `minimp3.h` (lieff/minimp3, pinned commit, CC0) at
+`src_main/engine/voice_codecs/minimp3/minimp3.h`. The downloaded files
+are git-ignored in the engine tree. Order: **prepare → apply patches →
+build** (preparing first is safe here because the downloaded files are
+new externals no patch hash depends on).
 
 ## Applying a patch
 

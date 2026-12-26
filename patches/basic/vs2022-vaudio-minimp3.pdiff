@@ -1,0 +1,264 @@
+PRIVATEDIFF/1 sha256
+@file .gitignore
+@hunk at=20 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=b5b9b17fbeb57e927649529168b9d13175c25b1259e0e062a95b7dcc3b75b64d next=c85a41df545e6ba8b3c107f2bab6afd4f707097e9836df911eff517442245800 csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=e46f6245d63067a2651c0655dab89550ce0115dd23d01668347f1d5ed5ca9a3e cnext=df2bd8c8c8bc9b6e2578eca5c25600943b3662776d04e0e77538634e83f5e434
++# External deps fetched by SourceReforged prepare.py (pinned, not vendored in pdiffs)
++src_main/engine/voice_codecs/minimp3/minimp3.h
+@newfile src_main/engine/voice_codecs/minimp3/CMakeLists.txt lines=59
++cmake_minimum_required(VERSION 3.20)
++project(vaudio_minimp3 CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++# Replacement for the MP3 half of vaudio_miles: same IVAudio contract,
++# decoded with the vendored minimp3 instead of the Miles ASI system.
++# The engine still loads a module named "vaudio_miles" today; the
++# engine round will point it at this DLL (and add the null guards).
++add_library(vaudio_minimp3 SHARED
++    vaudio_minimp3.cpp
++)
++
++target_include_directories(vaudio_minimp3 PRIVATE
++    ../../../cmake_compat
++    ../../../common
++    ../../../public
++    ../../../public/tier0
++    ../../../public/tier1
++    .
++)
++
++target_compile_definitions(vaudio_minimp3 PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(vaudio_minimp3 PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET vaudio_minimp3 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_link_directories(vaudio_minimp3 PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../../lib/public/$<CONFIG>")
++target_link_libraries(vaudio_minimp3 PRIVATE tier0 tier1 vstdlib)
++
++set_target_properties(vaudio_minimp3 PROPERTIES
++    OUTPUT_NAME vaudio_minimp3
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@newfile src_main/engine/voice_codecs/minimp3/vaudio_minimp3.cpp lines=197
++// Purpose: Direct IVAudio MP3 stream decoder plugin, replacing the
++// MP3 half of vaudio_miles without any Miles (MSS) dependency.
++//
++// The original vaudio_miles.dll decoded MP3 through the Miles ASI
++// provider system (RIB_find_files_provider + ASI_stream_* in
++// mss32.dll/mssmp3.asi). This implementation speaks the same IVAudio
++// contract to the engine but decodes with the vendored single-header
++// minimp3 decoder (CC0, see minimp3.h) fed through the engine mixer's
++// IAudioStreamEvent data callback, so no Miles runtime is involved.
++//
++// Voice compression is intentionally not provided here: that half of
++// vaudio_miles is replaced by the separate vaudio_speex plugin built
++// from the in-tree libspeex sources.
++//
++// This file is new code written for SourceReforged (GPL-3.0-or-later,
++// see the SourceReforged repository LICENSE).
++
++#include <string.h>
++#include <vector>
++
++#include "vaudio/ivaudio.h"
++#include "tier1/interface.h"
++
++#pragma warning(push)
++#pragma warning(disable : 4100 4244 4267 4389 4456 4701 4702)
++#define MINIMP3_IMPLEMENTATION
++#include "minimp3.h"
++#pragma warning(pop)
++
++class CMinimp3Stream : public IAudioStream
++{
++public:
++	CMinimp3Stream()
++		: m_pHandler(NULL)
++		, m_cursor(0)
++		, m_channels(0)
++		, m_rate(0)
++		, m_pcmPosBytes(0)
++		, m_pcmLenBytes(0)
++		, m_framesOutput(0)
++	{
++		mp3dec_init(&m_dec);
++	}
++
++	bool Init(IAudioStreamEvent *pHandler)
++	{
++		m_pHandler = pHandler;
++
++		// Pull the whole input through the mixer's data callback. The
++		// first request uses offset 0 (the mixer skips any ID3 header
++		// itself); subsequent requests are sequential (-1).
++		unsigned char chunk[65536];
++		bool first = true;
++		while (true)
++		{
++			int n = m_pHandler->StreamRequestData(chunk, sizeof(chunk), first ? 0 : -1);
++			first = false;
++			if (n <= 0)
++				break;
++			m_data.insert(m_data.end(), chunk, chunk + n);
++		}
++		if (m_data.empty())
++			return false;
++
++		// Decode the first frame eagerly so output format queries made
++		// right after creation (channels, sample rate) have answers.
++		return DecodeNextFrame();
++	}
++
++	// IAudioStream
++	virtual int Decode(void *pBuffer, unsigned int bufferSize)
++	{
++		unsigned char *out = (unsigned char *)pBuffer;
++		unsigned int written = 0;
++		while (written < bufferSize)
++		{
++			if (m_pcmPosBytes >= m_pcmLenBytes)
++			{
++				if (!DecodeNextFrame())
++					break;
++			}
++			int avail = m_pcmLenBytes - m_pcmPosBytes;
++			unsigned int need = bufferSize - written;
++			int take = avail < (int)need ? avail : (int)need;
++			memcpy(out + written, (const unsigned char *)m_pcm + m_pcmPosBytes, take);
++			m_pcmPosBytes += take;
++			written += take;
++			if (m_channels > 0)
++				m_framesOutput += take / (m_channels * 2);
++		}
++		return (int)written;
++	}
++
++	virtual int GetOutputBits()
++	{
++		return 16;
++	}
++
++	virtual int GetOutputRate()
++	{
++		return m_rate;
++	}
++
++	virtual int GetOutputChannels()
++	{
++		return m_channels;
++	}
++
++	virtual unsigned int GetPosition()
++	{
++		return m_framesOutput;
++	}
++
++	virtual void SetPosition(unsigned int position)
++	{
++		// Restart decoding and discard up to the target frame. (The
++		// engine only seeks forward today, but this works for any
++		// position; music-size inputs make the rescan cheap.)
++		mp3dec_init(&m_dec);
++		m_cursor = 0;
++		m_pcmPosBytes = 0;
++		m_pcmLenBytes = 0;
++		m_framesOutput = 0;
++
++		while (m_framesOutput < position)
++		{
++			if (m_pcmPosBytes >= m_pcmLenBytes && !DecodeNextFrame())
++				break;
++			int frameBytes = m_channels * 2;
++			int availFrames = (m_pcmLenBytes - m_pcmPosBytes) / frameBytes;
++			unsigned int remaining = position - m_framesOutput;
++			int take = availFrames < (int)remaining ? availFrames : (int)remaining;
++			m_pcmPosBytes += take * frameBytes;
++			m_framesOutput += take;
++		}
++	}
++
++private:
++	bool DecodeNextFrame()
++	{
++		while (m_cursor < m_data.size())
++		{
++			mp3dec_frame_info_t info;
++			memset(&info, 0, sizeof(info));
++			int frames = mp3dec_decode_frame(&m_dec, &m_data[m_cursor],
++				(int)(m_data.size() - m_cursor), m_pcm, &info);
++			if (info.frame_bytes <= 0)
++				return false;
++			m_cursor += info.frame_bytes;
++			if (frames > 0)
++			{
++				if (info.channels > 0)
++					m_channels = info.channels;
++				if (info.hz > 0)
++					m_rate = info.hz;
++				m_pcmLenBytes = frames * m_channels * 2;
++				m_pcmPosBytes = 0;
++				return true;
++			}
++			// frames == 0 with bytes consumed: sync search, keep going.
++		}
++		return false;
++	}
++
++	IAudioStreamEvent *m_pHandler;
++	std::vector<unsigned char> m_data;
++	size_t m_cursor;
++	mp3dec_t m_dec;
++	int m_channels;
++	int m_rate;
++	short m_pcm[MINIMP3_MAX_SAMPLES_PER_FRAME];
++	int m_pcmPosBytes;
++	int m_pcmLenBytes;
++	unsigned int m_framesOutput;
++};
++
++class CVAudioMinimp3 : public IVAudio
++{
++public:
++	virtual IAudioStream *CreateMP3StreamDecoder(IAudioStreamEvent *pEventHandler)
++	{
++		CMinimp3Stream *pStream = new CMinimp3Stream;
++		if (!pStream->Init(pEventHandler))
++		{
++			delete pStream;
++			return NULL;
++		}
++		return pStream;
++	}
++
++	virtual void DestroyMP3StreamDecoder(IAudioStream *pDecoder)
++	{
++		delete static_cast<CMinimp3Stream *>(pDecoder);
++	}
++};
++
++EXPOSE_INTERFACE(CVAudioMinimp3, IVAudio, VAUDIO_INTERFACE_VERSION)
+@end
