@@ -67,6 +67,10 @@ PATCHES = [
      "750d677509765ff574864ed7d80b4c721fe33bdc768f6346c9bfb8deac04908c"),
     ("basic/vs2022-vgui-controls.pdiff",
      "faa887572b0d3597ebccf0859acdfca6588b9e50ae41f2873b160a14ee55aceb"),
+    ("basic/vs2022-runtime-md.pdiff",
+     "c95f538ef6288ae3fbedd592a482c24881401391a75567615b057ae14b3914bd"),
+    ("basic/vs2022-steam-fake.pdiff",
+     "be63824b5986ccbb43953ab385534031aedbf001244016efbe63a66e12b7ecb5"),
 ]
 
 

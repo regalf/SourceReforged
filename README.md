@@ -54,6 +54,8 @@ only organization — the order they are applied in is defined by the
 | `patches/basic/vs2022-vaudio-speex.pdiff` | `f234a77` | `6b0339c` | `816e314d0a9d5c8196813f0cc3fb2f03d75376fb0f2bbf1173a5ec2f656f4008` | VS2022 CMake for vaudio_speex.dll voice codec (libspeex rebuilt from vendored in-tree sources); touched sources converted to pure ASCII (copyright as `(c)`) |
 | `patches/basic/vs2022-dmxloader.pdiff` | `65ecee1` | `a6f5dec` | `750d677509765ff574864ed7d80b4c721fe33bdc768f6346c9bfb8deac04908c` | VS2022 CMake for dmxloader static lib (archive identical to original: 5 objects); touched sources converted to pure ASCII (copyright as `(c)`) |
 | `patches/basic/vs2022-vgui-controls.pdiff` | `f5d8ae3` | `f9bb976` | `faa887572b0d3597ebccf0859acdfca6588b9e50ae41f2873b160a14ee55aceb` | VS2022 CMake for vgui_controls + matsys_controls static libs (archives identical to originals: 74 and 14 objects); touched sources converted to pure ASCII (copyright as `(c)`) |
+| `patches/basic/vs2022-runtime-md.pdiff` | `eebb1bd` | `2571001` | `c95f538ef6288ae3fbedd592a482c24881401391a75567615b057ae14b3914bd` | Switch all modules from static CRT to DLL CRT (/MD): runtime expression fix, memoverride plain CRT declarations (`_CRTIMP` empty) and `/FORCE:MULTIPLE` for UCRT import-alias duplicates |
+| `patches/basic/vs2022-steam-fake.pdiff` | `2571001` | `2a9d58e` | `be63824b5986ccbb43953ab385534031aedbf001244016efbe63a66e12b7ecb5` | Portable fake Steam API (`steam_api` shared lib from source, config-file identity/avatar/friends) + `STEAM_API_MODE=real\|fake` CMake helper for consumers |
 
 ## Prepare external dependencies (before building)
 
@@ -71,6 +73,23 @@ This places e.g. `minimp3.h` (lieff/minimp3, pinned commit, CC0) at
 are git-ignored in the engine tree. Order: **prepare → apply patches →
 build** (preparing first is safe here because the downloaded files are
 new externals no patch hash depends on).
+
+## Steam API backend: `STEAM_API_MODE=real|fake`
+
+Consumers of the Steam API (the engine from its round onward) select the
+backend with one CMake option, via `src_main/cmake/SteamApiMode.cmake`
+(`steam_api_apply_backend(<target>)`):
+
+- `real` — link the original Win32-only prebuilt `steam_api.lib`
+  (full Steam features when the Steam client is present; Win32/x86 only)
+- `fake` — link our portable source-built replacement
+  (`steam_api.dll` from `engine/steam_fake`): identity (persona name,
+  SteamID, avatar, friends) configured by `steam_fake.ini` next to the
+  executable, works on Linux and Win64, no Steam features
+
+Default: `real` on Win32/x86, `fake` everywhere else. A later step may
+replace the fake backend with the modern post-2013 Steamworks SDK
+behind the same option.
 
 ## Applying a patch
 

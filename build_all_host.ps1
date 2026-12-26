@@ -60,7 +60,8 @@ $Modules = @(
     "inputsystem",
     "soundsystem",
     "engine/voice_codecs/minimp3",
-    "engine/voice_codecs/speex"
+    "engine/voice_codecs/speex",
+    "engine/steam_fake"
 )
 
 if ($Clean) {

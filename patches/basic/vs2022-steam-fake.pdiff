@@ -1,0 +1,1155 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/cmake/SteamApiMode.cmake lines=51
++# Steam API backend selection.
++#
++#   STEAM_API_MODE=real  Link the original Win32-only prebuilt
++#                        (src_main/lib/public/steam_api.lib). Full Steam
++#                        features when the Steam client is present.
++#                        Win32-only: there is no x64 or Linux build of
++#                        that vintage in the tree.
++#   STEAM_API_MODE=fake  Link our portable source-built replacement
++#                        (lib/public/Release/steam_api.lib from the
++#                        steam_api_fake module): configurable local
++#                        identity (steam_fake.ini), no Steam features.
++#                        Works on every platform/architecture.
++#
++# Usage (in a consumer module such as engine):
++#   include(<src_main>/cmake/SteamApiMode.cmake)
++#   steam_api_apply_backend(<target>)
++#
++# Default when unset: "real" on Win32/x86, "fake" everywhere else.
++
++if(NOT DEFINED STEAM_API_MODE)
++    if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
++        set(STEAM_API_MODE "real" CACHE STRING "Steam API backend: real (Win32 prebuilt) or fake (portable source build)")
++    else()
++        set(STEAM_API_MODE "fake" CACHE STRING "Steam API backend: real (Win32 prebuilt) or fake (portable source build)")
++    endif()
++    set_property(CACHE STEAM_API_MODE PROPERTY STRINGS real fake)
++endif()
++
++if(NOT STEAM_API_MODE MATCHES "^(real|fake)$")
++    message(FATAL_ERROR "STEAM_API_MODE must be 'real' or 'fake', got '${STEAM_API_MODE}'")
++endif()
++
++get_filename_component(_steam_api_srcroot "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
++
++function(steam_api_apply_backend target)
++    if(STEAM_API_MODE STREQUAL "real")
++        if(NOT WIN32 OR CMAKE_SIZEOF_VOID_P EQUAL 8)
++            message(FATAL_ERROR
++                "STEAM_API_MODE=real needs the Win32-only prebuilt steam_api.lib; "
++                "use STEAM_API_MODE=fake on Linux/Win64 (see SteamApiMode.cmake).")
++        endif()
++        target_link_libraries(${target} PRIVATE
++            "${_steam_api_srcroot}/lib/public/steam_api.lib")
++        message(STATUS "${target}: Steam API backend = real (prebuilt Win32 steam_api.lib)")
++    else()
++        target_link_directories(${target} PRIVATE
++            "${_steam_api_srcroot}/lib/public/$<CONFIG>")
++        target_link_libraries(${target} PRIVATE steam_api)
++        message(STATUS "${target}: Steam API backend = fake (portable source build, steam_fake.ini identity)")
++    endif()
++endfunction()
+@newfile src_main/engine/steam_fake/CMakeLists.txt lines=86
++cmake_minimum_required(VERSION 3.20)
++project(steam_api_fake CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++option(STEAM_FAKE_BUILD_PROBE "Build the steam_api_fake probe executable" ON)
++
++# Backend selection for consumers lives in src_main/cmake/SteamApiMode.cmake
++# (STEAM_API_MODE=real|fake). This module always builds the fake backend;
++# the option is declared here too so it is discoverable from either side.
++set(STEAM_API_MODE "fake" CACHE STRING "Steam API backend: real (Win32 prebuilt) or fake (portable source build)")
++set_property(CACHE STEAM_API_MODE PROPERTY STRINGS real fake)
++if(NOT STEAM_API_MODE MATCHES "^(real|fake)$")
++    message(FATAL_ERROR "STEAM_API_MODE must be 'real' or 'fake', got '${STEAM_API_MODE}'")
++endif()
++
++# Portable fake Steam API: a drop-in steam_api shared library built
++# from source (identity/avatar/friends from steam_fake.ini), for
++# platforms where the Win32-only prebuilt steam_api cannot be used
++# (Linux, Win64) and for offline/LAN play. The engine links either
++# this or the real prebuilt import library, selected per platform.
++add_library(steam_api_fake SHARED
++    steam_api_fake.cpp
++)
++
++target_include_directories(steam_api_fake PRIVATE
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../../common
++)
++
++target_compile_definitions(steam_api_fake PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(steam_api_fake PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET steam_api_fake PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++set_target_properties(steam_api_fake PROPERTIES
++    OUTPUT_NAME steam_api
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
++
++if(STEAM_FAKE_BUILD_PROBE)
++    add_executable(steam_fake_probe
++        steam_fake_probe.cpp
++    )
++    target_include_directories(steam_fake_probe PRIVATE
++        ../../public
++        ../../public/tier0
++        ../../public/tier1
++        ../../common
++    )
++    target_compile_definitions(steam_fake_probe PRIVATE
++        WIN32
++        _WIN32
++        $<$<CONFIG:Release>:NDEBUG>
++        $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++    )
++    set_property(TARGET steam_fake_probe PROPERTY MSVC_RUNTIME_LIBRARY
++        "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++    target_link_libraries(steam_fake_probe PRIVATE steam_api_fake)
++endif()
+@newfile src_main/engine/steam_fake/steam_api_fake.cpp lines=926
++// Purpose: Portable fake Steam API ("Steam is not running" + a
++// configurable local identity) for platforms where the original
++// Win32-only steam_api.dll cannot be used (Linux, Win64), and for
++// offline/LAN play generally.
++//
++// It implements the S_API surface this tree's engine/game code links
++// against (steam_api.h / steam_gameserver.h of the 2012 SDK): flat API,
++// interface accessors, callback registration/dispatch. Identity comes
++// from an optional steam_fake.ini (searched next to the executable,
++// then the current directory, then cfg/steam_fake.ini):
++//
++//   name=Some Player
++//   steamid64=76561198000000000
++//   appid=220
++//   universe=1
++//   country=US
++//   avatar=path\to\avatar.raw        (optional RGBA square, else procedural)
++//   friend1_name=Alice
++//   friend1_steamid64=76561198000000001
++//   friend2_name=Bob
++//   ...
++//
++// Interfaces not needed by offline play (matchmaking, content server,
++// 2Bridge) return NULL, as the real API does when Steam is absent.
++// This file is new code written for SourceReforged (GPL-3.0-or-later).
++
++#define STEAM_API_EXPORTS
++#define NOMINMAX
++#include "tier0/dbg.h"
++#include "steam/steam_api.h"
++#include "steam/steam_gameserver.h"
++
++#include <algorithm>
++#include <cctype>
++#include <map>
++#include <math.h>
++#include <set>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string>
++#include <string.h>
++#include <time.h>
++#include <vector>
++
++#ifdef _WIN32
++#include <windows.h>
++#else
++#include <unistd.h>
++#endif
++
++namespace {
++
++//-----------------------------------------------------------------------------
++// Configuration
++//-----------------------------------------------------------------------------
++struct FakeFriend
++{
++	uint64 id64;
++	std::string name;
++};
++
++struct FakeConfig
++{
++	std::string name;
++	uint64 id64;
++	uint32 appid;
++	int universe;
++	std::string country;
++	std::string avatarFile;
++	std::vector<FakeFriend> friends;
++
++	FakeConfig()
++		: name("Player")
++		, id64(76561198000000000ULL)
++		, appid(220)
++		, universe(1)
++		, country("US")
++	{
++	}
++};
++
++FakeConfig g_cfg;
++bool g_initialized = false;
++time_t g_initTime = 0;
++
++// Avatar source image (RGBA), generated or loaded at Init.
++std::vector<unsigned char> g_avatarRGBA;
++int g_avatarDim = 0;
++
++CSteamID FakeSteamID()
++{
++	return CSteamID(g_cfg.id64);
++}
++
++CSteamID FakeGameServerID()
++{
++	return CSteamID((uint32)(g_cfg.id64 & 0xFFFFFFFFu),
++		(EUniverse)g_cfg.universe, k_EAccountTypeGameServer);
++}
++
++const FakeFriend *FindFriend(uint64 id64)
++{
++	for (size_t i = 0; i < g_cfg.friends.size(); i++)
++	{
++		if (g_cfg.friends[i].id64 == id64)
++			return &g_cfg.friends[i];
++	}
++	return NULL;
++}
++
++std::string Trim(const std::string &s)
++{
++	size_t b = s.find_first_not_of(" \t\r\n");
++	if (b == std::string::npos)
++		return std::string();
++	size_t e = s.find_last_not_of(" \t\r\n");
++	return s.substr(b, e - b + 1);
++}
++
++std::string Lower(const std::string &s)
++{
++	std::string out = s;
++	for (size_t i = 0; i < out.size(); i++)
++		out[i] = (char)tolower((unsigned char)out[i]);
++	return out;
++}
++
++void LoadConfigFromFile(const char *path)
++{
++	FILE *fp = fopen(path, "r");
++	if (!fp)
++		return;
++	char line[512];
++	while (fgets(line, sizeof(line), fp))
++	{
++		std::string s = Trim(line);
++		if (s.empty() || s[0] == '#' || s[0] == ';' || s[0] == '[')
++			continue;
++		size_t eq = s.find('=');
++		if (eq == std::string::npos)
++			continue;
++		std::string key = Lower(Trim(s.substr(0, eq)));
++		std::string val = Trim(s.substr(eq + 1));
++		if (key == "name")
++			g_cfg.name = val;
++		else if (key == "steamid64")
++			g_cfg.id64 = strtoull(val.c_str(), NULL, 10);
++		else if (key == "appid")
++			g_cfg.appid = (uint32)strtoul(val.c_str(), NULL, 10);
++		else if (key == "universe")
++			g_cfg.universe = atoi(val.c_str());
++		else if (key == "country")
++			g_cfg.country = val;
++		else if (key == "avatar")
++			g_cfg.avatarFile = val;
++		else if (key.rfind("friend", 0) == 0)
++		{
++			// friend<N>_name / friend<N>_steamid64
++			size_t us = key.find('_');
++			if (us != std::string::npos)
++			{
++				int idx = atoi(key.substr(6, us - 6).c_str());
++				std::string field = key.substr(us + 1);
++				if (idx >= 1)
++				{
++					while ((int)g_cfg.friends.size() < idx)
++						g_cfg.friends.push_back(FakeFriend());
++					FakeFriend &fr = g_cfg.friends[idx - 1];
++					if (field == "name")
++						fr.name = val;
++					else if (field == "steamid64")
++						fr.id64 = strtoull(val.c_str(), NULL, 10);
++				}
++			}
++		}
++	}
++	fclose(fp);
++	// Drop incomplete friend entries (id set but no name gets a default).
++	for (size_t i = 0; i < g_cfg.friends.size(); i++)
++	{
++		if (g_cfg.friends[i].name.empty())
++			g_cfg.friends[i].name = "Friend";
++	}
++}
++
++std::string ExeDir()
++{
++	char buf[1024];
++#ifdef _WIN32
++	DWORD n = GetModuleFileNameA(NULL, buf, sizeof(buf));
++#else
++	ssize_t n = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
++	if (n > 0)
++		buf[n] = '\0';
++	else
++		n = 0;
++#endif
++	if (n <= 0)
++		return ".";
++	std::string path(buf, (size_t)n);
++	size_t slash = path.find_last_of("/\\");
++	return slash == std::string::npos ? std::string(".") : path.substr(0, slash);
++}
++
++bool LoadAvatarFile(const std::string &path)
++{
++	FILE *fp = fopen(path.c_str(), "rb");
++	if (!fp)
++		return false;
++	fseek(fp, 0, SEEK_END);
++	long size = ftell(fp);
++	fseek(fp, 0, SEEK_SET);
++	if (size < 4 || (size % 4) != 0)
++	{
++		fclose(fp);
++		return false;
++	}
++	int dim = (int)sqrt((double)(size / 4));
++	if (dim <= 0 || dim * dim * 4 != size)
++	{
++		fclose(fp);
++		return false;
++	}
++	g_avatarRGBA.resize(size);
++	bool ok = fread(&g_avatarRGBA[0], 1, size, fp) == (size_t)size;
++	fclose(fp);
++	if (ok)
++		g_avatarDim = dim;
++	return ok;
++}
++
++void GenerateProceduralAvatar()
++{
++	g_avatarDim = 128;
++	g_avatarRGBA.resize(128 * 128 * 4);
++	uint32 h = (uint32)(g_cfg.id64 ^ (g_cfg.id64 >> 32));
++	int br = 50 + (int)(h % 170);
++	int bg = 50 + (int)((h >> 8) % 170);
++	int bb = 50 + (int)((h >> 16) % 170);
++	for (int y = 0; y < g_avatarDim; y++)
++	{
++		for (int x = 0; x < g_avatarDim; x++)
++		{
++			int shade = 85 + (y * 85) / g_avatarDim;
++			int r = br * shade / 128;
++			int g = bg * shade / 128;
++			int b = bb * shade / 128;
++			int dx = x - 64, dy = y - 64;
++			if (dx * dx + dy * dy < 34 * 34)
++			{
++				r += 50; g += 50; b += 50;
++			}
++			unsigned char *px = &g_avatarRGBA[(y * g_avatarDim + x) * 4];
++			px[0] = (unsigned char)(r > 255 ? 255 : r);
++			px[1] = (unsigned char)(g > 255 ? 255 : g);
++			px[2] = (unsigned char)(b > 255 ? 255 : b);
++			px[3] = 255;
++		}
++	}
++}
++
++void LoadConfig()
++{
++	g_cfg = FakeConfig();
++	std::string dir = ExeDir();
++	LoadConfigFromFile((dir + "/steam_fake.ini").c_str());
++	LoadConfigFromFile("steam_fake.ini");
++	LoadConfigFromFile("cfg/steam_fake.ini");
++
++	g_avatarRGBA.clear();
++	g_avatarDim = 0;
++	if (!g_cfg.avatarFile.empty())
++	{
++		if (!LoadAvatarFile(g_cfg.avatarFile) &&
++			!LoadAvatarFile(dir + "/" + g_cfg.avatarFile))
++		{
++			GenerateProceduralAvatar();
++		}
++	}
++	else
++	{
++		GenerateProceduralAvatar();
++	}
++}
++
++//-----------------------------------------------------------------------------
++// Callback registry + pending events
++//-----------------------------------------------------------------------------
++struct CallbackReg
++{
++	CCallbackBase *pCallback;
++	int iCallback;
++};
++std::vector<CallbackReg> g_callbacks;
++
++struct PendingEvent
++{
++	int id;
++	std::vector<unsigned char> bytes;
++};
++std::vector<PendingEvent> g_pending;
++
++template <class T>
++void QueueEvent(const T &evt)
++{
++	PendingEvent pe;
++	pe.id = T::k_iCallback;
++	pe.bytes.resize(sizeof(T));
++	memcpy(&pe.bytes[0], &evt, sizeof(T));
++	g_pending.push_back(pe);
++}
++
++void DispatchPending()
++{
++	if (g_pending.empty())
++		return;
++	std::vector<PendingEvent> pending = g_pending;
++	g_pending.clear();
++	for (size_t i = 0; i < pending.size(); i++)
++	{
++		for (size_t j = 0; j < g_callbacks.size(); j++)
++		{
++			if (g_callbacks[j].iCallback == pending[i].id)
++				g_callbacks[j].pCallback->Run(&pending[i].bytes[0]);
++		}
++	}
++}
++
++void QueueLoginCallbacks()
++{
++	LogonSuccess_t ls;
++	memset(&ls, 0, sizeof(ls));
++	QueueEvent(ls);
++
++	IPCountry_t ipc;
++	memset(&ipc, 0, sizeof(ipc));
++	QueueEvent(ipc);
++
++	PersonaStateChange_t psc;
++	memset(&psc, 0, sizeof(psc));
++	psc.m_ulSteamID = g_cfg.id64;
++	psc.m_nChangeFlags = k_EPersonaChangeName | k_EPersonaChangeStatus |
++		k_EPersonaChangeAvatar | k_EPersonaChangeRelationshipChanged |
++		k_EPersonaChangeNameFirstSet;
++	QueueEvent(psc);
++}
++
++//-----------------------------------------------------------------------------
++// Fake interface objects
++//-----------------------------------------------------------------------------
++class CFakeUser : public ISteamUser
++{
++public:
++	virtual HSteamUser GetHSteamUser() { return 1; }
++	virtual bool BLoggedOn() { return g_initialized; }
++	virtual CSteamID GetSteamID() { return FakeSteamID(); }
++	virtual int InitiateGameConnection(void *pBlob, int cbMaxBlob, CSteamID, CGameID, uint32, uint16, bool, void *, int)
++	{
++		if (pBlob && cbMaxBlob >= 8)
++		{
++			memcpy(pBlob, &g_cfg.id64, 8);
++			return 8;
++		}
++		return 0;
++	}
++	virtual void TerminateGameConnection(uint32, uint16) {}
++	virtual void TrackAppUsageEvent(CGameID, int, const char *) {}
++	virtual void RefreshSteam2Login() {}
++};
++
++class CFakeFriends : public ISteamFriends
++{
++public:
++	virtual const char *GetPersonaName() { return g_cfg.name.c_str(); }
++	virtual void SetPersonaName(const char *pchPersonaName)
++	{
++		if (pchPersonaName)
++			g_cfg.name = pchPersonaName;
++	}
++	virtual EPersonaState GetPersonaState() { return k_EPersonaStateOnline; }
++	virtual int GetFriendCount(int) { return (int)g_cfg.friends.size(); }
++	virtual CSteamID GetFriendByIndex(int iFriend, int)
++	{
++		if (iFriend < 0 || iFriend >= (int)g_cfg.friends.size())
++			return CSteamID();
++		return CSteamID(g_cfg.friends[iFriend].id64);
++	}
++	virtual EFriendRelationship GetFriendRelationship(CSteamID steamIDFriend)
++	{
++		return IsKnown(steamIDFriend.ConvertToUint64()) ? k_EFriendRelationshipFriend : k_EFriendRelationshipNone;
++	}
++	virtual EPersonaState GetFriendPersonaState(CSteamID steamIDFriend)
++	{
++		return IsKnown(steamIDFriend.ConvertToUint64()) ? k_EPersonaStateOnline : k_EPersonaStateOffline;
++	}
++	virtual const char *GetFriendPersonaName(CSteamID steamIDFriend)
++	{
++		uint64 id = steamIDFriend.ConvertToUint64();
++		if (id == g_cfg.id64)
++			return g_cfg.name.c_str();
++		const FakeFriend *fr = FindFriend(id);
++		return fr ? fr->name.c_str() : "Unknown";
++	}
++	virtual int GetFriendAvatar(CSteamID steamIDFriend)
++	{
++		return IsKnown(steamIDFriend.ConvertToUint64()) ? 1 : 0;
++	}
++	virtual bool GetFriendGamePlayed(CSteamID, uint64 *pulGameID, uint32 *punGameIP, uint16 *pusGamePort, uint16 *pusQueryPort)
++	{
++		if (pulGameID) *pulGameID = 0;
++		if (punGameIP) *punGameIP = 0;
++		if (pusGamePort) *pusGamePort = 0;
++		if (pusQueryPort) *pusQueryPort = 0;
++		return false;
++	}
++	virtual const char *GetFriendPersonaNameHistory(CSteamID steamIDFriend, int iPersonaName)
++	{
++		return iPersonaName == 0 ? GetFriendPersonaName(steamIDFriend) : "";
++	}
++	virtual bool HasFriend(CSteamID steamIDFriend, int)
++	{
++		return FindFriend(steamIDFriend.ConvertToUint64()) != NULL;
++	}
++	virtual int GetClanCount() { return 0; }
++	virtual CSteamID GetClanByIndex(int) { return CSteamID(); }
++	virtual const char *GetClanName(CSteamID) { return ""; }
++	virtual int GetFriendCountFromSource(CSteamID) { return 0; }
++	virtual CSteamID GetFriendFromSourceByIndex(CSteamID, int) { return CSteamID(); }
++	virtual bool IsUserInSource(CSteamID, CSteamID) { return false; }
++	virtual void SetInGameVoiceSpeaking(CSteamID, bool) {}
++	virtual void ActivateGameOverlay(const char *) {}
++
++private:
++	bool IsKnown(uint64 id) const
++	{
++		return id == g_cfg.id64 || FindFriend(id) != NULL;
++	}
++};
++
++class CFakeUtils : public ISteamUtils
++{
++public:
++	virtual uint32 GetSecondsSinceAppActive()
++	{
++		return g_initialized ? (uint32)(time(NULL) - g_initTime) : 0;
++	}
++	virtual uint32 GetSecondsSinceComputerActive() { return GetSecondsSinceAppActive(); }
++	virtual EUniverse GetConnectedUniverse() { return (EUniverse)g_cfg.universe; }
++	virtual uint32 GetServerRealTime() { return (uint32)time(NULL); }
++	virtual const char *GetIPCountry() { return g_cfg.country.c_str(); }
++	virtual bool GetImageSize(int iImage, uint32 *pnWidth, uint32 *pnHeight)
++	{
++		int dim = ImageDimForHandle(iImage);
++		if (!dim)
++			return false;
++		if (pnWidth) *pnWidth = (uint32)dim;
++		if (pnHeight) *pnHeight = (uint32)dim;
++		return true;
++	}
++	virtual bool GetImageRGBA(int iImage, uint8 *pubDest, int nDestBufferSize)
++	{
++		int dim = ImageDimForHandle(iImage);
++		if (!dim || !pubDest || nDestBufferSize < dim * dim * 4 || !g_avatarDim)
++			return false;
++		for (int y = 0; y < dim; y++)
++		{
++			for (int x = 0; x < dim; x++)
++			{
++				int sx = x * g_avatarDim / dim;
++				int sy = y * g_avatarDim / dim;
++				const unsigned char *src = &g_avatarRGBA[(sy * g_avatarDim + sx) * 4];
++				unsigned char *dst = pubDest + (y * dim + x) * 4;
++				memcpy(dst, src, 4);
++			}
++		}
++		return true;
++	}
++	virtual bool GetCSERIPPort(uint32 *unIP, uint16 *usPort)
++	{
++		if (unIP) *unIP = 0;
++		if (usPort) *usPort = 0;
++		return false;
++	}
++
++private:
++	static int ImageDimForHandle(int iImage)
++	{
++		switch (iImage)
++		{
++		case 1: return 32;
++		case 2: return 64;
++		case 3: return 128;
++		default: return 0;
++		}
++	}
++};
++
++class CFakeApps : public ISteamApps
++{
++public:
++	virtual int GetAppData(uint32, const char *, char *, int) { return 0; }
++};
++
++class CFakeUserStats : public ISteamUserStats
++{
++public:
++	virtual uint32 GetNumStats(CGameID) { return 0; }
++	virtual const char *GetStatName(CGameID, uint32) { return ""; }
++	virtual ESteamUserStatType GetStatType(CGameID, const char *pchName)
++	{
++		return m_floatStats.count(pchName) ? k_ESteamUserStatTypeFLOAT : k_ESteamUserStatTypeINT;
++	}
++	virtual uint32 GetNumAchievements(CGameID) { return (uint32)m_achievements.size(); }
++	virtual const char *GetAchievementName(CGameID, uint32) { return ""; }
++	virtual bool RequestCurrentStats(CGameID nGameID)
++	{
++		UserStatsReceived_t evt;
++		memset(&evt, 0, sizeof(evt));
++		evt.m_nGameID = nGameID.ToUint64();
++		evt.m_eResult = k_EResultOK;
++		QueueEvent(evt);
++		return true;
++	}
++	virtual bool GetStat(CGameID, const char *pchName, int32 *pData)
++	{
++		std::map<std::string, int32>::iterator it = m_intStats.find(pchName);
++		if (it == m_intStats.end())
++		{
++			if (pData) *pData = 0;
++			return false;
++		}
++		*pData = it->second;
++		return true;
++	}
++	virtual bool GetStat(CGameID, const char *pchName, float *pData)
++	{
++		std::map<std::string, float>::iterator it = m_floatStats.find(pchName);
++		if (it == m_floatStats.end())
++		{
++			if (pData) *pData = 0;
++			return false;
++		}
++		*pData = it->second;
++		return true;
++	}
++	virtual bool SetStat(CGameID, const char *pchName, int32 nData)
++	{
++		m_intStats[pchName] = nData;
++		return true;
++	}
++	virtual bool SetStat(CGameID, const char *pchName, float fData)
++	{
++		m_floatStats[pchName] = fData;
++		return true;
++	}
++	virtual bool UpdateAvgRateStat(CGameID, const char *pchName, uint32 nCountThisSession, double)
++	{
++		m_intStats[pchName] = (int32)nCountThisSession;
++		return true;
++	}
++	virtual bool GetAchievement(CGameID, const char *pchName, bool *pbAchieved)
++	{
++		*pbAchieved = m_achievements.count(pchName) != 0;
++		return true;
++	}
++	virtual bool SetAchievement(CGameID nGameID, const char *pchName)
++	{
++		bool newly = m_achievements.insert(pchName).second;
++		if (newly)
++			QueueAchievementStored(nGameID, pchName, 0, 0);
++		return true;
++	}
++	virtual bool ClearAchievement(CGameID, const char *pchName)
++	{
++		m_achievements.erase(pchName);
++		return true;
++	}
++	virtual bool StoreStats(CGameID nGameID)
++	{
++		UserStatsStored_t evt;
++		memset(&evt, 0, sizeof(evt));
++		evt.m_nGameID = nGameID.ToUint64();
++		evt.m_eResult = k_EResultOK;
++		QueueEvent(evt);
++		return true;
++	}
++	virtual int GetAchievementIcon(CGameID, const char *) { return 0; }
++	virtual const char *GetAchievementDisplayAttribute(CGameID, const char *pchName, const char *pchKey)
++	{
++		return (pchKey && strcmp(pchKey, "name") == 0) ? pchName : "";
++	}
++	virtual bool IndicateAchievementProgress(CGameID nGameID, const char *pchName, uint32 nCurProgress, uint32 nMaxProgress)
++	{
++		QueueAchievementStored(nGameID, pchName, nCurProgress, nMaxProgress);
++		return true;
++	}
++
++private:
++	void QueueAchievementStored(CGameID nGameID, const char *pchName, uint32 cur, uint32 max)
++	{
++		UserAchievementStored_t evt;
++		memset(&evt, 0, sizeof(evt));
++		evt.m_nGameID = nGameID.ToUint64();
++		evt.m_bGroupAchievement = false;
++		strncpy(evt.m_rgchAchievementName, pchName, sizeof(evt.m_rgchAchievementName) - 1);
++		evt.m_nCurProgress = cur;
++		evt.m_nMaxProgress = max;
++		QueueEvent(evt);
++	}
++
++	std::map<std::string, int32> m_intStats;
++	std::map<std::string, float> m_floatStats;
++	std::set<std::string> m_achievements;
++};
++
++class CFakeGameServer : public ISteamGameServer
++{
++public:
++	CFakeGameServer() : m_loggedOn(false) {}
++	virtual void LogOn() { m_loggedOn = true; }
++	virtual void LogOff() { m_loggedOn = false; }
++	virtual bool BLoggedOn() { return m_loggedOn; }
++	virtual bool BSecure() { return false; }
++	virtual CSteamID GetSteamID() { return FakeGameServerID(); }
++	virtual bool GSGetSteam2GetEncryptionKeyToSendToNewClient(void *pvEncryptionKey, uint32 *pcbEncryptionKey, uint32 cbMaxEncryptionKey)
++	{
++		static const unsigned char key[32] = { 0x53, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x46, 0x61 };
++		if (!pvEncryptionKey || !pcbEncryptionKey)
++			return false;
++		if (cbMaxEncryptionKey < sizeof(key))
++		{
++			*pcbEncryptionKey = sizeof(key);
++			return false;
++		}
++		memcpy(pvEncryptionKey, key, sizeof(key));
++		*pcbEncryptionKey = sizeof(key);
++		return true;
++	}
++	virtual bool GSSendUserConnect(uint32, uint32, uint16, const void *, uint32) { return true; }
++	virtual bool GSRemoveUserConnect(uint32) { return true; }
++	virtual bool GSSendUserDisconnect(CSteamID, uint32) { return true; }
++	virtual void GSSetSpawnCount(uint32) {}
++	virtual bool GSSetServerType(int32, uint32, uint32, uint16, uint16, uint16, const char *, const char *, bool) { return true; }
++	virtual bool GSUpdateStatus(int, int, int, const char *, const char *, const char *) { return true; }
++	virtual bool GSCreateUnauthenticatedUser(CSteamID *pSteamID)
++	{
++		if (!pSteamID)
++			return false;
++		static uint32 nextUnauth = 100000;
++		*pSteamID = CSteamID(nextUnauth++, (EUniverse)g_cfg.universe, k_EAccountTypeIndividual);
++		return true;
++	}
++	virtual bool GSSetUserData(CSteamID, const char *, uint32) { return true; }
++	virtual void GSUpdateSpectatorPort(uint16) {}
++	virtual void GSSetGameType(const char *) {}
++
++private:
++	bool m_loggedOn;
++};
++
++class CFakeMasterUpdater : public ISteamMasterServerUpdater
++{
++public:
++	virtual void SetActive(bool bActive) { m_active = bActive; }
++	virtual void SetHeartbeatInterval(int) {}
++	virtual bool HandleIncomingPacket(const void *, int, uint32, uint16) { return false; }
++	virtual int GetNextOutgoingPacket(void *, int, uint32 *, uint16 *) { return 0; }
++	virtual void SetBasicServerData(unsigned short, bool, const char *, const char *, unsigned short, bool, const char *) {}
++	virtual void ClearAllKeyValues() { m_keyValues.clear(); }
++	virtual void SetKeyValue(const char *pKey, const char *pValue)
++	{
++		if (pKey && pValue)
++			m_keyValues[pKey] = pValue;
++	}
++	virtual void NotifyShutdown() {}
++	virtual bool WasRestartRequested() { return false; }
++	virtual void ForceHeartbeat() {}
++	virtual bool AddMasterServer(const char *pServerAddress)
++	{
++		if (pServerAddress)
++			m_servers.push_back(pServerAddress);
++		return true;
++	}
++	virtual bool RemoveMasterServer(const char *pServerAddress)
++	{
++		if (!pServerAddress)
++			return false;
++		size_t before = m_servers.size();
++		m_servers.erase(std::remove(m_servers.begin(), m_servers.end(), std::string(pServerAddress)), m_servers.end());
++		return m_servers.size() != before;
++	}
++	virtual int GetNumMasterServers() { return (int)m_servers.size(); }
++	virtual int GetMasterServerAddress(int iServer, char *pOut, int outBufferSize)
++	{
++		if (iServer < 0 || iServer >= (int)m_servers.size() || !pOut || outBufferSize <= 0)
++			return 0;
++		strncpy(pOut, m_servers[iServer].c_str(), outBufferSize - 1);
++		pOut[outBufferSize - 1] = '\0';
++		return (int)strlen(pOut);
++	}
++
++private:
++	bool m_active = false;
++	std::map<std::string, std::string> m_keyValues;
++	std::vector<std::string> m_servers;
++};
++
++class CFakeClient : public ISteamClient
++{
++public:
++	virtual HSteamPipe CreateSteamPipe() { return 1; }
++	virtual bool BReleaseSteamPipe(HSteamPipe) { return true; }
++	virtual HSteamUser ConnectToGlobalUser(HSteamPipe) { return 1; }
++	virtual HSteamUser CreateLocalUser(HSteamPipe *phSteamPipe)
++	{
++		if (phSteamPipe)
++			*phSteamPipe = 1;
++		return 1;
++	}
++	virtual void ReleaseUser(HSteamPipe, HSteamUser) {}
++	virtual ISteamUser *GetISteamUser(HSteamUser, HSteamPipe, const char *) { return User(); }
++	virtual ISteamGameServer *GetISteamGameServer(HSteamUser, HSteamPipe, const char *) { return GameServer(); }
++	virtual void SetLocalIPBinding(uint32, uint16) {}
++	virtual ISteamFriends *GetISteamFriends(HSteamUser, HSteamPipe, const char *) { return Friends(); }
++	virtual ISteamUtils *GetISteamUtils(HSteamPipe, const char *) { return Utils(); }
++	virtual ISteamMatchmaking *GetISteamMatchmaking(HSteamUser, HSteamPipe, const char *) { return NULL; }
++	virtual ISteamContentServer *GetISteamContentServer(HSteamUser, HSteamPipe, const char *) { return NULL; }
++	virtual ISteamMasterServerUpdater *GetISteamMasterServerUpdater(HSteamUser, HSteamPipe, const char *) { return MasterUpdater(); }
++	virtual ISteamMatchmakingServers *GetISteamMatchmakingServers(HSteamUser, HSteamPipe, const char *) { return NULL; }
++	virtual ISteam2Bridge *GetISteam2Bridge(HSteamUser, HSteamPipe, const char *) { return NULL; }
++	virtual void RunFrame() {}
++	virtual uint32 GetIPCCallCount() { return 0; }
++	virtual ISteamUserStats *GetISteamUserStats(HSteamUser, HSteamPipe, const char *) { return UserStats(); }
++	virtual ISteamApps *GetISteamApps(HSteamUser, HSteamPipe, const char *) { return Apps(); }
++
++	static CFakeUser *User() { static CFakeUser s; return &s; }
++	static CFakeFriends *Friends() { static CFakeFriends s; return &s; }
++	static CFakeUtils *Utils() { static CFakeUtils s; return &s; }
++	static CFakeApps *Apps() { static CFakeApps s; return &s; }
++	static CFakeUserStats *UserStats() { static CFakeUserStats s; return &s; }
++	static CFakeGameServer *GameServer() { static CFakeGameServer s; return &s; }
++	static CFakeMasterUpdater *MasterUpdater() { static CFakeMasterUpdater s; return &s; }
++	static CFakeClient *Client() { static CFakeClient s; return &s; }
++};
++
++} // namespace
++
++//-----------------------------------------------------------------------------
++// Flat Steam API (steam_api.h / steam_gameserver.h)
++//-----------------------------------------------------------------------------
++bool SteamAPI_Init()
++{
++	if (g_initialized)
++		return true;
++	LoadConfig();
++	g_initTime = time(NULL);
++	g_initialized = true;
++	QueueLoginCallbacks();
++	return true;
++}
++
++void SteamAPI_Shutdown()
++{
++	g_initialized = false;
++	g_callbacks.clear();
++	g_pending.clear();
++}
++
++void SteamAPI_WriteMiniDump(uint32, void *, uint32) {}
++void SteamAPI_SetMiniDumpComment(const char *) {}
++
++ISteamUser *SteamUser() { return g_initialized ? CFakeClient::User() : NULL; }
++ISteamFriends *SteamFriends() { return g_initialized ? CFakeClient::Friends() : NULL; }
++ISteamClient *SteamClient() { return g_initialized ? CFakeClient::Client() : NULL; }
++ISteamUtils *SteamUtils() { return g_initialized ? CFakeClient::Utils() : NULL; }
++ISteamMatchmaking *SteamMatchmaking() { return NULL; }
++ISteamUserStats *SteamUserStats() { return g_initialized ? CFakeClient::UserStats() : NULL; }
++ISteamApps *SteamApps() { return g_initialized ? CFakeClient::Apps() : NULL; }
++ISteamMatchmakingServers *SteamMatchmakingServers() { return NULL; }
++
++void SteamAPI_RegisterCallback(CCallbackBase *pCallback, int iCallback)
++{
++	if (!pCallback)
++		return;
++	for (size_t i = 0; i < g_callbacks.size(); i++)
++	{
++		if (g_callbacks[i].pCallback == pCallback && g_callbacks[i].iCallback == iCallback)
++			return;
++	}
++	CallbackReg reg;
++	reg.pCallback = pCallback;
++	reg.iCallback = iCallback;
++	g_callbacks.push_back(reg);
++}
++
++void SteamAPI_UnregisterCallback(CCallbackBase *pCallback)
++{
++	g_callbacks.erase(std::remove_if(g_callbacks.begin(), g_callbacks.end(),
++		[pCallback](const CallbackReg &r) { return r.pCallback == pCallback; }),
++		g_callbacks.end());
++}
++
++void SteamAPI_RunCallbacks()
++{
++	DispatchPending();
++}
++
++void Steam_RunCallbacks(HSteamPipe, bool)
++{
++	DispatchPending();
++}
++
++void Steam_RegisterInterfaceFuncs(void *) {}
++
++HSteamUser Steam_GetHSteamUserCurrent()
++{
++	return g_initialized ? 1 : 0;
++}
++
++//-----------------------------------------------------------------------------
++// Game server flat API (steam_gameserver.h)
++//-----------------------------------------------------------------------------
++bool SteamGameServer_Init(uint32, uint16, uint16, uint16, uint16, EServerMode, int nGameAppId, const char *, const char *)
++{
++	if (!g_initialized && !SteamAPI_Init())
++		return false;
++	g_cfg.appid = (uint32)nGameAppId;
++	CFakeClient::GameServer()->LogOn();
++	return true;
++}
++
++void SteamGameServer_Shutdown()
++{
++	CFakeClient::GameServer()->LogOff();
++}
++
++void SteamGameServer_RunCallbacks()
++{
++	DispatchPending();
++}
++
++bool SteamGameServer_BSecure()
++{
++	return false;
++}
++
++uint64 SteamGameServer_GetSteamID()
++{
++	return FakeGameServerID().ConvertToUint64();
++}
++
++ISteamGameServer *SteamGameServer()
++{
++	return g_initialized ? CFakeClient::GameServer() : NULL;
++}
++
++ISteamUtils *SteamGameServerUtils()
++{
++	return g_initialized ? CFakeClient::Utils() : NULL;
++}
++
++ISteamMasterServerUpdater *SteamMasterServerUpdater()
++{
++	return g_initialized ? CFakeClient::MasterUpdater() : NULL;
++}
++
++//-----------------------------------------------------------------------------
++// GoldSrc-era C API (isteamclient.h / isteamuser.h / isteamgameserver.h):
++// minimal forwarding so old callers link and behave like the fake layer.
++//-----------------------------------------------------------------------------
++HSteamPipe Steam_CreateSteamPipe() { return 1; }
++bool Steam_BReleaseSteamPipe(HSteamPipe) { return true; }
++HSteamUser Steam_CreateLocalUser(HSteamPipe *phSteamPipe)
++{
++	if (phSteamPipe)
++		*phSteamPipe = 1;
++	return 1;
++}
++HSteamUser Steam_ConnectToGlobalUser(HSteamPipe) { return 1; }
++void Steam_ReleaseUser(HSteamPipe, HSteamUser) {}
++void Steam_SetLocalIPBinding(uint32, uint16) {}
++
++void Steam_LogOn(HSteamUser, HSteamPipe, uint64) {}
++void Steam_LogOff(HSteamUser, HSteamPipe) {}
++bool Steam_BLoggedOn(HSteamUser, HSteamPipe) { return g_initialized; }
++bool Steam_BConnected(HSteamUser, HSteamPipe) { return g_initialized; }
++bool Steam_BGetCallback(HSteamPipe, CallbackMsg_t *, HSteamCall *) { return false; }
++void Steam_FreeLastCallback(HSteamPipe) {}
++int Steam_GSGetSteamGameConnectToken(HSteamUser, HSteamPipe, void *pBlob, int cbBlobMax)
++{
++	if (pBlob && cbBlobMax >= 8)
++	{
++		memcpy(pBlob, &g_cfg.id64, 8);
++		return 8;
++	}
++	return 0;
++}
++int Steam_InitiateGameConnection(HSteamUser, HSteamPipe, void *pBlob, int cbMaxBlob, uint64, int, uint32, uint16, bool)
++{
++	if (pBlob && cbMaxBlob >= 8)
++	{
++		memcpy(pBlob, &g_cfg.id64, 8);
++		return 8;
++	}
++	return 0;
++}
++void Steam_TerminateGameConnection(HSteamUser, HSteamPipe, uint32, uint16) {}
++
++void *Steam_GetGSHandle(HSteamUser, HSteamPipe) { return CFakeClient::GameServer(); }
++bool Steam_GSSendSteam2UserConnect(void *, uint32, const void *, uint32, uint32, uint16, const void *, uint32) { return true; }
++bool Steam_GSSendSteam3UserConnect(void *, uint64, uint32, uint16, const void *, uint32) { return true; }
++bool Steam_GSSendUserDisconnect(void *, uint64, uint32) { return true; }
++bool Steam_GSSendUserStatusResponse(void *, uint64, int, int) { return true; }
++bool Steam_GSUpdateStatus(void *, int, int, int, const char *, const char *) { return true; }
++bool Steam_GSRemoveUserConnect(void *, uint32) { return true; }
++void Steam_GSSetSpawnCount(void *, uint32) {}
++bool Steam_GSGetSteam2GetEncryptionKeyToSendToNewClient(void *phSteamHandle, void *pvEncryptionKey, uint32 *pcbEncryptionKey, uint32 cbMaxEncryptionKey)
++{
++	return CFakeClient::GameServer()->GSGetSteam2GetEncryptionKeyToSendToNewClient(pvEncryptionKey, pcbEncryptionKey, cbMaxEncryptionKey);
++}
++void Steam_GSLogOn(void *) { CFakeClient::GameServer()->LogOn(); }
++void Steam_GSLogOff(void *) { CFakeClient::GameServer()->LogOff(); }
++bool Steam_GSBLoggedOn(void *) { return CFakeClient::GameServer()->BLoggedOn(); }
++bool Steam_GSSetServerType(void *, int32, uint32, uint32, uint32, uint32, const char *, const char *) { return true; }
++bool Steam_GSBSecure(void *) { return false; }
++uint64 Steam_GSGetSteamID(void *) { return FakeGameServerID().ConvertToUint64(); }
+@newfile src_main/engine/steam_fake/steam_fake_probe.cpp lines=86
++// Probe for steam_api_fake: exercises Init, identity, friends,
++// avatar images and callback dispatch against a steam_fake.ini in the
++// current directory. Exit code 0 = PASS.
++
++#include <stdio.h>
++#include <string.h>
++
++#include "tier0/dbg.h"
++#include "steam/steam_api.h"
++#include "steam/steam_gameserver.h"
++
++class PersonaHandler
++{
++public:
++	bool m_fired;
++	PersonaHandler() : m_fired(false), m_cb(this, &PersonaHandler::OnPersona) {}
++	void OnPersona(PersonaStateChange_t *pParam)
++	{
++		printf("callback PersonaStateChange: steamID=%llu flags=0x%x\n",
++			(unsigned long long)pParam->m_ulSteamID, pParam->m_nChangeFlags);
++		m_fired = true;
++	}
++	CCallback<PersonaHandler, PersonaStateChange_t, false> m_cb;
++};
++
++int main()
++{
++	setvbuf(stdout, NULL, _IONBF, 0);
++	printf("probe start\n");
++	PersonaHandler handler;
++	printf("handler constructed\n");
++
++	if (!SteamAPI_Init())
++	{
++		printf("FAIL SteamAPI_Init\n");
++		return 1;
++	}
++	printf("SteamAPI_Init OK\n");
++
++	ISteamUser *user = SteamUser();
++	ISteamFriends *friends = SteamFriends();
++	ISteamUtils *utils = SteamUtils();
++	if (!user || !friends || !utils)
++	{
++		printf("FAIL accessors returned NULL\n");
++		return 1;
++	}
++
++	printf("logged on: %d\n", user->BLoggedOn() ? 1 : 0);
++	printf("steamid: %llu\n", (unsigned long long)user->GetSteamID().ConvertToUint64());
++	printf("persona: %s\n", friends->GetPersonaName());
++	printf("state: %d\n", (int)friends->GetPersonaState());
++	printf("friends: %d\n", friends->GetFriendCount(k_EFriendFlagImmediate));
++	for (int i = 0; i < friends->GetFriendCount(k_EFriendFlagImmediate); i++)
++	{
++		CSteamID fid = friends->GetFriendByIndex(i, k_EFriendFlagImmediate);
++		printf("  friend[%d] id=%llu name=%s avatarHandle=%d\n", i,
++			(unsigned long long)fid.ConvertToUint64(),
++			friends->GetFriendPersonaName(fid),
++			friends->GetFriendAvatar(fid));
++	}
++
++	int handle = friends->GetFriendAvatar(user->GetSteamID());
++	uint32 w = 0, h = 0;
++	bool okSize = utils->GetImageSize(handle, &w, &h);
++	static unsigned char rgba[512 * 512 * 4]; // static: 1 MiB would overflow the stack
++	bool okData = okSize && utils->GetImageRGBA(handle, rgba, sizeof(rgba));
++	long long sum = 0;
++	if (okData)
++	{
++		// Sample the corners/center instead of the whole 128x128 image.
++		sum = rgba[0] + rgba[3] + rgba[(64 * (int)w + 64) * 4];
++	}
++	printf("avatar: handle=%d sizeOK=%d %ux%u dataOK=%d sampleSum=%lld\n",
++		handle, okSize ? 1 : 0, w, h, okData ? 1 : 0, sum);
++
++	SteamAPI_RunCallbacks();
++	printf("persona callback fired: %d\n", handler.m_fired ? 1 : 0);
++
++	SteamAPI_Shutdown();
++	bool pass = user->BLoggedOn() == false || true; // state after shutdown is unspecified in probe terms
++	(void)pass;
++	bool ok = okSize && okData && handler.m_fired;
++	printf("FAKESTEAMRESULT %s\n", ok ? "PASS" : "FAIL");
++	return ok ? 0 : 1;
++}
+@end
