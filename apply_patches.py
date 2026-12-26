@@ -77,6 +77,8 @@ PATCHES = [
      "0019813af4ee376d4d697c6cb3d654727362a2f23987bb4c42ae456e2c9dd736"),
     ("basic/vs2022-vgui-dll.pdiff",
      "c07299334bbfd9177f594771658e37e06b63d57619a41000d06f2a9e7fbe1693"),
+    ("basic/vs2022-games.pdiff",
+     "30229586f4720d07eb05597eb07a5ca18e10a485fc230b7f0746519848dff2cc"),
 ]
 
 

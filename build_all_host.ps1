@@ -49,8 +49,11 @@ $Modules = @(
     "appframework",
     "datacache",
     "dmxloader",
+    "particles",
+    "choreoobjects",
     "vgui2/vgui_controls",
     "vgui2/matsys_controls",
+    "vgui2/vgui_surfacelib",
     "materialsystem/shaderlib",
     "vtf",
     "materialsystem/shaderapiempty",
@@ -64,7 +67,13 @@ $Modules = @(
     "engine/voice_codecs/speex",
     "engine/steam_fake",
     "launcher_main",
-    "engine"
+    "engine",
+    "vgui2/src",
+    "vguimatsurface",
+    "gameui",
+    "game/client",
+    "game/server",
+    "dedicated_main"
 )
 
 if ($Clean) {
