@@ -157,3 +157,32 @@ CRT. Modules link earlier modules by name from `lib/public/Release`;
 `build_all_host.ps1` rebuilds everything from scratch in dependency
 order. A single superbuild can replace this later without changing
 module boundaries.
+
+## D11. libjpeg: keep rebuilt IJG jpeg6b for now; libjpeg-turbo evaluated for later
+
+**Context.** The tree vendors IJG libjpeg 6b sources
+(`utils/jpeglib`, headers in `public/jpeglib`, `JPEG_LIB_VERSION 62`).
+We already rebuild them from source like bzip2 (the prebuilt VC-era
+`.lib` references the removed `__iob_func`). The maintained successor
+is libjpeg-turbo (3.2.2 verified: official source tarball SHA-256
+`6d47c2b5…` matches the release digest).
+
+**Verification (header diff, 2026-12-26).** Turbo's `jpeglib.h` is an
+additive superset of the in-tree v62 header: zero removed declarations,
+`jpeg_decompress_struct` grows 78→84 fields and `jpeg_compress_struct`
+57→67 with none removed, `jpeg_error_mgr` unchanged. Engine JPEG use
+is a tiny surface (create compress/decompress, scanline I/O, stdio
+dest/source, error manager; screenshot path), with no
+`JPEG_LIB_VERSION` checks in engine code. No engine code changes are
+expected — headers and library must simply switch together.
+
+**Decision.** Deferred, not now. JPEG in this engine is a cold path
+(screenshots and occasional texture loads), so turbo's SIMD speed buys
+almost nothing today, while swapping means a new pinned download via
+`prepare.py` (like minimp3), turbo's own CMake/NASM considerations, and
+re-verification — churn right after the first successful engine build.
+The real arguments for turbo are security fixes vs jpeg6b CVEs and
+active maintenance. Revisit as an isolated spike after the engine runs
+end-to-end: build turbo (SIMD off first), compile the JPEG consumers
+against its headers, roundtrip-test encode/decode vs jpeg6b output,
+then decide. Until then the rebuilt in-tree jpeg6b stays.
