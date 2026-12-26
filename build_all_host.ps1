@@ -1,0 +1,87 @@
+<#
+.SYNOPSIS
+    Build every VS2022/CMake module of a patched Source 2007 tree, in
+    dependency order.
+
+.DESCRIPTION
+    Each module is configured and built standalone (per-module
+    CMakeLists.txt, Visual Studio 17 2022 generator, Win32, Release).
+    Modules link earlier modules by name from src_main/lib/public/Release,
+    so the order below matters and the build stops at the first failure.
+
+    Run prepare.py and apply_patches.py first. Use -Clean to wipe every
+    build2022 directory and src_main/lib/public/Release/*.lib first,
+    proving the tree builds from scratch.
+
+.EXAMPLE
+    .\build_all_host.ps1 -Tree C:\path\to\se2007_src -Clean
+#>
+param(
+    [string]$Tree = "",
+    [switch]$Clean
+)
+
+$ErrorActionPreference = Stop
+
+if (-not $Tree) {
+    $candidate = Join-Path (Split-Path $PSScriptRoot -Parent) "se2007_src"
+    if (Test-Path $candidate) { $Tree = $candidate }
+}
+if (-not $Tree -or -not (Test-Path (Join-Path $Tree "src_main"))) {
+    throw "Usage: .\build_all_host.ps1 -Tree <engine-tree-root-containing-src_main>"
+}
+$Tree = (Resolve-Path $Tree).Path
+$Src = Join-Path $Tree "src_main"
+
+# Dependency order: SDK-free support layer, services, shader chain,
+# audio/input plugins, UI controls.
+$Modules = @(
+    "utils/bzip2",
+    "tier0",
+    "tier1",
+    "mathlib",
+    "vstdlib",
+    "tier2",
+    "bitmap",
+    "tier3",
+    "filesystem",
+    "appframework",
+    "datacache",
+    "dmxloader",
+    "vgui2/vgui_controls",
+    "vgui2/matsys_controls",
+    "materialsystem/shaderlib",
+    "vtf",
+    "materialsystem/shaderapiempty",
+    "materialsystem/shaderapidx9",
+    "materialsystem",
+    "materialsystem/stdshaders",
+    "studiorender",
+    "inputsystem",
+    "soundsystem",
+    "engine/voice_codecs/minimp3",
+    "engine/voice_codecs/speex"
+)
+
+if ($Clean) {
+    $releaseLibs = Join-Path $Src "lib/public/Release"
+    if (Test-Path $releaseLibs) {
+        Remove-Item (Join-Path $releaseLibs "*.lib") -Force -ErrorAction SilentlyContinue
+        Write-Host "cleaned lib/public/Release/*.lib"
+    }
+}
+
+foreach ($module in $Modules) {
+    $dir = Join-Path $Src $module
+    $build = Join-Path $dir "build2022"
+    if ($Clean -and (Test-Path $build)) {
+        Remove-Item $build -Recurse -Force
+    }
+    Write-Host "=== $module ==="
+    cmake -S $dir -B $build -G "Visual Studio 17 2022" -A Win32 | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "configure failed: $module" }
+    cmake --build $build --config Release --parallel 4 | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "build failed: $module" }
+}
+
+Write-Host "ALL MODULES BUILT OK ($($Modules.Count) modules)"
