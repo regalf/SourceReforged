@@ -48,6 +48,7 @@ only organization — the order they are applied in is defined by the
 | `patches/basic/vs2022-tier3-datacache.pdiff` | `cb75350` | `b114e73` | `35f6e7c628f32c6791cb6a75c8a7e46f1d229b4e0d7a6df20377e5f4cfaaf00f` | VS2022 CMake for tier3 + appframework + datacache (datacache exports 1/1); touched sources converted to pure ASCII (copyright as `(c)`, one file already UTF-8 normalized); studiohdrstub handle casts via intptr_t (C4302 cleanup) |
 | `patches/basic/vs2022-shaders.pdiff` | `2ee36d4` | `99b9fbc` | `50f343f43577d979b1963fce6e33e68f4f8126b9bdc3538412fa76fc6cf12b32` | VS2022 CMake for the shader chain: shaderapiempty, shaderapidx9 (generated rpcsal.h forwarder + bzip2 rebuilt from in-tree sources), shaderlib, vtf, materialsystem, stdshader_dx9 (in-tree generated .inc shaders), studiorender; exports 1/1, 1/1, 2/2; touched sources converted to pure ASCII (copyright as `(c)`) |
 | `patches/basic/vs2022-inputsystem.pdiff` | `7223a64` | `fa9c411` | `eeeb027a76e7294d45041ee2c1221215b60d3e93a34f24c452cd0ab413c55315` | VS2022 CMake for inputsystem.dll (modern SDK xinput.h, dynamic XInput loading); touched sources converted to pure ASCII (copyright as `(c)`) |
+| `patches/basic/vs2022-soundsystem.pdiff` | `8203753` | `212c66e` | `25e242beb4395fe0b7c136c7d766f6842f8e834734365881d9547d30587f9efe` | VS2022 CMake for soundsystem.dll (software WAV mixer, no Miles — the separate vaudio_miles plugin stays excluded; see engine TODOs for its null guards); touched sources converted to pure ASCII (copyright as `(c)`) |
 
 ## Applying a patch
 

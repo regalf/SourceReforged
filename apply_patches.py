@@ -55,6 +55,8 @@ PATCHES = [
      "50f343f43577d979b1963fce6e33e68f4f8126b9bdc3538412fa76fc6cf12b32"),
     ("basic/vs2022-inputsystem.pdiff",
      "eeeb027a76e7294d45041ee2c1221215b60d3e93a34f24c452cd0ab413c55315"),
+    ("basic/vs2022-soundsystem.pdiff",
+     "25e242beb4395fe0b7c136c7d766f6842f8e834734365881d9547d30587f9efe"),
 ]
 
 
