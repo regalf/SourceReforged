@@ -12,6 +12,12 @@ check/apply API, it does not vendor the tool.
 Usage:
     python apply_patches.py --tree <pristine-tree> --tool <PrivateDiff-clone>
     python apply_patches.py --tree <pristine-tree> --tool <...> --check-only
+    python apply_patches.py --tree <...> --tool <...> --convert-utf8-after
+
+--convert-utf8-after additionally runs convert_to_utf8.py on the tree
+after all patches are applied. The conversion must run last: the
+patches hash the exact bytes of the Windows-1252 pristine baseline, so
+converting beforehand would break their hunks.
 
 --tool accepts either the PrivateDiff clone directory or the path to
 privatediff.py inside it. Each patch is verified (dry run) immediately
@@ -33,15 +39,15 @@ PATCHES = [
     ("basic/legacy-fix1.pdiff",
      "32f708fb78327d908d0b233ac905eb91e71567d6486f636e5dce452b5446a23d"),
     ("basic/vs2022-support1.pdiff",
-     "92f25ad79a11d0ebf5d4464206b7b19361d16303ed6dad7c06b774f199f56b3e"),
+     "4e1d42c4f42a853cd838a1a4b000220b315e02ec1a789976c39c2523e6066e62"),
     ("basic/vs2022-tier2.pdiff",
      "c849bc2e2f75d92b1fd1d8ecff34d779781c7d7dad39c0e947c3cdb801bb522e"),
     ("basic/vs2022-bitmap.pdiff",
      "03685341398c1f0c2e3ff2bd65bc398ba1680d8651bdd06ea11976b545cac917"),
     ("basic/vs2022-memoverride.pdiff",
-     "36952210cb8c14eee41de5690783ba7c1ba978d8cb1afce2f532bf16513fe0bd"),
+     "ae8b34879242769cd64260654b3cb50bdcd7c295d8095e285ecef24fd8c314b2"),
     ("basic/vs2022-filesystem_stdio.pdiff",
-     "f25669ec220a1ca7f04c1ecdbc50d3a8a939f637c66627815c27f64ddfd457a1"),
+     "c70e1e49480a696b6efa299f95fccadbc772299c8e84231e2f23570e83dc5702"),
 ]
 
 
@@ -66,6 +72,10 @@ def main(argv=None):
     ap.add_argument("--check-only", action="store_true",
                     help="verify only, write nothing (each patch is checked "
                          "against the tree as-is; nothing is applied)")
+    ap.add_argument("--convert-utf8-after", action="store_true",
+                    help="after applying everything, convert the tree's "
+                         "remaining Windows-1252 text files to UTF-8 "
+                         "(see convert_to_utf8.py); never before")
     args = ap.parse_args(argv)
 
     if not os.path.isdir(args.tree):
@@ -107,6 +117,18 @@ def main(argv=None):
             return 1
 
     print("ALL PATCHES " + ("CHECKED OK" if args.check_only else "APPLIED OK"))
+
+    if args.convert_utf8_after and not args.check_only:
+        here = os.path.dirname(os.path.abspath(__file__))
+        spec = importlib.util.spec_from_file_location(
+            "convert_to_utf8", os.path.join(here, "convert_to_utf8.py"))
+        converter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(converter)
+        stats = converter.convert_tree(args.tree)
+        print(f"UTF-8 conversion: converted {stats['converted']} file(s); "
+              f"already UTF-8: {stats['utf8']}; "
+              f"pure ASCII: {stats['unchanged']}; "
+              f"binary skipped: {stats['binary']}")
     return 0
 
 

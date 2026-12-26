@@ -40,11 +40,11 @@ only organization — the order they are applied in is defined by the
 | File | Baseline | Target | SHA-256 | Contents |
 | --- | --- | --- | --- | --- |
 | `patches/basic/legacy-fix1.pdiff` | `93f9d2c` | `42413ab` | `32f708fb78327d908d0b233ac905eb91e71567d6486f636e5dce452b5446a23d` | Legacy build fixes: x360 stub headers, `soundsystem` mss32.lib removal, `shaderapidx10` dx10sdk lib path |
-| `patches/basic/vs2022-support1.pdiff` | `36676fc` | `186264d` | `92f25ad79a11d0ebf5d4464206b7b19361d16303ed6dad7c06b774f199f56b3e` | VS2022 support layer: per-module CMake for tier0/tier1/mathlib/vstdlib and MSVC 14.44 source fixes |
+| `patches/basic/vs2022-support1.pdiff` | `36676fc` | `186264d` | `4e1d42c4f42a853cd838a1a4b000220b315e02ec1a789976c39c2523e6066e62` | VS2022 support layer: per-module CMake for tier0/tier1/mathlib/vstdlib and MSVC 14.44 source fixes; touched sources converted to pure ASCII (copyright as `(c)`) |
 | `patches/basic/vs2022-tier2.pdiff` | `11c932b` | `153c740` | `c849bc2e2f75d92b1fd1d8ecff34d779781c7d7dad39c0e947c3cdb801bb522e` | VS2022 CMake for the tier2 static lib (builds clean, no source changes) |
 | `patches/basic/vs2022-bitmap.pdiff` | `c290a4a` | `8d0f52c` | `03685341398c1f0c2e3ff2bd65bc398ba1680d8651bdd06ea11976b545cac917` | VS2022 CMake for the bitmap static lib (dx9sdk include omitted; prebuilt ATI/S3TC codecs propagated as PUBLIC link deps) |
-| `patches/basic/vs2022-memoverride.pdiff` | `4dacfcc` | `0a4df3d` | `36952210cb8c14eee41de5690783ba7c1ba978d8cb1afce2f532bf16513fe0bd` | memoverride rewritten on public CRT APIs for MSVC>=19/Win32 (original kept for older toolchains); reintegrated in vstdlib |
-| `patches/basic/vs2022-filesystem_stdio.pdiff` | `3bfab50` | `6af7963` | `f25669ec220a1ca7f04c1ecdbc50d3a8a939f637c66627815c27f64ddfd457a1` | VS2022 CMake for filesystem_stdio.dll; VS2005 FILE::_bufsiz hack kept only for _MSC_VER<1900 |
+| `patches/basic/vs2022-memoverride.pdiff` | `4dacfcc` | `0a4df3d` | `ae8b34879242769cd64260654b3cb50bdcd7c295d8095e285ecef24fd8c314b2` | memoverride rewritten on public CRT APIs for MSVC>=19/Win32 (original kept for older toolchains); reintegrated in vstdlib; touched sources converted to pure ASCII (copyright as `(c)`) |
+| `patches/basic/vs2022-filesystem_stdio.pdiff` | `3bfab50` | `6af7963` | `c70e1e49480a696b6efa299f95fccadbc772299c8e84231e2f23570e83dc5702` | VS2022 CMake for filesystem_stdio.dll; VS2005 FILE::_bufsiz hack kept only for _MSC_VER<1900; touched sources converted to pure ASCII (copyright as `(c)`) |
 
 ## Applying a patch
 
@@ -82,6 +82,25 @@ python apply_patches.py --tree <pristine-tree> --tool ./PrivateDiff --check-only
 starting from the first round's baseline. The script verifies each
 `.pdiff` file's SHA-256 against the table above, then checks and applies
 it before moving to the next round, stopping at the first failure.
+
+### Whole-tree UTF-8 conversion (after the patches)
+
+The pristine 2007 tree is Windows-1252 encoded, and the `.pdiff` hashes
+cover those exact bytes — so the conversion to UTF-8 must run **after**
+all patches are applied, never before (verified: converting first makes
+hunks fail to locate). Files touched by a round are already pure ASCII
+(copyright written as standard `(c)`), and `convert_to_utf8.py`
+transcodes every remaining text file:
+
+```sh
+python convert_to_utf8.py <patched-tree>
+# or, in one go:
+python apply_patches.py --tree <pristine-tree> --tool ./PrivateDiff --convert-utf8-after
+```
+
+Binary files (by extension or content) and files that are already
+valid UTF-8 are skipped; line endings and all other bytes are preserved.
+`--dry-run` reports what would be converted without writing anything.
 
 ## Repository layout rules
 

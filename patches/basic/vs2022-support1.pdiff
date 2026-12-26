@@ -82,6 +82,8 @@ PRIVATEDIFF/1 sha256
 +    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
 +)
 @file src_main/public/tier1/fmtstr.h
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
 @hunk at=23 del=1 sha256=3b868fc1a20ae8b495cde099e00c4387bfa2a72d0ad4bfca68a0611c41492840 prev=6cde6742c47ffdd0863edd3f22060011b4f1783bd0524101fc52d8611c2de4a5 next=5b32f3ddacc90997f19ebd709a15a85bd42e05c5511cbac142c86b99edf99ca7 csha256=8f39608cac3beb72010c54f7aa2796ef0f3953046af77488424253731d79787a cprev=8ecaff42d08583cf80827885833e2186d262fcbb1ba9bbb9cc36faa672c2df48 cnext=c56b18c1f15b58097f1583c5251f62bdcf1eb806b68ffbeb15570a89e6e02cf9
 +// Modern MSVC requires the va_start anchor to be the unparenthesized last
 +// named parameter, so callers pass it explicitly as the 4th argument.
@@ -178,6 +180,8 @@ PRIVATEDIFF/1 sha256
 +    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 +)
 @file src_main/tier0/assert_dialog.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
 @hunk at=14 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=9bed8d5909187768a535a1e9151caaa326d60bfd28ece92089209ba6020d2970 next=35925232e8a82399e7610f5ea5df9fe2feb876206db6eb567fcaeff11d7b6bd7 csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=f53e023c2d0d3cb1b9362c551aec5803d0b3acac4b9f02e9f1cf0121f4763d8b cnext=f8b32755b42bffca2cdda23896d91e1808ccc3632a16dcc3a09610f789f8b291
 +#ifndef MB_CANCELTRYCONTINUE
 +#define MB_CANCELTRYCONTINUE 0x00000006L
@@ -186,6 +190,8 @@ PRIVATEDIFF/1 sha256
 +#define IDCONTINUE 11
 +#endif
 @file src_main/tier0/threadtools.cpp
+@hunk at=0 del=1 sha256=cdc8ff0dca8493737d6eaee40349d03b782aac2456eccc98b7257607a8136e70 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7178c920d8857d1eac110f9ac244221389cb4ac0e1103ea6c39338034a55bd10 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========== Copyright (c) 2005, Valve Corporation, All rights reserved. ========
 @hunk at=7 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=e5a66ce1e20a8979377f9b698cbf60b3d5e2590be14e67c87ae3cf9639873b91 next=a6c5757184cdbe7edf9c426fc489b83bb6de33211f25dd0481ce7ae4bb0df6db csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=45f8300b1574994db93c6abd2b17b0ab52583f23437b7c897a96af2f6fc8cdeb cnext=0e66d364acac56436a8add452b69e6f3bbbe0f4717dd871cb5c1d0dca33114c9
 +#include <memory>
 @hunk at=1684 del=1 sha256=4c8e2d25e2284342aac3b1d2bc579a4474eaa3124730e5fff6bb3010191ab436 prev=8ab74238427e99d94a370339dff8d779a8e282e586b3491c4e2794d4eda0fd25 next=adc5b65b303e94d543b101221f9590f7b25e4ac4a4ed4511e594be49e4adf153 csha256=5edcedef1513dd5aee0ec3e33bda481782930d548e4aab861fdade96a1923af0 cprev=a95dbf91f6d6c3dc84eb44907afe37bdec7e3aa1cd0a07042249536df254415c cnext=9a349bbd1a21104f051e34b2c8a9e70cc7fbb50bc19a67781f2a140c386d9438
@@ -269,11 +275,15 @@ PRIVATEDIFF/1 sha256
 +    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
 +)
 @file src_main/tier1/bitbuf.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
 @hunk at=440 del=1 sha256=cf59c5f4635605a68605bd7ca36b0a1311eb37c4706df41f27d1f1153c7c795d prev=91dfc94e1b4c79276cf67a3848261b647a35e024355457d007d4ca0dd5f50e97 next=91185741e0bf4898d3079f9da3fa1811c0388583cc4352532d62d5c5c9e64c74 csha256=472dfbd99d1de1d887c4ecf51f62d11de3c41bc469b22da0141317ead34246f8 cprev=f1a2040df54798621ac4f10e7f5d7ff90bcf7e9c3db50d8425ab124d5fa93598 cnext=a815983bcefd9acae90f760fbc48410ba1b1a7fd239def588e2b0a18f7d72c1c
 +	int		intval = abs((int)f);
 @hunk at=500 del=1 sha256=cf59c5f4635605a68605bd7ca36b0a1311eb37c4706df41f27d1f1153c7c795d prev=c0c17f981c4bc9dede532638975f30447218ac3c34b88668e12328c4d2c3b03d next=8b4995c6442093c4ef86fa941570badcce468cf020f87f056d4e037c2d2183f6 csha256=472dfbd99d1de1d887c4ecf51f62d11de3c41bc469b22da0141317ead34246f8 cprev=f834784dd5dd581c598d96158a51987d976d03e2acd14f472eaaf2a08858e23e cnext=de01826ed69898197bdbebb36c7917193d0769f023d705c68a7d7c70cc87835d
 +	int		intval = abs((int)f);
 @file src_main/tier1/newbitbuf.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
 @hunk at=152 del=1 sha256=cf59c5f4635605a68605bd7ca36b0a1311eb37c4706df41f27d1f1153c7c795d prev=c0c17f981c4bc9dede532638975f30447218ac3c34b88668e12328c4d2c3b03d next=8b4995c6442093c4ef86fa941570badcce468cf020f87f056d4e037c2d2183f6 csha256=472dfbd99d1de1d887c4ecf51f62d11de3c41bc469b22da0141317ead34246f8 cprev=f834784dd5dd581c598d96158a51987d976d03e2acd14f472eaaf2a08858e23e cnext=de01826ed69898197bdbebb36c7917193d0769f023d705c68a7d7c70cc87835d
 +	int		intval = abs((int)f);
 @hunk at=184 del=1 sha256=cf59c5f4635605a68605bd7ca36b0a1311eb37c4706df41f27d1f1153c7c795d prev=91dfc94e1b4c79276cf67a3848261b647a35e024355457d007d4ca0dd5f50e97 next=91185741e0bf4898d3079f9da3fa1811c0388583cc4352532d62d5c5c9e64c74 csha256=472dfbd99d1de1d887c4ecf51f62d11de3c41bc469b22da0141317ead34246f8 cprev=f1a2040df54798621ac4f10e7f5d7ff90bcf7e9c3db50d8425ab124d5fa93598 cnext=a815983bcefd9acae90f760fbc48410ba1b1a7fd239def588e2b0a18f7d72c1c

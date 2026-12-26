@@ -1,6 +1,6 @@
 PRIVATEDIFF/1 sha256
 @file src_main/public/tier0/memoverride.cpp
-@hunk at=0 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=START next=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=START cnext=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
 +//-----------------------------------------------------------------------------
 +// Modern (MSVC >= 19.0 / VS2022) implementation of the malloc override.
 +//
@@ -256,6 +256,7 @@ PRIVATEDIFF/1 sha256
 +
 +#else // Original implementation (older toolchains / other platforms)
 +
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
 @hunk at=1385 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=3b06a595540a1e504c050977abd1494e074cb71cee3fc160b8d97484e52df055 next=EOF csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=18bc50ac9c37062747511b800f7655c2a103ae0f5bbf9033c9c6ea6e14ccae85 cnext=EOF
 +#endif // Modern (MSVC >= 19.0, Win32) vs original memoverride implementation
 @file src_main/vstdlib/CMakeLists.txt
