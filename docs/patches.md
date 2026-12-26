@@ -35,6 +35,16 @@ plugins, runtime-library correction, portable fake Steam API).
 | `patches/basic/vs2022-vgui-dll.pdiff` | `8e6d6ed` | `66acdbf` | `c07299334bbfd9177f594771658e37e06b63d57619a41000d06f2a9e7fbe1693` | VS2022 CMake for vgui_surfacelib + vgui2.dll (VGuiMatSurface, exports 1/1); touched sources converted to pure ASCII (copyright as `(c)`) |
 | `patches/basic/vs2022-games.pdiff` | `85c0cf4` | `a75651e` | `30229586f4720d07eb05597eb07a5ca18e10a485fc230b7f0746519848dff2cc` | VS2022 CMake for client_episodic/server_episodic/GameUI/dedicated_main (srcds)/vguimatsurface + particles/choreoobjects (cbase.h PCH kept, .vcproj `UsePCH=0` files excluded); modern-MSVC fixes (pointer-trick `offsetof` in dt_recv/dt_send/datamap, `abs` casts, `<typeinfo>`, `DECLARE_INTERPOLATION();` removals); runtime fixes (`_heapmin()` marker in memoverride, `_aligned_realloc` → `MemAlloc_ReallocAligned` in memdbgon.h, perfuipanel loop bound — WinDbg/PDB diagnosed); full-stack EP1 boot + dedicated smoke verified; touched sources converted to pure ASCII |
 
+## tool
+
+Per-tool standalone rounds (editor/compiler utilities), one subfolder
+per tool under `patches/tool/<tool>/`. These build on the `basic`
+foundation and are applied after it, in list order.
+
+| File | Baseline | Target | SHA-256 | Contents |
+| --- | --- | --- | --- | --- |
+| `patches/tool/bspzip/vs2022-bspzip.pdiff` | `d8da470` | `823f61b` | `899db3d62244e9aa5ce555eb509faea31f6250472e6280b2bcf447d3f40c8916` | VS2022 CMake for the bspzip console tool (BSP embedded-file zip listings/packing); smoke-verified `-dir` output identical to retail on `ep1_citadel_00.bsp` (537 entries); touched sources converted to pure ASCII |
+
 ## engine (future)
 
 _No patches yet. Modifications to engine behaviour and systems will

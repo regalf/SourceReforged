@@ -1,0 +1,94 @@
+PRIVATEDIFF/1 sha256
+@file .git
+@hunk at=0 del=1 sha256=a6694e7d1b98b4bca5be8dee6ae356ba11759cf30310f411fd7dbc88274254cc prev=START next=EOF csha256=a6694e7d1b98b4bca5be8dee6ae356ba11759cf30310f411fd7dbc88274254cc cprev=START cnext=EOF
++gitdir: C:/Users/RegalDragoon200/Documents/se2007_src/.git/worktrees/target_823f61b
+@file src_main/public/zip_utils.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@newfile src_main/utils/bspzip/CMakeLists.txt lines=70
++cmake_minimum_required(VERSION 3.20)
++project(bspzip CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(bspzip
++    ../common/bsplib.cpp
++    ./bspzip.cpp
++    ../common/cmdlib.cpp
++    ../../public/filesystem_helpers.cpp
++    ../../public/filesystem_init.cpp
++    ../common/filesystem_tools.cpp
++    ../../public/lumpfiles.cpp
++    ../../public/tier0/memoverride.cpp
++    ../common/scriplib.cpp
++    ../../public/zip_utils.cpp
++)
++
++target_include_directories(bspzip PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../common
++)
++
++target_compile_definitions(bspzip PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(bspzip PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET bspzip PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(bspzip PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/$<CONFIG>")
++target_link_libraries(bspzip PRIVATE
++    mathlib tier0 tier1 tier2 vstdlib
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(bspzip PRIVATE /FORCE:MULTIPLE)
++
++set_target_properties(bspzip PROPERTIES
++    OUTPUT_NAME bspzip
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/utils/bspzip/bspzip.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/utils/common/bsplib.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/utils/common/cmdlib.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/utils/common/filesystem_tools.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/utils/common/scriplib.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@end

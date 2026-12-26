@@ -79,6 +79,8 @@ PATCHES = [
      "c07299334bbfd9177f594771658e37e06b63d57619a41000d06f2a9e7fbe1693"),
     ("basic/vs2022-games.pdiff",
      "30229586f4720d07eb05597eb07a5ca18e10a485fc230b7f0746519848dff2cc"),
+    ("tool/bspzip/vs2022-bspzip.pdiff",
+     "899db3d62244e9aa5ce555eb509faea31f6250472e6280b2bcf447d3f40c8916"),
 ]
 
 

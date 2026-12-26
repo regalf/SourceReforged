@@ -73,7 +73,8 @@ $Modules = @(
     "gameui",
     "game/client",
     "game/server",
-    "dedicated_main"
+    "dedicated_main",
+    "utils/bspzip"
 )
 
 if ($Clean) {
