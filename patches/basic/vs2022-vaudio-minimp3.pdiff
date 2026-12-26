@@ -63,7 +63,7 @@ PRIVATEDIFF/1 sha256
 +    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../../lib/public"
 +    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 +)
-@newfile src_main/engine/voice_codecs/minimp3/vaudio_minimp3.cpp lines=197
+@newfile src_main/engine/voice_codecs/minimp3/vaudio_minimp3.cpp lines=190
 +// Purpose: Direct IVAudio MP3 stream decoder plugin, replacing the
 +// MP3 half of vaudio_miles without any Miles (MSS) dependency.
 +//
@@ -172,33 +172,26 @@ PRIVATEDIFF/1 sha256
 +		return m_channels;
 +	}
 +
++	// Position semantics match the Miles ASI decoder this replaces:
++	// the byte offset into the compressed input stream (verified
++	// against retail mss32/mssmp3.asi: at EOF the position equals the
++	// input size, and a seek+decode advances it by input bytes
++	// consumed, not by PCM frames produced). The engine stores this
++	// value in savegames, so the units matter for compatibility.
 +	virtual unsigned int GetPosition()
 +	{
-+		return m_framesOutput;
++		return (unsigned int)m_cursor;
 +	}
 +
 +	virtual void SetPosition(unsigned int position)
 +	{
-+		// Restart decoding and discard up to the target frame. (The
-+		// engine only seeks forward today, but this works for any
-+		// position; music-size inputs make the rescan cheap.)
++		// Seek the compressed input and resync the decoder there
++		// (minimp3 searches for the next frame sync from this offset).
 +		mp3dec_init(&m_dec);
-+		m_cursor = 0;
++		m_cursor = position;
 +		m_pcmPosBytes = 0;
 +		m_pcmLenBytes = 0;
 +		m_framesOutput = 0;
-+
-+		while (m_framesOutput < position)
-+		{
-+			if (m_pcmPosBytes >= m_pcmLenBytes && !DecodeNextFrame())
-+				break;
-+			int frameBytes = m_channels * 2;
-+			int availFrames = (m_pcmLenBytes - m_pcmPosBytes) / frameBytes;
-+			unsigned int remaining = position - m_framesOutput;
-+			int take = availFrames < (int)remaining ? availFrames : (int)remaining;
-+			m_pcmPosBytes += take * frameBytes;
-+			m_framesOutput += take;
-+		}
 +	}
 +
 +private:
