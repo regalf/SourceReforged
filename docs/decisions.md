@@ -202,3 +202,27 @@ when those ports arrive the options are an FFmpeg-based playback path
 (FFmpeg decodes Bink) or stubbing intro playback (engine already
 tolerates a failed `BinkOpen`). Revisit at the Linux/x64 round; no
 action needed for the Win32 basic build.
+
+## D13. Bink playback replaced by FFmpeg/libavcodec (supersedes D12's open choice)
+
+**Context.** D12 left the Linux/x64 Bink question open (vendored
+binary only, no decoder sources). Options considered: stubbing intro
+playback, transcoding the `.bik` assets to VP9/AV1 (WebM), writing a
+custom Bink decoder, or decoding with FFmpeg/libavcodec, whose native
+Bink demuxer/decoder (video + audio) has been mature for years.
+
+**Decision.** Use FFmpeg/libavcodec's Bink support for movie playback
+when the Linux/x64 client arrives, keeping the original `.bik` assets
+unchanged (no transcoding: VP9/AV1 solve an encoding/streaming problem
+we do not have, add a generation of quality loss and heavier decoders,
+and still need FFmpeg or equivalent to decode). Integration shape:
+pinned FFmpeg shared libraries fetched by `prepare.py` (like other
+externals), dynamically linked (LGPL-friendly), behind our own thin
+player wrapper so libav* API churn stays contained, with a stub
+fallback that skips intros when FFmpeg is unavailable. Win32 keeps the
+vendored `binkw32.dll` for parity until the switch. Medium effort,
+maximum fidelity.
+
+**Status:** decided; implementation deferred to the Linux/x64 client
+round (a dedicated server never plays movies, so nothing blocks on
+this before then).
