@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Apply the SourceReforged .pdiff collection, in order, to a pristine tree.
 
 The patches are cumulative rounds: apply them in the listed order and every

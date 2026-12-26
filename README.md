@@ -115,6 +115,17 @@ valid UTF-8 are skipped; line endings and all other bytes are preserved.
   the table above with baseline/target commits and the file SHA-256. The
   application order is the `PATCHES` list in `apply_patches.py`.
 
+## License
+
+The `.pdiff` files in `patches/` and the scripts in this repository are
+licensed under the GNU General Public License version 3 or later
+(GPL-3.0-or-later; see `LICENSE`). This covers only the material authored
+for this project — the lines the patches add — and does not extend to the
+original 2007 sources the patches are applied to, which remain under
+their respective owners' licenses (see the disclaimer below). The
+PrivateDiff tool used to apply the patches is a separate project under
+the MIT license.
+
 ## Disclaimer
 
 - This repository contains **no code belonging to Valve Corporation** (or

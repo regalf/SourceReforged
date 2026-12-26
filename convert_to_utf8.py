@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Convert a patched tree's text files from Windows-1252 to UTF-8.
 
 Run this AFTER apply_patches.py, not before: the .pdiff rounds hash the
