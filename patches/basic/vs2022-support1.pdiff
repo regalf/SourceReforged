@@ -1,8 +1,4 @@
 PRIVATEDIFF/1 sha256
-@file .gitignore
-@hunk at=18 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=0416e8b298d27800f030b7f2ecbc814b26c6c0c064a2f6d09b0cf9bf7908ac10 next=c85a41df545e6ba8b3c107f2bab6afd4f707097e9836df911eff517442245800 csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=d2097261e93ee5665a1f3e625b6eca4ff2037495d180b2a2e1d9c7102f9ba4d4 cnext=df2bd8c8c8bc9b6e2578eca5c25600943b3662776d04e0e77538634e83f5e434
-+build2022/
-+local_patches/
 @newfile src_main/cmake_compat/afxres.h lines=8
 +// Compatibility stub for projects built without MFC (VS2022 Build Tools
 +// minimal install). Valve .rc files include "afxres.h" purely as AppStudio

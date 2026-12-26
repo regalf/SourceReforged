@@ -40,7 +40,7 @@ PATCHES = [
     ("basic/legacy-fix1.pdiff",
      "32f708fb78327d908d0b233ac905eb91e71567d6486f636e5dce452b5446a23d"),
     ("basic/vs2022-support1.pdiff",
-     "4e1d42c4f42a853cd838a1a4b000220b315e02ec1a789976c39c2523e6066e62"),
+     "26b082a8cce4e67488712936cc0b33a39bed7e1899bb1aa3554930711a238714"),
     ("basic/vs2022-tier2.pdiff",
      "c849bc2e2f75d92b1fd1d8ecff34d779781c7d7dad39c0e947c3cdb801bb522e"),
     ("basic/vs2022-bitmap.pdiff",
@@ -58,7 +58,7 @@ PATCHES = [
     ("basic/vs2022-soundsystem.pdiff",
      "25e242beb4395fe0b7c136c7d766f6842f8e834734365881d9547d30587f9efe"),
     ("basic/vs2022-vaudio-minimp3.pdiff",
-     "b53cbdd0977d58abfdfdf6ec0a2fdd01a37c8ed7344be13c438ce51f29971afd"),
+     "aa1182867b3548e4f0139ff9c548498450effa5657a7b3cb9bd74c69d7246a6e"),
     ("basic/vs2022-bzip2.pdiff",
      "5668c0c1b7fc11e8c96f9a65e03ba49d617f7808d4cf73083e28f05349437307"),
 ]
