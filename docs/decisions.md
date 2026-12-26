@@ -1,0 +1,159 @@
+# Decision log
+
+Selected design decisions behind the patches in this repository, newest
+first in spirit but numbered in the order they were taken. This is a
+living document: when a decision changes, the entry gets a "Superseded"
+note instead of being rewritten.
+
+## D1. Fake Steam API instead of the vendored Win32 steam_api (temporary workaround)
+
+**Context.** The 2007 tree links `steam_api.lib`: a Win32/x86-only import
+library for the proprietary `steam_api.dll`. There is no x64 build and no
+usable Linux build in the tree (the referenced Linux `steam_api_i486.so`
+is not even present), and the library cannot be recompiled — its sources
+are Valve's, not in the tree. That blocks any Linux or 64-bit build.
+
+**Decision.** Implement our own portable fake Steam API
+(`engine/steam_fake`, round `vs2022-steam-fake`): the same `S_API`
+surface the engine links against, built from source, with a
+configurable local identity from `steam_fake.ini` (persona name,
+SteamID64, avatar image, friend list), callback dispatch for the events
+offline play needs (logon, persona state, stats), and no-op
+gameserver/master-updater objects. Consumers select the backend with
+the CMake option **`STEAM_API_MODE=real|fake`**
+(`src_main/cmake/SteamApiMode.cmake`).
+
+**Status: temporary workaround, not the final fix.** The fake backend
+exists so Linux and Win64 builds are unblocked now. The final step is
+adapting to the real post-2013 Steamworks SDK (which ships 64-bit
+`steam_api64.dll` / `libsteam_api.so`) behind the same
+`STEAM_API_MODE` option, once the engine round is in and we can measure
+what actually breaks. Until then, `real` remains the default on
+Win32/x86 and `fake` is the default elsewhere.
+
+## D2. Miles excluded; OpenMiles evaluated and rejected; direct decoders instead
+
+**Context.** Miles in this tree is only the `vaudio_miles` plugin: MP3
+streaming plus a voice codec, both through the Miles ASI/RIB provider
+system in `mss32.dll` (whose headers/import lib are absent from the
+tree). The `soundsystem.dll` mixer never used Miles.
+
+**Decision.** Exclude `vaudio_miles` from the basic build. An isolated
+OpenMiles spike (branch `test/openmiles`, never merged) showed it is
+export-ABI compatible but crashes with the retail plugin in both
+configurations: its RIB/ASI entry naming and attribute semantics
+(spaced names, string attributes, positional fallback table) do not
+match the retail plugin's underscore names + `HATTRIB` tokens.
+Adapting `milesbase` to OpenMiles would cost as much as writing the
+decoders directly. So: MP3 is implemented directly behind `IVAudio`
+(8 virtuals) with a pinned minimp3 build, voice uses the in-tree
+Speex sources rebuilt like bzip2, and the engine round adds the two
+null-guards so a missing audio plugin degrades instead of crashing.
+
+**Status:** in force. OpenMiles may be revisited only for the
+legacy-authentic track (running unmodified retail binaries).
+
+## D3. memoverride rewritten on public CRT APIs (not excluded forever)
+
+**Context.** `memoverride.cpp` reimplements VS2005 CRT internals
+(`_*_base`, `*_dbg`, `__p__crt*`) that no longer exist in the modern
+UCRT. It was first excluded from `vstdlib` (with a TODO) to unblock
+builds, but almost every DLL includes it.
+
+**Decision.** Add a modern (MSVC ≥ 19, Win32) implementation routed
+only through public CRT entry points into tier0's `IMemAlloc`, keeping
+the original implementation verbatim in the `#else` branch for older
+toolchains. `_recalloc`/`_msize` stay with libucrt (duplicate-symbol
+errors otherwise); the `_aligned_offset_*` stubs keep their original
+NULL behaviour.
+
+## D4. DLL CRT (/MD) everywhere, with memoverride linkage fixes
+
+**Context.** Early per-module CMakeLists accidentally selected the
+static CRT (`MultiThreaded`), unlike the originals. Switching to
+`MultiThreadedDLL` exposed two latent issues: memoverride's
+malloc-family definitions being coerced into exports by dllimport
+declarations (C4273), and UCRT import-library alias thunks duplicating
+`_malloc`/`_free`.
+
+**Decision.** Correct runtime expression in all CMakeLists
+(`MultiThreaded$<$<CONFIG:Debug>:Debug>DLL`), make memoverride's TU
+compile against plain CRT declarations (`_CRTIMP` predefined empty),
+and `/FORCE:MULTIPLE` only on memoverride-consuming modules. Published
+as the `vs2022-runtime-md` fixup round so already-applied trees convert
+in place. Full clean rebuild (26 modules) passes under `/MD`.
+
+## D5. Encoding: touched files become ASCII; whole-tree UTF-8 only after patches
+
+**Context.** Legacy sources are Windows-1252. Pdiff hashes cover exact
+baseline bytes, so transcoding before applying patches breaks hunk
+location (verified).
+
+**Decision.** Convert each legacy file to pure ASCII in the round that
+first touches it (in practice almost always the single copyright-sign
+byte, written as standard `(c)`). Whole-tree UTF-8 conversion is the
+optional last step (`convert_to_utf8.py`, after patches), never the
+first.
+
+## D6. External dependencies via prepare.py; in-tree sources rebuilt
+
+**Context.** Some rounds build against third-party code: minimp3
+(single header, not in tree) and vendored-but-prebuilt libs (bzip2 VC7,
+libspeex).
+
+**Decision.** Patches carry only this project's own changes. External
+single-file deps are fetched by `prepare.py` (pinned commit + SHA-256,
+idempotent) into the tree before building. Code whose sources are
+already vendored in the tree (bzip2, libspeex) is recompiled from those
+sources instead of linking the ancient prebuilt binaries.
+
+## D7. DXSDK header shadowing worked around in CMake, not by editing SDK headers
+
+**Context.** The 2010 DXSDK `rpcsal.h` in `dx9sdk/include` shadows the
+modern SDK's and lacks the `__RPC__*xcount*` macros current headers
+use (1,428 errors in shaderapidx9).
+
+**Decision.** Generate a one-line forwarder `rpcsal.h` to the modern
+SDK header at configure time, first on the include path. Applied
+identically to every dx9sdk-include consumer.
+
+## D8. Patches organized by category; repo-meta files excluded
+
+**Context.** A flat `patches/` folder does not scale past the
+foundation rounds, and our own repo files (`.gitignore`, `PLAN.md`)
+made rounds fail on pristine external trees (verified against the
+public `uvbs/source-2007` copy, whose files are byte-identical to our
+baseline).
+
+**Decision.** Patches live in category folders (`basic/` now,
+`engine/` later); application order is the `PATCHES` list in
+`apply_patches.py`. Public pdiff generation excludes repo-meta files
+and vendored downloads, so the full sequence applies prepare → patches
+→ build on any pristine tree.
+
+## D9. Licensing: patches GPL-3.0-or-later, tool MIT, base sources untouched
+
+**Context.** Pdiffs contain only this project's added lines (hashes
+for removed segments, never original text), so they can be licensed
+and published on their own.
+
+**Decision.** Everything authored for this project in the public repo
+(patches' added lines, scripts) is GPL-3.0-or-later. The PrivateDiff
+tool remains MIT. The 2007 base sources remain under their owners'
+licenses and are never redistributed here (see README disclaimer).
+
+## D10. Per-module standalone CMake builds (VS2022, C++14, /MD, `tchar=char`)
+
+**Context.** MSBuild/VS2022 cannot consume the VS2005 `.vcproj` files,
+and the original mangling proves the code was built without `_UNICODE`
+(e.g. `DevMsg` is `const char*`), despite the project files claiming a
+Unicode charset.
+
+**Decision.** One hand-written `CMakeLists.txt` per module translating
+the `.vcproj` Release settings (defines, includes, runtime, PCH where
+the project actually uses it), C++14 (VS2022's default C++17 removes
+constructs this code uses, e.g. `std::auto_ptr`), no `_UNICODE`, DLL
+CRT. Modules link earlier modules by name from `lib/public/Release`;
+`build_all_host.ps1` rebuilds everything from scratch in dependency
+order. A single superbuild can replace this later without changing
+module boundaries.
