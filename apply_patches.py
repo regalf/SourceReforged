@@ -79,6 +79,8 @@ PATCHES = [
      "c07299334bbfd9177f594771658e37e06b63d57619a41000d06f2a9e7fbe1693"),
     ("basic/vs2022-games.pdiff",
      "30229586f4720d07eb05597eb07a5ca18e10a485fc230b7f0746519848dff2cc"),
+    ("basic/vs2022-mp3-logs.pdiff",
+     "a089a94397d82f3198b6ef3a6dc6b64a22af730b5a33946de658f5d2bc49dee6"),
 ]
 
 
