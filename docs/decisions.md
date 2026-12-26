@@ -186,3 +186,19 @@ active maintenance. Revisit as an isolated spike after the engine runs
 end-to-end: build turbo (SIMD off first), compile the JPEG consumers
 against its headers, roundtrip-test encode/decode vs jpeg6b output,
 then decide. Until then the rebuilt in-tree jpeg6b stays.
+
+## D12. Bink is vendored-binary only: keep on Win32, replace or stub elsewhere
+
+**Context.** The tree contains the Bink SDK header
+(`common/bink/bink.h`), the Win32 import library
+(`lib/common/binkw32.lib`) and the runtime `binkw32.dll` — but no
+decoder sources (the implementation lives inside RAD's binary). The
+engine uses Bink only for startup/intro movies
+(`engine/sys_mainwind.cpp`).
+
+**Decision.** Keep linking the prebuilt import library on Win32 (it
+links cleanly today). There is no source to rebuild for Linux/x64, so
+when those ports arrive the options are an FFmpeg-based playback path
+(FFmpeg decodes Bink) or stubbing intro playback (engine already
+tolerates a failed `BinkOpen`). Revisit at the Linux/x64 round; no
+action needed for the Win32 basic build.
