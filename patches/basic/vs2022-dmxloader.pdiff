@@ -1,0 +1,71 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/dmxloader/CMakeLists.txt lines=53
++cmake_minimum_required(VERSION 3.20)
++project(dmxloader CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(dmxloader STATIC
++    dmxattribute.cpp
++    dmxelement.cpp
++    dmxloader.cpp
++    dmxloadertext.cpp
++    dmxserializationdictionary.cpp
++)
++
++target_include_directories(dmxloader PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(dmxloader PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    DMXLOADER_LIB
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(dmxloader PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET dmxloader PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++set_target_properties(dmxloader PROPERTIES
++    OUTPUT_NAME dmxloader
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++)
+@file src_main/dmxloader/dmxattribute.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@file src_main/dmxloader/dmxelement.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@file src_main/dmxloader/dmxloader.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@file src_main/dmxloader/dmxloadertext.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@file src_main/dmxloader/dmxserializationdictionary.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@end
