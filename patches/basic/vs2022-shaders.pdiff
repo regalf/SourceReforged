@@ -1,0 +1,1126 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/materialsystem/CMakeLists.txt lines=94
++cmake_minimum_required(VERSION 3.20)
++project(materialsystem CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(materialsystem SHARED
++    ccolorcorrection.cpp
++    cmaterial.cpp
++    cmaterial_queuefriendly.cpp
++    cmaterialdict.cpp
++    CMaterialSubRect.cpp
++    cmaterialsystem.cpp
++    cmaterialvar.cpp
++    cmatlightmaps.cpp
++    cmatnullrendercontext.cpp
++    cmatqueuedrendercontext.cpp
++    cmatrendercontext.cpp
++    colorspace.cpp
++    ctexture.cpp
++    ../public/filesystem_helpers.cpp
++    imagepacker.cpp
++    mat_stub.cpp
++    materialsystem_global.cpp
++    ../public/tier0/memoverride.cpp
++    morph.cpp
++    occlusionquerymgr.cpp
++    pch_materialsystem.cpp
++    shadersystem.cpp
++    texturemanager.cpp
++    wireframe.cpp
++)
++
++target_include_directories(materialsystem PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(materialsystem PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    DEFINE_MATERIALSYSTEM_INTERFACE
++    MATERIALSYSTEM_EXPORTS
++    PROTECTED_THINGS_ENABLE
++    "strncpy=use_Q_strncpy_instead"
++    "_snprintf=use_Q_snprintf_instead"
++    "fopen=dont_use_fopen"
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(materialsystem PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++# The .vcproj uses the precompiled header only for a subset of TUs
++# (others include pch_materialsystem.h manually or not at all), so the
++# header is simply included by those sources; no forced PCH here.
++
++set_property(TARGET materialsystem PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_link_directories(materialsystem PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/$<CONFIG>")
++target_link_libraries(materialsystem PRIVATE
++    tier0 tier1 tier2 vstdlib mathlib bitmap shaderlib vtf
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/ati_compress_mt_vc8.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/nvtc.lib"
++)
++
++# nvtc.lib (pulled in via bitmap) carries /DEFAULTLIB:LIBC from the VC6 era.
++target_link_options(materialsystem PRIVATE /NODEFAULTLIB:LIBC)
++
++set_target_properties(materialsystem PROPERTIES
++    OUTPUT_NAME materialsystem
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/materialsystem/CMaterialSubRect.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/ccolorcorrection.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/materialsystem/cmaterial.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/cmaterial_queuefriendly.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/cmaterialdict.cpp
+@hunk at=0 del=1 sha256=cdc8ff0dca8493737d6eaee40349d03b782aac2456eccc98b7257607a8136e70 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7178c920d8857d1eac110f9ac244221389cb4ac0e1103ea6c39338034a55bd10 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========== Copyright (c) 2005, Valve Corporation, All rights reserved. ========
+@file src_main/materialsystem/cmaterialsystem.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/cmaterialvar.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/cmatlightmaps.cpp
+@hunk at=0 del=1 sha256=cdc8ff0dca8493737d6eaee40349d03b782aac2456eccc98b7257607a8136e70 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7178c920d8857d1eac110f9ac244221389cb4ac0e1103ea6c39338034a55bd10 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========== Copyright (c) 2005, Valve Corporation, All rights reserved. ========
+@file src_main/materialsystem/cmatnullrendercontext.cpp
+@hunk at=0 del=1 sha256=cdc8ff0dca8493737d6eaee40349d03b782aac2456eccc98b7257607a8136e70 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7178c920d8857d1eac110f9ac244221389cb4ac0e1103ea6c39338034a55bd10 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========== Copyright (c) 2005, Valve Corporation, All rights reserved. ========
+@file src_main/materialsystem/cmatqueuedrendercontext.cpp
+@hunk at=0 del=1 sha256=cdc8ff0dca8493737d6eaee40349d03b782aac2456eccc98b7257607a8136e70 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7178c920d8857d1eac110f9ac244221389cb4ac0e1103ea6c39338034a55bd10 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========== Copyright (c) 2005, Valve Corporation, All rights reserved. ========
+@file src_main/materialsystem/cmatrendercontext.cpp
+@hunk at=0 del=1 sha256=cdc8ff0dca8493737d6eaee40349d03b782aac2456eccc98b7257607a8136e70 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7178c920d8857d1eac110f9ac244221389cb4ac0e1103ea6c39338034a55bd10 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========== Copyright (c) 2005, Valve Corporation, All rights reserved. ========
+@file src_main/materialsystem/colorspace.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/ctexture.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/imagepacker.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/mat_stub.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/materialsystem_global.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/morph.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/occlusionquerymgr.cpp
+@hunk at=0 del=1 sha256=cdc8ff0dca8493737d6eaee40349d03b782aac2456eccc98b7257607a8136e70 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7178c920d8857d1eac110f9ac244221389cb4ac0e1103ea6c39338034a55bd10 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========== Copyright (c) 2005, Valve Corporation, All rights reserved. ========
+@file src_main/materialsystem/pch_materialsystem.cpp
+@hunk at=0 del=1 sha256=cdc8ff0dca8493737d6eaee40349d03b782aac2456eccc98b7257607a8136e70 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7178c920d8857d1eac110f9ac244221389cb4ac0e1103ea6c39338034a55bd10 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========== Copyright (c) 2005, Valve Corporation, All rights reserved. ========
+@file src_main/materialsystem/shader_dll_verify.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@newfile src_main/materialsystem/shaderapidx9/CMakeLists.txt lines=131
++cmake_minimum_required(VERSION 3.20)
++project(shaderapidx9 C CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++# bzip2 rebuilt from the in-tree sources (utils/bzip2) instead of the
++# VC7-era prebuilt lib/common/vc7/bzip2.lib, whose objects reference the
++# pre-VS2015 CRT symbol __iob_func that no longer exists in the UCRT.
++add_library(bzip2_vs2022 STATIC
++    ../../utils/bzip2/blocksort.c
++    ../../utils/bzip2/bzlib.c
++    ../../utils/bzip2/compress.c
++    ../../utils/bzip2/crctable.c
++    ../../utils/bzip2/decompress.c
++    ../../utils/bzip2/huffman.c
++    ../../utils/bzip2/randtable.c
++)
++target_include_directories(bzip2_vs2022 PUBLIC ../../utils/bzip2)
++set_property(TARGET bzip2_vs2022 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++add_library(shaderapidx9 SHARED
++    colorformatdx8.cpp
++    cvballoctracker.cpp
++    d3d_async.cpp
++    ../../public/filesystem_helpers.cpp
++    hardwareconfig.cpp
++    ../../public/tier0/memoverride.cpp
++    meshbase.cpp
++    meshdx8.cpp
++    recording.cpp
++    shaderapibase.cpp
++    shaderapidx8.cpp
++    shaderdevicebase.cpp
++    shaderdevicedx8.cpp
++    shadershadowdx8.cpp
++    texturedx8.cpp
++    TransitionTable.cpp
++    vertexdecl.cpp
++    vertexshaderdx8.cpp
++    wmi.cpp
++)
++
++# The 2010 DXSDK's rpcsal.h (in dx9sdk/include, needed for d3d9.h which
++# the Windows SDK no longer ships) shadows the modern SDK rpcsal.h and
++# lacks the __RPC__*xcount* macros that current objidl headers use,
++# breaking every TU that reaches COM headers. Generate a forwarder to
++# the SDK's rpcsal.h and put it first on the include path.
++set(SHADERAPIDX9_SDK_SHARED_DIR "")
++file(GLOB _shaderapidx9_sdk_shared_candidates
++    "C:/Program Files (x86)/Windows Kits/10/Include/*/shared"
++    "C:/Program Files/Windows Kits/10/Include/*/shared")
++list(SORT _shaderapidx9_sdk_shared_candidates)
++foreach(_shaderapidx9_candidate IN LISTS _shaderapidx9_sdk_shared_candidates)
++    if(EXISTS "${_shaderapidx9_candidate}/rpcsal.h")
++        set(SHADERAPIDX9_SDK_SHARED_DIR "${_shaderapidx9_candidate}")
++    endif()
++endforeach()
++message(STATUS "shaderapidx9: Windows SDK rpcsal.h dir = ${SHADERAPIDX9_SDK_SHARED_DIR}")
++if(SHADERAPIDX9_SDK_SHARED_DIR)
++    file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/compat")
++    file(WRITE "${CMAKE_BINARY_DIR}/compat/rpcsal.h"
++         "#pragma once\n#include \"${SHADERAPIDX9_SDK_SHARED_DIR}/rpcsal.h\"\n")
++else()
++    message(WARNING "Windows SDK shared/rpcsal.h not found; shaderapidx9 build will likely fail in objidl headers")
++endif()
++
++target_include_directories(shaderapidx9 PRIVATE
++    "${CMAKE_BINARY_DIR}/compat"
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../../dx9sdk/include
++    ..
++)
++
++target_compile_definitions(shaderapidx9 PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    SHADERAPIDX9
++    SHADER_DLL_EXPORT
++    PROTECTED_THINGS_ENABLE
++    "strncpy=use_Q_strncpy_instead"
++    "_snprintf=use_Q_snprintf_instead"
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(shaderapidx9 PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET shaderapidx9 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++# nvtc.lib (VC6-era) carries /DEFAULTLIB:LIBC for the long-removed VC6
++# static CRT; ignore that default library and let its CRT references
++# resolve against the modern UCRT instead.
++target_link_options(shaderapidx9 PRIVATE /NODEFAULTLIB:LIBC)
++
++target_link_directories(shaderapidx9 PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/$<CONFIG>")
++target_link_libraries(shaderapidx9 PRIVATE
++    tier0 tier1 tier2 vstdlib mathlib bitmap bzip2_vs2022
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/ati_compress_mt_vc8.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/nvtc.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../dx9sdk/Lib/d3d9.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../dx9sdk/Lib/d3dx9.lib"
++)
++
++set_target_properties(shaderapidx9 PROPERTIES
++    OUTPUT_NAME shaderapidx9
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/materialsystem/shaderapidx9/TransitionTable.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/colorformatdx8.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/cvballoctracker.cpp
+@hunk at=0 del=1 sha256=54367a31f6fee0043cf17787eedce9b2c6e9a94f669c2c2ff8e051b14b712775 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6e8d728be40aa26fe1aa7391fd9273e570781bdd0cb485a748ac1ac37ef40879 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/d3d_async.cpp
+@hunk at=0 del=1 sha256=3aad448b1782015016624606258b0e6fe48d4dbf68d95288b5e1c04c373a0e6d prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=551b06ead539a7341c8d9dbd24826980af050aacb59f1ff9c1b0046529c76343 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//======Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/hardwareconfig.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/meshbase.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/meshdx8.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/recording.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/shaderapidx9/shaderapibase.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/shaderapidx8.cpp
+@hunk at=0 del=1 sha256=235fc9f19f86c62c8df9d22656f1c84e8c8ba937960c26a1e7e889b1526dfdca prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=781afbeeec14f57fb76dce79363676c6cf8cfcf0c0908ee54e04c9a718090ff0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//======Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/shaderdevicebase.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/shaderdevicedx8.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/shadershadowdx8.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/texturedx8.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/vertexdecl.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderapidx9/vertexshaderdx8.cpp
+@hunk at=0 del=1 sha256=49539cb96ecc72b569418bd22ab3b4f3461b1d5261eb6bad00e28508a607cb19 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=c8a6daa2571d0d8157c0242acead139814f9b4fbb861032536a2c585aff843a1 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//==== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/materialsystem/shaderapidx9/wmi.cpp
+@hunk at=0 del=1 sha256=f16a4cc9f6e0f45cdf2a8d41a74c86f1721967bafd56e2b51d275b8db5868cbe prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=878711bf5f139e76a9482fa192f982a76537fb235095d7ddf9aedc54bb92dc38 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2006, Valve Corporation, All rights reserved. =======
+@newfile src_main/materialsystem/shaderapiempty/CMakeLists.txt lines=58
++cmake_minimum_required(VERSION 3.20)
++project(shaderapiempty CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(shaderapiempty SHARED
++    shaderapiempty.cpp
++    ../../public/tier0/memoverride.cpp
++)
++
++target_include_directories(shaderapiempty PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ..
++)
++
++target_compile_definitions(shaderapiempty PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    SHADER_DLL_EXPORT
++    PROTECTED_THINGS_ENABLE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(shaderapiempty PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET shaderapiempty PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_link_directories(shaderapiempty PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/$<CONFIG>")
++target_link_libraries(shaderapiempty PRIVATE tier0 tier1 vstdlib)
++
++set_target_properties(shaderapiempty PROPERTIES
++    OUTPUT_NAME shaderapiempty
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/materialsystem/shaderapiempty/shaderapiempty.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderlib/BaseShader.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@newfile src_main/materialsystem/shaderlib/CMakeLists.txt lines=53
++cmake_minimum_required(VERSION 3.20)
++project(shaderlib CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(shaderlib STATIC
++    BaseShader.cpp
++    ShaderDLL.cpp
++    shaderlib_cvar.cpp
++)
++
++target_include_directories(shaderlib PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ..
++)
++
++target_compile_definitions(shaderlib PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    "fopen=dont_use_fopen"
++    FAST_MATERIALVAR_ACCESS
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(shaderlib PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET shaderlib PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++set_target_properties(shaderlib PROPERTIES
++    OUTPUT_NAME shaderlib
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public"
++)
+@file src_main/materialsystem/shaderlib/ShaderDLL.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shaderlib/shaderlib_cvar.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/shadersystem.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/AccumBuff4Sample.cpp
+@hunk at=0 del=1 sha256=be288141eec8c4d5369515cfd747a51703e9e55f241d77810b07aac8031470fb prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=e339f5ef0865807420274505f292c141b7b748ab2a3789ec28c1427a4497007a cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/BaseVSShader.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/Bloom.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/BlurFilterX.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/BlurFilterY.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/BufferClearObeyStencil_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@newfile src_main/materialsystem/stdshaders/CMakeLists.txt lines=181
++cmake_minimum_required(VERSION 3.20)
++project(stdshader_dx9 C CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(stdshader_dx9 SHARED
++    ../../public/tier0/memoverride.cpp
++    ../../tier1/checksum_crc.cpp
++    ../../tier1/checksum_md5.cpp
++    ../shader_dll_verify.cpp
++    ./AccumBuff4Sample.cpp
++    ./accumbuff5sample.cpp
++    ./aftershock.cpp
++    ./aftershock_helper.cpp
++    ./BaseVSShader.cpp
++    ./bik_dx90.cpp
++    ./Bloom.cpp
++    ./BlurFilterX.cpp
++    ./BlurFilterY.cpp
++    ./BufferClearObeyStencil_dx9.cpp
++    ./cable_dx9.cpp
++    ./cloak.cpp
++    ./cloak_blended_pass_helper.cpp
++    ./cloak_dx9_helper.cpp
++    ./colorcorrection.cpp
++    ./core_dx9.cpp
++    ./debugmorphaccumulator_dx9.cpp
++    ./debugmrttexture.cpp
++    ./DebugTextureView.cpp
++    ./DecalBaseTimesLightmapAlphaBlendSelfIllum_dx9.cpp
++    ./DecalModulate_dx9.cpp
++    ./depthwrite.cpp
++    ./Downsample.cpp
++    ./downsample_nohdr.cpp
++    ./emissive_scroll_blended_pass_helper.cpp
++    ./Engine_Post_dx9.cpp
++    ./eye_refract.cpp
++    ./eye_refract_helper.cpp
++    ./eyeglint_dx9.cpp
++    ./eyes_dx8_dx9_helper.cpp
++    ./eyes_dx9.cpp
++    ./flesh_interior_blended_pass_helper.cpp
++    ./floatcombine.cpp
++    ./floatcombine_autoexpose.cpp
++    ./floattoscreen.cpp
++    ./floattoscreen_vanilla.cpp
++    ./HDRCombineTo16Bit.cpp
++    ./HDRSelectRange.cpp
++    ./hsl_filmgrain_pass1.cpp
++    ./hsl_filmgrain_pass2.cpp
++    ./hsv.cpp
++    ./introscreenspaceeffect.cpp
++    ./lightmappedgeneric_dx9.cpp
++    ./lightmappedgeneric_dx9_helper.cpp
++    ./lightmappedreflective.cpp
++    ./modulate_dx9.cpp
++    ./MonitorScreen_dx9.cpp
++    ./morphaccumulate_dx9.cpp
++    ./morphweight_dx9.cpp
++    ./motion_blur_dx9.cpp
++    ./occlusion_dx9.cpp
++    ./particlelitgeneric_dx9.cpp
++    ./particlelitgeneric_dx9_helper.cpp
++    ./particlesphere_dx9.cpp
++    ./portal.cpp
++    ./portal_refract.cpp
++    ./portal_refract_helper.cpp
++    ./portalstaticoverlay.cpp
++    ./refract.cpp
++    ./refract_dx9_helper.cpp
++    ./sample4x4.cpp
++    ./sample4x4_blend.cpp
++    ./screenspace_general.cpp
++    ./sfm_blurfilterx.cpp
++    ./sfm_blurfiltery.cpp
++    ./sfm_downsample.cpp
++    ./sfm_integercombine.cpp
++    ./shadow.cpp
++    ./shadowbuild_dx9.cpp
++    ./shadowmodel_dx9.cpp
++    ./shatteredglass.cpp
++    ./showz.cpp
++    ./skin_dx9_helper.cpp
++    ./sky_dx9.cpp
++    ./sky_hdr_dx9.cpp
++    ./sprite_dx9.cpp
++    ./spritecard.cpp
++    ./teeth.cpp
++    ./TreeLeaf.cpp
++    ./unlitgeneric_dx9.cpp
++    ./unlittwotexture_dx9.cpp
++    ./vertexlitgeneric_dx9.cpp
++    ./vertexlitgeneric_dx9_helper.cpp
++    ./volume_clouds.cpp
++    ./volume_clouds_helper.cpp
++    ./vortwarp_dx9.cpp
++    ./water.cpp
++    ./windowimposter_dx90.cpp
++    ./wireframe_dx9.cpp
++    ./worldtwotextureblend.cpp
++    ./worldvertexalpha.cpp
++    ./worldvertextransition.cpp
++    ./worldvertextransition_dx8_helper.cpp
++    ./writestencil_dx9.cpp
++    ./writez_dx9.cpp
++)
++
++# Same dx9sdk rpcsal.h shadowing issue as shaderapidx9: generate a
++# forwarder to the modern SDK rpcsal.h, first on the include path.
++set(STDSHADER_SDK_SHARED_DIR "")
++file(GLOB _stdshader_sdk_shared_candidates
++    "C:/Program Files (x86)/Windows Kits/10/Include/*/shared"
++    "C:/Program Files/Windows Kits/10/Include/*/shared")
++list(SORT _stdshader_sdk_shared_candidates)
++foreach(_stdshader_candidate IN LISTS _stdshader_sdk_shared_candidates)
++    if(EXISTS "${_stdshader_candidate}/rpcsal.h")
++        set(STDSHADER_SDK_SHARED_DIR "${_stdshader_candidate}")
++    endif()
++endforeach()
++if(STDSHADER_SDK_SHARED_DIR)
++    file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/compat")
++    file(WRITE "${CMAKE_BINARY_DIR}/compat/rpcsal.h"
++         "#pragma once\n#include \"${STDSHADER_SDK_SHARED_DIR}/rpcsal.h\"\n")
++endif()
++
++target_include_directories(stdshader_dx9 PRIVATE
++    "${CMAKE_BINARY_DIR}/compat"
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    fxctmp9
++    vshtmp9
++    ../../dx9sdk/include
++    ../shaderlib
++    .
++)
++
++target_compile_definitions(stdshader_dx9 PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    STDSHADER_DX9_DLL_EXPORT
++    FAST_MATERIALVAR_ACCESS
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(stdshader_dx9 PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET stdshader_dx9 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_link_directories(stdshader_dx9 PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/$<CONFIG>")
++target_link_libraries(stdshader_dx9 PRIVATE
++    tier0 tier1 vstdlib mathlib shaderlib
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../dx9sdk/Lib/d3dx9.lib"
++)
++
++set_target_properties(stdshader_dx9 PROPERTIES
++    OUTPUT_NAME stdshader_dx9
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/materialsystem/stdshaders/DebugTextureView.cpp
+@hunk at=0 del=1 sha256=7c912bc92891243c95ad1235ddaa83c3754f51b799412bd6962c4c4116b4d8f9 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=2631000d729b64eac234580053564ed2863446ac5e6dcda64afcdcf7cc126400 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/DecalBaseTimesLightmapAlphaBlendSelfIllum_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/DecalModulate_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/Downsample.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/Engine_Post_dx9.cpp
+@hunk at=0 del=1 sha256=a0ead8395b17f8927756ccd95b8929724477da050f4a042ff6498e76d30f06d5 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6ed60f83d465df3d2c9d6b4c76763256c470fab32353359a633fe1b6f973e406 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2007, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/HDRCombineTo16Bit.cpp
+@hunk at=0 del=1 sha256=1888f77738c891ad3515b541f4e9764a6f09c1d4c5b338e6d28140294e7c9e07 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=eb511624b56d68051e6fc92d158447e5fc268b86f5c5ad0aa7b4221efbe36df7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2004, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/HDRSelectRange.cpp
+@hunk at=0 del=1 sha256=1888f77738c891ad3515b541f4e9764a6f09c1d4c5b338e6d28140294e7c9e07 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=eb511624b56d68051e6fc92d158447e5fc268b86f5c5ad0aa7b4221efbe36df7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2004, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/MonitorScreen_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/TreeLeaf.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/accumbuff5sample.cpp
+@hunk at=0 del=1 sha256=be288141eec8c4d5369515cfd747a51703e9e55f241d77810b07aac8031470fb prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=e339f5ef0865807420274505f292c141b7b748ab2a3789ec28c1427a4497007a cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/aftershock.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/aftershock_helper.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/bik_dx90.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/cable_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/cloak.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/cloak_blended_pass_helper.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/cloak_dx9_helper.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/colorcorrection.cpp
+@hunk at=0 del=1 sha256=65617c0d10afd0b01848ddb9a710950be0b9b373885d8c20b8aeb87acc2b611e prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=b9a98192599c8c990912052e18629b9587f294965077cf0fb37dd772aa15d010 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2002, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/core_dx9.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/debugmorphaccumulator_dx9.cpp
+@hunk at=0 del=1 sha256=54367a31f6fee0043cf17787eedce9b2c6e9a94f669c2c2ff8e051b14b712775 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6e8d728be40aa26fe1aa7391fd9273e570781bdd0cb485a748ac1ac37ef40879 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/debugmrttexture.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/depthwrite.cpp
+@hunk at=0 del=1 sha256=7c912bc92891243c95ad1235ddaa83c3754f51b799412bd6962c4c4116b4d8f9 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2631000d729b64eac234580053564ed2863446ac5e6dcda64afcdcf7cc126400 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/downsample_nohdr.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/emissive_scroll_blended_pass_helper.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/eye_refract.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/eye_refract_helper.cpp
+@hunk at=0 del=1 sha256=96a78604161a74c28f9b459f63c5cb3141eb6b2d032e5b768c6cfd5758dec065 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=835330e16f2949ba5fc6c421a540e9299eabc142c025a79238098cec9b0b74e0 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//===== Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/eyeglint_dx9.cpp
+@hunk at=0 del=1 sha256=54367a31f6fee0043cf17787eedce9b2c6e9a94f669c2c2ff8e051b14b712775 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6e8d728be40aa26fe1aa7391fd9273e570781bdd0cb485a748ac1ac37ef40879 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/eyes_dx8_dx9_helper.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/materialsystem/stdshaders/eyes_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/flesh_interior_blended_pass_helper.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/floatcombine.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/floatcombine_autoexpose.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/floattoscreen.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/floattoscreen_vanilla.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/hsl_filmgrain_pass1.cpp
+@hunk at=0 del=1 sha256=be288141eec8c4d5369515cfd747a51703e9e55f241d77810b07aac8031470fb prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=e339f5ef0865807420274505f292c141b7b748ab2a3789ec28c1427a4497007a cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/hsl_filmgrain_pass2.cpp
+@hunk at=0 del=1 sha256=be288141eec8c4d5369515cfd747a51703e9e55f241d77810b07aac8031470fb prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=e339f5ef0865807420274505f292c141b7b748ab2a3789ec28c1427a4497007a cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/hsv.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/introscreenspaceeffect.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/lightmappedgeneric_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/lightmappedgeneric_dx9_helper.cpp
+@hunk at=0 del=1 sha256=a0ead8395b17f8927756ccd95b8929724477da050f4a042ff6498e76d30f06d5 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6ed60f83d465df3d2c9d6b4c76763256c470fab32353359a633fe1b6f973e406 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2007, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/lightmappedreflective.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/modulate_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/morphaccumulate_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/morphweight_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/motion_blur_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/occlusion_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/particlelitgeneric_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/particlelitgeneric_dx9_helper.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/particlesphere_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/portal.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/portal_refract.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/portal_refract_helper.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=2e51b6b97628aeafd84f407d053cc6f033e6cd5a3388d9576f65fb00499e08ec csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=5cbdcccd66047276a63a504e4acd0e8fd8437e9ace7cbf028a43cf6577c59a10
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/portalstaticoverlay.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/refract.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/refract_dx9_helper.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/sample4x4.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/sample4x4_blend.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/screenspace_general.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/sfm_blurfilterx.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/sfm_blurfiltery.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/sfm_downsample.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/sfm_integercombine.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/shadow.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/shadowbuild_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/shadowmodel_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/shatteredglass.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/showz.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/skin_dx9_helper.cpp
+@hunk at=0 del=1 sha256=54367a31f6fee0043cf17787eedce9b2c6e9a94f669c2c2ff8e051b14b712775 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6e8d728be40aa26fe1aa7391fd9273e570781bdd0cb485a748ac1ac37ef40879 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/sky_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/sky_hdr_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/sprite_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/spritecard.cpp
+@hunk at=0 del=1 sha256=54367a31f6fee0043cf17787eedce9b2c6e9a94f669c2c2ff8e051b14b712775 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6e8d728be40aa26fe1aa7391fd9273e570781bdd0cb485a748ac1ac37ef40879 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/teeth.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/unlitgeneric_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/unlittwotexture_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/vertexlitgeneric_dx9.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/vertexlitgeneric_dx9_helper.cpp
+@hunk at=0 del=1 sha256=96f18a652d3ea15ff460d2f06d8ea58d9c1ac1cf81dbbfaa07e1dc4ee2952f45 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=36d0911f62cc61accde6f3600cea8422590e0686c6ab7e673bfd88c6374dd159 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2007, Valve Corporation, All rights reserved. =====//
+@file src_main/materialsystem/stdshaders/volume_clouds.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/volume_clouds_helper.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/vortwarp_dx9.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/water.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/windowimposter_dx90.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/wireframe_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/worldtwotextureblend.cpp
+@hunk at=0 del=1 sha256=54367a31f6fee0043cf17787eedce9b2c6e9a94f669c2c2ff8e051b14b712775 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6e8d728be40aa26fe1aa7391fd9273e570781bdd0cb485a748ac1ac37ef40879 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/stdshaders/worldvertexalpha.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/worldvertextransition.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/worldvertextransition_dx8_helper.cpp
+@hunk at=0 del=1 sha256=65617c0d10afd0b01848ddb9a710950be0b9b373885d8c20b8aeb87acc2b611e prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=b9a98192599c8c990912052e18629b9587f294965077cf0fb37dd772aa15d010 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2002, Valve LLC, All rights reserved. ============
+@file src_main/materialsystem/stdshaders/writestencil_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/stdshaders/writez_dx9.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/materialsystem/texturemanager.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/materialsystem/wireframe.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/public/filesystem_helpers.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@newfile src_main/studiorender/CMakeLists.txt lines=73
++cmake_minimum_required(VERSION 3.20)
++project(studiorender CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(studiorender SHARED
++    flexrenderdata.cpp
++    ../public/tier0/memoverride.cpp
++    r_studio.cpp
++    r_studiodecal.cpp
++    r_studiodraw.cpp
++    r_studioflex.cpp
++    r_studiogettriangles.cpp
++    r_studiolight.cpp
++    studiorender.cpp
++    studiorendercontext.cpp
++)
++
++target_include_directories(studiorender PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(studiorender PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    STUDIORENDER_EXPORTS
++    PROTECTED_THINGS_ENABLE
++    "fopen=dont_use_fopen"
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(studiorender PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET studiorender PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_link_directories(studiorender PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/$<CONFIG>")
++target_link_libraries(studiorender PRIVATE
++    tier0 tier1 tier2 tier3 vstdlib mathlib bitmap
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/ati_compress_mt_vc8.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/nvtc.lib"
++)
++
++# nvtc.lib (pulled in via bitmap) carries /DEFAULTLIB:LIBC from the VC6 era.
++target_link_options(studiorender PRIVATE /NODEFAULTLIB:LIBC)
++
++set_target_properties(studiorender PROPERTIES
++    OUTPUT_NAME studiorender
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/studiorender/flexrenderdata.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/studiorender/r_studio.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/studiorender/r_studiodecal.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/studiorender/r_studiodraw.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/studiorender/r_studioflex.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/studiorender/r_studiogettriangles.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/studiorender/r_studiolight.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/studiorender/studiorender.cpp
+@hunk at=0 del=1 sha256=54367a31f6fee0043cf17787eedce9b2c6e9a94f669c2c2ff8e051b14b712775 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6e8d728be40aa26fe1aa7391fd9273e570781bdd0cb485a748ac1ac37ef40879 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ======//
+@file src_main/studiorender/studiorendercontext.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@newfile src_main/vtf/CMakeLists.txt lines=71
++cmake_minimum_required(VERSION 3.20)
++project(vtf CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(vtf STATIC
++    convert_x360.cpp
++    s3tc_decode.cpp
++    vtf.cpp
++)
++
++# Same dx9sdk rpcsal.h shadowing issue as shaderapidx9: generate a
++# forwarder to the modern SDK rpcsal.h, first on the include path.
++set(VTF_SDK_SHARED_DIR "")
++file(GLOB _vtf_sdk_shared_candidates
++    "C:/Program Files (x86)/Windows Kits/10/Include/*/shared"
++    "C:/Program Files/Windows Kits/10/Include/*/shared")
++list(SORT _vtf_sdk_shared_candidates)
++foreach(_vtf_candidate IN LISTS _vtf_sdk_shared_candidates)
++    if(EXISTS "${_vtf_candidate}/rpcsal.h")
++        set(VTF_SDK_SHARED_DIR "${_vtf_candidate}")
++    endif()
++endforeach()
++if(VTF_SDK_SHARED_DIR)
++    file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/compat")
++    file(WRITE "${CMAKE_BINARY_DIR}/compat/rpcsal.h"
++         "#pragma once\n#include \"${VTF_SDK_SHARED_DIR}/rpcsal.h\"\n")
++endif()
++
++target_include_directories(vtf PRIVATE
++    "${CMAKE_BINARY_DIR}/compat"
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++    ../dx9sdk/include
++)
++
++target_compile_definitions(vtf PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    "fopen=dont_use_fopen"
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(vtf PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET vtf PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++set_target_properties(vtf PROPERTIES
++    OUTPUT_NAME vtf
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++)
+@file src_main/vtf/convert_x360.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/vtf/s3tc_decode.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/vtf/vtf.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@end
