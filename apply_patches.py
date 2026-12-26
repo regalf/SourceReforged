@@ -65,6 +65,8 @@ PATCHES = [
      "816e314d0a9d5c8196813f0cc3fb2f03d75376fb0f2bbf1173a5ec2f656f4008"),
     ("basic/vs2022-dmxloader.pdiff",
      "750d677509765ff574864ed7d80b4c721fe33bdc768f6346c9bfb8deac04908c"),
+    ("basic/vs2022-vgui-controls.pdiff",
+     "faa887572b0d3597ebccf0859acdfca6588b9e50ae41f2873b160a14ee55aceb"),
 ]
 
 
