@@ -37,6 +37,7 @@ $Src = Join-Path $Tree "src_main"
 # audio/input plugins, UI controls.
 $Modules = @(
     "utils/bzip2",
+    "utils/jpeglib",
     "tier0",
     "tier1",
     "mathlib",
@@ -81,7 +82,7 @@ foreach ($module in $Modules) {
     Write-Host "=== $module ==="
     cmake -S $dir -B $build -G "Visual Studio 17 2022" -A Win32 | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "configure failed: $module" }
-    cmake --build $build --config Release --parallel 4 | Out-Host
+    cmake --build $build --config Release --parallel 20 | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "build failed: $module" }
 }
 

@@ -1,0 +1,1325 @@
+PRIVATEDIFF/1 sha256
+@file src_main/common/SourceAppInfo.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@file src_main/common/language.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@file src_main/common/netmessages.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/common/randoverride.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/common/steamid.cpp
+@hunk at=0 del=1 sha256=1888f77738c891ad3515b541f4e9764a6f09c1d4c5b338e6d28140294e7c9e07 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=eb511624b56d68051e6fc92d158447e5fc268b86f5c5ad0aa7b4221efbe36df7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2004, Valve LLC, All rights reserved. ============
+@file src_main/common/vgui/vgui_basebudgetpanel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/common/vgui/vgui_budgetbargraphpanel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/common/vgui/vgui_budgethistorypanel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/common/vgui/vgui_budgetpanelshared.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@newfile src_main/engine/CMakeLists.txt lines=375
++cmake_minimum_required(VERSION 3.20)
++project(engine C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++# Steam backend selection (real Win32 prebuilt vs portable fake);
++# see ../cmake/SteamApiMode.cmake. Default: real on Win32/x86.
++include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/SteamApiMode.cmake)
++
++add_library(engine SHARED
++    ../common/language.cpp
++    ../common/netmessages.cpp
++    ../common/randoverride.cpp
++    ../common/SourceAppInfo.cpp
++    ../common/steamid.cpp
++    ../common/vgui/vgui_basebudgetpanel.cpp
++    ../common/vgui/vgui_budgetbargraphpanel.cpp
++    ../common/vgui/vgui_budgethistorypanel.cpp
++    ../common/vgui/vgui_budgetpanelshared.cpp
++    ../public/blockingudpsocket.cpp
++    ../public/bsptreedata.cpp
++    ../public/builddisp.cpp
++    ../public/collisionutils.cpp
++    ../public/crtmemdebug.cpp
++    ../public/disp_common.cpp
++    ../public/disp_powerinfo.cpp
++    ../public/dispcoll_common.cpp
++    ../public/dt_recv.cpp
++    ../public/dt_send.cpp
++    ../public/dt_utlvector_common.cpp
++    ../public/dt_utlvector_recv.cpp
++    ../public/dt_utlvector_send.cpp
++    ../public/editor_sendcommand.cpp
++    ../public/filesystem_helpers.cpp
++    ../public/filesystem_init.cpp
++    ../public/lumpfiles.cpp
++    ../public/networkvar.cpp
++    ../public/registry.cpp
++    ../public/scratchpad3d.cpp
++    ../public/sentence.cpp
++    ../public/studio.cpp
++    ../public/tier0/memoverride.cpp
++    ../public/vallocator.cpp
++    ../public/vgui_controls/vgui_controls.cpp
++    ../public/XUnzip.cpp
++    ../public/XZip.cpp
++    ./audio/audio_pch.cpp
++    ./audio/private/circularbuffer.cpp
++    ./audio/private/MPAFile.cpp
++    ./audio/private/MPAHeader.cpp
++    ./audio/private/snd_dev_common.cpp
++    ./audio/private/snd_dev_direct.cpp
++    ./audio/private/snd_dev_wave.cpp
++    ./audio/private/snd_dma.cpp
++    ./audio/private/snd_dsp.cpp
++    ./audio/private/snd_mix.cpp
++    ./audio/private/snd_mp3_source.cpp
++    ./audio/private/snd_sentence_mixer.cpp
++    ./audio/private/snd_wave_data.cpp
++    ./audio/private/snd_wave_mixer.cpp
++    ./audio/private/snd_wave_mixer_adpcm.cpp
++    ./audio/private/snd_wave_mixer_mp3.cpp
++    ./audio/private/snd_wave_source.cpp
++    ./audio/private/snd_wave_temp.cpp
++    ./audio/private/snd_win.cpp
++    ./audio/private/VBRHeader.cpp
++    ./audio/private/voice.cpp
++    ./audio/private/voice_gain.cpp
++    ./audio/private/voice_mixer_controls.cpp
++    ./audio/private/voice_record_dsound.cpp
++    ./audio/private/voice_sound_engine_interface.cpp
++    ./audio/private/voice_wavefile.cpp
++    ./audio/private/vox.cpp
++    ./baseautocompletefilelist.cpp
++    ./baseclient.cpp
++    ./baseclientstate.cpp
++    ./baseserver.cpp
++    ./bitbuf_errorhandler.cpp
++    ./bugreporter.cpp
++    ./buildcubemaps.cpp
++    ./buildnum.cpp
++    ./cbenchmark.cpp
++    ./cdll_engine_int.cpp
++    ./changeframelist.cpp
++    ./cheatcodes.cpp
++    ./checksum_engine.cpp
++    ./cl_bounded_cvars.cpp
++    ./cl_demo.cpp
++    ./cl_demoaction.cpp
++    ./cl_demoaction_types.cpp
++    ./cl_demoactioneditors.cpp
++    ./cl_demoactionmanager.cpp
++    ./cl_demoeditorpanel.cpp
++    ./cl_demosmootherpanel.cpp
++    ./cl_demouipanel.cpp
++    ./cl_entityreport.cpp
++    ./cl_ents_parse.cpp
++    ./cl_localnetworkbackdoor.cpp
++    ./cl_main.cpp
++    ./cl_null.cpp
++    ./cl_parse_event.cpp
++    ./cl_pluginhelpers.cpp
++    ./cl_pred.cpp
++    ./cl_rcon.cpp
++    ./cl_steamauth.cpp
++    ./cl_texturelistpanel.cpp
++    ./cl_txviewpanel.cpp
++    ./client.cpp
++    ./client_pch.cpp
++    ./clientframe.cpp
++    ./clockdriftmgr.cpp
++    ./cmd.cpp
++    ./cmodel.cpp
++    ./cmodel_bsp.cpp
++    ./cmodel_disp.cpp
++    ./colorcorrectionpanel.cpp
++    ./common.cpp
++    ./console.cpp
++    ./cvar.cpp
++    ./debug_leafvis.cpp
++    ./debugoverlay.cpp
++    ./decal_clip.cpp
++    ./decals.cpp
++    ./demofile.cpp
++    ./DevShotGenerator.cpp
++    ./disp.cpp
++    ./disp_defs.cpp
++    ./disp_helpers.cpp
++    ./disp_interface.cpp
++    ./disp_mapload.cpp
++    ./download.cpp
++    ./DownloadListGenerator.cpp
++    ./downloadthread.cpp
++    ./dt.cpp
++    ./dt_common_eng.cpp
++    ./dt_encode.cpp
++    ./dt_instrumentation.cpp
++    ./dt_instrumentation_server.cpp
++    ./dt_localtransfer.cpp
++    ./dt_recv_decoder.cpp
++    ./dt_recv_eng.cpp
++    ./dt_send_eng.cpp
++    ./dt_stack.cpp
++    ./dt_test.cpp
++    ./enginesingleuserfilter.cpp
++    ./EngineSoundClient.cpp
++    ./EngineSoundServer.cpp
++    ./enginestats.cpp
++    ./enginethreads.cpp
++    ./enginetool.cpp
++    ./enginetrace.cpp
++    ./engsoundservice.cpp
++    ./filesystem_engine.cpp
++    ./filetransfermgr.cpp
++    ./GameEventManager.cpp
++    ./GameEventManagerOld.cpp
++    ./gametrace_engine.cpp
++    ./gl_draw.cpp
++    ./gl_drawlights.cpp
++    ./gl_lightmap.cpp
++    ./gl_matsysiface.cpp
++    ./gl_rlight.cpp
++    ./gl_rmain.cpp
++    ./gl_rmisc.cpp
++    ./gl_rsurf.cpp
++    ./gl_screen.cpp
++    ./gl_shader.cpp
++    ./gl_warp.cpp
++    ./halflife.rc
++    ./hltvclient.cpp
++    ./hltvclientstate.cpp
++    ./hltvdemo.cpp
++    ./hltvserver.cpp
++    ./hltvtest.cpp
++    ./host.cpp
++    ./host_cmd.cpp
++    ./host_listmaps.cpp
++    ./host_phonehome.cpp
++    ./host_saverestore.cpp
++    ./host_state.cpp
++    ./initmathlib.cpp
++    ./keys.cpp
++    ./l_studio.cpp
++    ./lightcache.cpp
++    ./LoadScreenUpdate.cpp
++    ./LocalNetworkBackdoor.cpp
++    ./MapReslistGenerator.cpp
++    ./matchmakingclient.cpp
++    ./matchmakinghost.cpp
++    ./matchmakingmigrate.cpp
++    ./matchmakingqos.cpp
++    ./matchmakingshared.cpp
++    ./materialproxyfactory.cpp
++    ./matsys_interface.cpp
++    ./mem_fgets.cpp
++    ./mod_vis.cpp
++    ./ModelInfo.cpp
++    ./modelloader.cpp
++    ./net_chan.cpp
++    ./net_synctags.cpp
++    ./net_ws.cpp
++    ./net_ws_queued_packet_sender.cpp
++    ./networkstringtable.cpp
++    ./networkstringtableclient.cpp
++    ./NetworkStringTableItem.cpp
++    ./networkstringtableserver.cpp
++    ./OcclusionSystem.cpp
++    ./Overlay.cpp
++    ./packed_entity.cpp
++    ./perfuipanel.cpp
++    ./pr_edict.cpp
++    ./precache.cpp
++    ./pure_server.cpp
++    ./quakedef.cpp
++    ./r_areaportal.cpp
++    ./r_decal.cpp
++    ./r_efx.cpp
++    ./r_linefile.cpp
++    ./randomstream.cpp
++    ./render_pch.cpp
++    ./rpt_engine.cpp
++    ./saverestore_filesystem.cpp
++    ./server_pch.cpp
++    ./servermsghandler.cpp
++    ./Session.cpp
++    ./shadowmgr.cpp
++    ./snd_io.cpp
++    ./socketcreator.cpp
++    ./sound_shared.cpp
++    ./spatialpartition.cpp
++    ./staticpropmgr.cpp
++    ./sv_client.cpp
++    ./sv_ents_write.cpp
++    ./sv_filter.cpp
++    ./sv_framesnapshot.cpp
++    ./sv_ipratelimit.cpp
++    ./sv_log.cpp
++    ./sv_main.cpp
++    ./sv_master.cpp
++    ./sv_master_legacy.cpp
++    ./sv_packedentities.cpp
++    ./sv_plugin.cpp
++    ./sv_precache.cpp
++    ./sv_rcon.cpp
++    ./sv_redirect.cpp
++    ./sv_remoteaccess.cpp
++    ./sv_steamauth.cpp
++    ./sv_uploaddata.cpp
++    ./sv_uploadgamestats.cpp
++    ./sys_dll.cpp
++    ./sys_dll2.cpp
++    ./sys_engine.cpp
++    ./sys_getmodes.cpp
++    ./sys_mainwind.cpp
++    ./testscriptmgr.cpp
++    ./tmessage.cpp
++    ./toolframework.cpp
++    ./traceinit.cpp
++    ./vengineserver_impl.cpp
++    ./vgui_askconnectpanel.cpp
++    ./vgui_basepanel.cpp
++    ./vgui_baseui_interface.cpp
++    ./vgui_budgetpanel.cpp
++    ./vgui_DebugSystemPanel.cpp
++    ./vgui_drawtreepanel.cpp
++    ./vgui_helpers.cpp
++    ./vgui_texturebudgetpanel.cpp
++    ./vgui_vprofgraphpanel.cpp
++    ./vgui_vprofpanel.cpp
++    ./view.cpp
++    ./voiceserver_impl.cpp
++    ./vprof_engine.cpp
++    ./vprof_record.cpp
++    ./world.cpp
++    ./xboxsystem.cpp
++    ./zone.cpp
++)
++
++# dx9sdk/include (needed for d3d headers) shadows the modern SDK
++# rpcsal.h with its 2010 version; generate a forwarder to the SDK one.
++set(ENGINE_SDK_SHARED_DIR "")
++file(GLOB _engine_sdk_shared_candidates
++    "C:/Program Files (x86)/Windows Kits/10/Include/*/shared"
++    "C:/Program Files/Windows Kits/10/Include/*/shared")
++list(SORT _engine_sdk_shared_candidates)
++foreach(_engine_candidate IN LISTS _engine_sdk_shared_candidates)
++    if(EXISTS "${_engine_candidate}/rpcsal.h")
++        set(ENGINE_SDK_SHARED_DIR "${_engine_candidate}")
++    endif()
++endforeach()
++if(ENGINE_SDK_SHARED_DIR)
++    file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/compat")
++    file(WRITE "${CMAKE_BINARY_DIR}/compat/rpcsal.h"
++         "#pragma once\n#include \"${ENGINE_SDK_SHARED_DIR}/rpcsal.h\"\n")
++endif()
++
++target_include_directories(engine PRIVATE
++    "${CMAKE_BINARY_DIR}/compat"
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++    .
++    audio
++    audio/private
++    audio/public
++    ../vgui2/include
++    ../vgui2/controls
++    ../dx9sdk/include
++)
++
++target_compile_definitions(engine PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    USE_CONVARS
++    VOICE_OVER_IP
++    BUMPMAP
++    __USEA3D
++    _ADD_EAX_
++    ENGINE_DLL
++    PROTECTED_THINGS_ENABLE
++    "fopen=dont_use_fopen"
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(engine PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++# The .vcproj prepares per-area PCHs (client/render/server/audio);
++# sources include those headers manually, so no forced PCH here.
++
++set_property(TARGET engine PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(engine PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/$<CONFIG>")
++target_link_libraries(engine PRIVATE
++    tier0 tier1 tier2 tier3 vstdlib appframework mathlib bitmap dmxloader
++    vgui_controls matsys_controls vtf bzip2 jpeglib
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/common/binkw32.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/ati_compress_mt_vc8.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/nvtc.lib"
++    dinput8 winmm wsock32 ws2_32 wininet vfw32 Rpcrt4 dsound dxguid
++)
++steam_api_apply_backend(engine)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++# nvtc.lib (via bitmap) also carries /DEFAULTLIB:LIBC from the VC6 era.
++target_link_options(engine PRIVATE /FORCE:MULTIPLE /NODEFAULTLIB:LIBC)
++
++set_target_properties(engine PROPERTIES
++    OUTPUT_NAME engine
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/engine/DevShotGenerator.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/DownloadListGenerator.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/EngineSoundClient.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/EngineSoundServer.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/GameEventManager.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/GameEventManagerOld.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/LoadScreenUpdate.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/LocalNetworkBackdoor.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/MapReslistGenerator.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/ModelInfo.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/NetworkStringTableItem.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/OcclusionSystem.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/Overlay.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/Session.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/audio_pch.cpp
+@hunk at=0 del=1 sha256=7c912bc92891243c95ad1235ddaa83c3754f51b799412bd6962c4c4116b4d8f9 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2631000d729b64eac234580053564ed2863446ac5e6dcda64afcdcf7cc126400 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/MPAFile.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/engine/audio/private/MPAHeader.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/engine/audio/private/VBRHeader.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/engine/audio/private/circularbuffer.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_dev_common.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_dev_direct.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_dev_wave.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/audio/private/snd_dma.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@hunk at=653 del=2 sha256=1f063071300bf04fee7d7095cb6e0925218a83e5f0d816924d87ca5fe2cde096 prev=2673cddd2b06817d38a680bc06339cea1be8ca3add7bea580d3174e460096f94 next=823483d53b633ab384fcc805d93f18048390760dced5b5275c2dc0c8d5811173 csha256=ad15d310b5222d5eb6d51a758274af62c544687398c9fe479726be4faa220131 cprev=27d65f038675d96a35fa660cbc0b1ab3be465f898f6cb9fbb7bb90ca89b5c311 cnext=5d97973438035321d66980bb861a4288ce04343fb562d8e13bd20d06987d1bd8
++		// Prefer the direct minimp3 decoder; fall back to the Miles
++		// plugin when present. Getting no module or no factory leaves
++		// vaudio NULL, which the MP3 mixer path handles (silent MP3s)
++		// instead of crashing on a null factory call.
++		g_pVAudioModule = FileSystem_LoadModule( "vaudio_minimp3" );
++		if ( !g_pVAudioModule )
++		{
++			g_pFileSystem->GetLocalCopy( "mss32.dll" ); // vaudio_miles.dll will load this...
++			g_pVAudioModule = FileSystem_LoadModule( "vaudio_miles" );
++		}
+@hunk at=656 del=1 sha256=62c71f981bb9fbb5f826866757e716c6cd26018ddf98419da038f9aec4e30878 prev=823483d53b633ab384fcc805d93f18048390760dced5b5275c2dc0c8d5811173 next=93d14ab0aa51f130f1e76e20ba20e4d737db0626e566f8b50a8b0c940a169793 csha256=ad36f080fc60e83f6e044261f473d49b3c8d99abfd4049beec229181b6634c72 cprev=5d97973438035321d66980bb861a4288ce04343fb562d8e13bd20d06987d1bd8 cnext=67cda82da606238e05e62399569c5ee03993419648ae5d43a2bf8cd6347f8263
++		vaudio = vaudioFactory ? (IVAudio *)vaudioFactory( VAUDIO_INTERFACE_VERSION, NULL ) : NULL;
+@hunk at=3297 del=2 sha256=67cff63b309789d335ca5a4b4f364a74c1b7aa34ba2aa497b3775e2a226f8732 prev=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 next=bd427470d7990af04d874ba3583a527772f25482f752e032c8c4bb98f1b8ec2d csha256=c86f8a23e83de8ca62992aabbd867bdd69d3104bdd9c132baab4415ceab7c709 cprev=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b cnext=63fe90088a8a316cf8c010ae68c326415fb7e9f9eb7e153cf0317bfaf5b2ade4
++	int zup = abs((int)(ptrU->endpos.z - ptrU->startpos.z));		// height above player's head
++	int zdown = abs((int)(ptrD->endpos.z - ptrD->startpos.z));		// distance to floor from player's head
+@hunk at=3384 del=1 sha256=6da0719fba241280a99812bf7402413af10ae3d106a3fcb2ccd5dc45bd5d4186 prev=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 next=54c74303625a0993153dbb468e2bbd6ecb225a7e3718de0ed12cc13ee5991c5a csha256=7ed01caadc1db677638cea62557711b4a1ef58494fc9467b2b7782d9520f4c6a cprev=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b cnext=52fd7b7565950b46f726d49515307316b971a56b78ef4b7a2d14a64a008b43d2
++	if (trD.DidHit() && abs((int)(trD.endpos.z - trD.startpos.z)) > 72)
+@file src_main/engine/audio/private/snd_dsp.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@hunk at=1842 del=1 sha256=b5ed376a2aa51cc34de10f35c1178a833adb852441b8c423750f98a94b26084e prev=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 next=70c420db043292e8c3d67c848560e3a5d8c5e7fd76c84baa7eeeae3931c9c8e4 csha256=46cb5cc903b00d93f26382628d0cd41f0709abe54aeb4bfbfad7faacf06793a0 cprev=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++	POS_ONE_Init( &prmp->ps, ABS( rise ), ABS((int)(float) rise) / ((float) run) );
+@hunk at=3660 del=1 sha256=5f44086315e7067be3cc77315a362a017ab8ca3afa89db52d69e090000025cd3 prev=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=cd47a5ba508f2c53f9c492b5824dc49533cd3a31fb663fea367514332c68ebd4 cprev=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++	tcutdup = (float)abs((int)((fstep - 1.0) * timeslice));
+@hunk at=5122 del=3 sha256=469d2705114a0469e959c4fe84e291f661f3e18af159328641ec992eafd1d917 prev=0ecef8a5bd712a0ec07a52e6bc874a751b3b2e6c4f94c6c313f5184ec2a17664 next=b7dfe315fbd13fb563c2b0c05e7c5b2417e8121ae8de5fa88e982a6f30abaef8 csha256=208a607f0dfe2fc68cd4771a5fa37bfc2017ea766964266f339c97392e62b90f cprev=fcf3f0802312cb9d53117cb037e93314b992b9b7c437f6fd1736d38c956fc5f1 cnext=ea95e0bd002346d6d09f7874e445787cd62e9a56462b2556a7e192c941484332
++			pfnFree		= (prc_Free_t)NULL_Free;
++			pfnGetNext	= (prc_GetNext_t)NULL_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)NULL_GetNextN;
+@hunk at=5126 del=1 sha256=483e4d5b399a340d2e9377aec6699954b0c49272f2e8c3d653ec893b06f0017b prev=b7dfe315fbd13fb563c2b0c05e7c5b2417e8121ae8de5fa88e982a6f30abaef8 next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=c652724fe18a6e46213b76d2a7e998e5467f50fd98b256792dc0221c7c0a8074 cprev=ea95e0bd002346d6d09f7874e445787cd62e9a56462b2556a7e192c941484332 cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)NULL_Mod;
+@hunk at=5129 del=3 sha256=cb62df6cb524ce765dd9033bef40874b1b5e0490774c9e75b4bcc1fd0a4fe236 prev=33a1acbec468512a1c174420e30b67d55e9de8b934e19ff2b8b69127507fddd7 next=5763cc9962d4d89610e34ac9b113466f30ea000edd0ec725510427ca4aca131e csha256=08c1656207761da0c2715b471a8a7cbbb30ffb3b1cded01e31ecd99e81073f89 cprev=cb34eb1c7e25c78c8538726dfffb90b5109f5497d76c5a5cc369411978b23d00 cnext=1540baa03e6985dd799bbfa0140807dd104f584bcd0f70d64061ad3734e9f696
++			pfnFree		= (prc_Free_t)DLY_Free;
++			pfnGetNext	= (prc_GetNext_t)DLY_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)DLY_GetNextN;
+@hunk at=5133 del=1 sha256=3839c2ee377299fbacb765d3be1cd376aced580c552686f0c3224c28eaeca26a prev=5763cc9962d4d89610e34ac9b113466f30ea000edd0ec725510427ca4aca131e next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=ca02aed61610868d68a52955cc5029fb6dfd474a1b6ef2f65af368bc4161302d cprev=1540baa03e6985dd799bbfa0140807dd104f584bcd0f70d64061ad3734e9f696 cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)DLY_Mod;
+@hunk at=5136 del=3 sha256=b60a9568407fdc25d23fba3219ac51da07a17431826fba72a62b760def3c4762 prev=5a52f51de8cd5e366d5b4141b7884a45e707307267d07671b2b29007d3dcc31b next=522f81e982e4b6955ebd97efe063e25761ea4884df3dc0bb78fd11851ca20fc2 csha256=f87c2f7fdb4c92c433e3e7f0790fd1b3babfcef6c7379284435a85e6e3f25d9b cprev=1e985b4db53d23c542553acd83be4ac533293ce152d1ceb86d45b244cc6a3e51 cnext=a06ebe66d9916b1f942f364e8d106b0ca2dbd7394b4f880ce133f1a615146f6b
++			pfnFree		= (prc_Free_t)RVA_Free;
++			pfnGetNext	= (prc_GetNext_t)RVA_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)RVA_GetNextN;
+@hunk at=5140 del=1 sha256=a64d3cd8083b030ca773c0aa9ad0a0dcf6a8ae45db5ffd95d90da6bbde9d0b39 prev=522f81e982e4b6955ebd97efe063e25761ea4884df3dc0bb78fd11851ca20fc2 next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=6a1a002e9e7b3cab7fdb350c8a91baff9da26618453f7dabff9f4febe8c6359d cprev=a06ebe66d9916b1f942f364e8d106b0ca2dbd7394b4f880ce133f1a615146f6b cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)RVA_Mod;
+@hunk at=5143 del=3 sha256=90f676237700d3c0f916fca9ecf37e0b5ad562069669a1d64db8f4a2d118b2df prev=bef7f0038560660bb1fdf1b67e7892df1bff283cfe2bdd7ce29f502c28e3c831 next=f9b44e2a13fa086a875558a26c3b92b843e76a7cc0c727bcbb57e8e0f9f55d3b csha256=740790cecb2e6016bd7207329cc38507822415daeae0aecc7a152c5bfc63c271 cprev=27a014a76c685e19fd783990013f80da99432487abee9db78807536c0d834643 cnext=169f22b18f70cb2cdd9ca973d9dbe2acbeaa81a2680fc939d69b5001fe4e011b
++			pfnFree		= (prc_Free_t)FLT_Free;
++			pfnGetNext	= (prc_GetNext_t)FLT_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)FLT_GetNextN;
+@hunk at=5147 del=1 sha256=384c8379358d557da16de10eb605989945869b2bdedcd5a282e43dcf4a271ce8 prev=f9b44e2a13fa086a875558a26c3b92b843e76a7cc0c727bcbb57e8e0f9f55d3b next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=3cfd0a53c27fd0e3c355a185fa4d54032dfecd7af2ae33fee284c61116530209 cprev=169f22b18f70cb2cdd9ca973d9dbe2acbeaa81a2680fc939d69b5001fe4e011b cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)FLT_Mod;
+@hunk at=5150 del=3 sha256=ce7781323dc71cc815431a834345e6ca2780dc1bbc0457bf94426c4dfda04fb2 prev=1ed4f8981b89fa6cab9cf64f960c40413d112aefb2eb18b72172c74987b59733 next=0ff1c5b0ae7368508ee249bdc17189362f031712b80eeaf41320059a1e6e84f1 csha256=98cb0811d276171ab473460fd6d5e07d8fcdf6415efec63ccceeef8e5bcbbd24 cprev=a43c15f10a4c17805f7bc002577e3fdf6e8c4be92935175cc8f9ec48ca9b4472 cnext=2ac8cac70131facc5e767573f236d34d4900ca760c52be3eddadedbc0663690c
++			pfnFree		= (prc_Free_t)CRS_Free;
++			pfnGetNext	= (prc_GetNext_t)CRS_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)CRS_GetNextN;
+@hunk at=5154 del=1 sha256=e9d671dd17a433939ee25d88ab76dffa7fe2ac3d1cdfb804b4fbdf1acd84bc88 prev=0ff1c5b0ae7368508ee249bdc17189362f031712b80eeaf41320059a1e6e84f1 next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=38761444c3a1db524a30f401910ffa4a89910262f198fb4606fb43d047fe2866 cprev=2ac8cac70131facc5e767573f236d34d4900ca760c52be3eddadedbc0663690c cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)CRS_Mod;
+@hunk at=5157 del=3 sha256=58930a751d89a573145a6cb90f892d4527a74093c30b700351c1d1c86eacaa5a prev=3fb15518e6ee2af2022a547f9394facb1438b843d3398fc67e456f17ede953b5 next=0a58b0cd4bc000121803fafa202471e30447b90cc31bd34f770ae1dcded5be91 csha256=797f4cb62537fdffd90b1675c816bb293d7afcf138e219d5a4b182cc4b9d782f cprev=9fbab21de5d169cabfb1e5cbcd78de6d659e25d3e4cc7f0d5b4104583aa63a0f cnext=0bc7fc3309d4405ee7d1b777400aee0618709e3334ec84de24c747fb387a583d
++			pfnFree		= (prc_Free_t)PTC_Free;
++			pfnGetNext	= (prc_GetNext_t)PTC_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)PTC_GetNextN;
+@hunk at=5161 del=1 sha256=7d0add6d7f63ffbcb3ce850ea31d1fc351ae7cd59a0e193c1ff4d715c8f16475 prev=0a58b0cd4bc000121803fafa202471e30447b90cc31bd34f770ae1dcded5be91 next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=6fa42b256d88f1a6e5a3d9398c42ba702bb0d0c78d4fdff91119e301287f82ba cprev=0bc7fc3309d4405ee7d1b777400aee0618709e3334ec84de24c747fb387a583d cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)PTC_Mod;
+@hunk at=5164 del=3 sha256=560120e91653ce7648ffd4b55f452c4ad58f0602f008d8003be6c972ae1140f8 prev=5d5eec0dd2470a88887041eb6e15539dd138a2420daf61f4e456b2addbef8c8d next=48257dc7f242cdd568211d81406dcb9962d5f904f127ff06cdd8ba2f04802ba0 csha256=ea042c18ee3b282241268cd26a6a74ed1262527f6c4f3bc583eea504fc5c7f9c cprev=851feb31cc7191356e3314209ef282743b50fead0727ca356e685253f612e3ce cnext=48289ad3bad4f90d6f621f8313b423506a4a9890b2e5a5fbf151add0bb026bf8
++			pfnFree		= (prc_Free_t)ENV_Free;
++			pfnGetNext	= (prc_GetNext_t)ENV_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)ENV_GetNextN;
+@hunk at=5168 del=1 sha256=17f97149ea193fcf4e0c4f79315d671a10cd8ea8e59183ae083b6874ce97ecb9 prev=48257dc7f242cdd568211d81406dcb9962d5f904f127ff06cdd8ba2f04802ba0 next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=f68a655035dcaa8ea6d3919004f10642e044aab4f14c677e74db633925e10d06 cprev=48289ad3bad4f90d6f621f8313b423506a4a9890b2e5a5fbf151add0bb026bf8 cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)ENV_Mod;
+@hunk at=5171 del=3 sha256=c3e316ae463db8268dc1556cfada96f89d260cfd27f19569ef3872e057a72778 prev=2c863f3fd126885d8ea45501a7fec3856d0b611fdc076fae7e7c9478cfb1332a next=edb7b61b40f520c4dba8f52a75b7ef8b154447be267fada7b51d942ea76c4cca csha256=d976d8e925ed2affe120e176ffe72c735e9292345bcfd0742a91a01e02b887cf cprev=ef6565b116782a8ff9520f8383dfdb0cf064bbec8cb87480673d79f015162058 cnext=7c21d88462765b68748c6369f54b76655684aff490ed2341a83122a9c8966f2e
++			pfnFree		= (prc_Free_t)LFO_Free;
++			pfnGetNext	= (prc_GetNext_t)LFO_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)LFO_GetNextN;
+@hunk at=5175 del=1 sha256=11b70a5c25c12ae4a97b064d6e869ec5349e2fc48f966f21cca39791b5442f3f prev=edb7b61b40f520c4dba8f52a75b7ef8b154447be267fada7b51d942ea76c4cca next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=7562819cbbacb566ee2febf1ad96c9d9143c886f8650266d4542139f02326576 cprev=7c21d88462765b68748c6369f54b76655684aff490ed2341a83122a9c8966f2e cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)LFO_Mod;
+@hunk at=5178 del=3 sha256=356f87169e0c6ba2c43a3bc7078896cbb9ce8c0bbb3f745386bf2561c268ae78 prev=3471f02dcae98b8f16b69e6a9b94c3b814aca2f8b8b0e95ceb3a31a02f3f9ecc next=e431926963771fc9494acd4071f518d64420149cded31be80a8bbc2f86d35865 csha256=fa5405c2fe930fdee8688c7252b04030ba49a448c29e64df2222b3ea8199c780 cprev=740addf1b674e670fdbad9892e65702e3b589f6cb1386521352d964dd8102a7c cnext=c30fb91ba7a3a97d8ff0aa81b4d2ed152ab9cd9ab0e2bba191100356a21b72a3
++			pfnFree		= (prc_Free_t)EFO_Free;
++			pfnGetNext	= (prc_GetNext_t)EFO_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)EFO_GetNextN;
+@hunk at=5182 del=1 sha256=48286b7b06fef5559c933b6b520152733770f30c0afb31917b878b58f6036161 prev=e431926963771fc9494acd4071f518d64420149cded31be80a8bbc2f86d35865 next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=6f91c8f63e68e2237e7a3380e34fbb5bffde159281931bb9a0967bfd15c97b1a cprev=c30fb91ba7a3a97d8ff0aa81b4d2ed152ab9cd9ab0e2bba191100356a21b72a3 cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)EFO_Mod;
+@hunk at=5185 del=3 sha256=3ef1fb1e17903454f77d8be85c3a659401da4de8830f5862c8d9fffe0244169f prev=1db9fb2a5dba5c22d91972381a3effddffdbe6910570dda5aa25fd530138b915 next=fab6d3e559454c2adc4bd146c18fbdc4c590306838e9fa9844cbbceaf04ce03a csha256=e714710be1942598a34d0b9a7af39de80d5511c2ddf4233ff874d070f9ee4585 cprev=6c679e4378d83cf01479d8944584f88b72297435c004e2e3e31d1369215d5b74 cnext=78c11052bde2a10e8877395e17f5609913c152ca81b9a0791a119a0e384e7dcf
++			pfnFree		= (prc_Free_t)MDY_Free;
++			pfnGetNext	= (prc_GetNext_t)MDY_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)MDY_GetNextN;
+@hunk at=5189 del=1 sha256=78f7c2c0e4dc424de88bfd7a89b47c0dd80c8001ec5d1b1b5a1a723f91da59bf prev=fab6d3e559454c2adc4bd146c18fbdc4c590306838e9fa9844cbbceaf04ce03a next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=7c78474f968d61e614076b8423b44cbe67cf9ecfb42d65e7306080a6aeeb1d8f cprev=78c11052bde2a10e8877395e17f5609913c152ca81b9a0791a119a0e384e7dcf cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)MDY_Mod;
+@hunk at=5192 del=3 sha256=f4bee017402a79d45d0936246882e0a50577007da106b1f774f7abafefc8b77c prev=caa7cfa4102f8fc35d329aa875e724280c52981e25b3279a11c333346a0b0124 next=4544df6da2deeabe352f8f83ad57523287010b19c831210973ce01517dedb474 csha256=89cf6b8a607144b7feb280fcfa6a9faee362d2842395d31481a5f46c97f1af21 cprev=19afc5869f9b15400c6597682eb0bc05de1d8b57148078b031eb881e74d4ef74 cnext=2fffcd848970b01df8eb0a3a338ee8d1ad6265004c09cb309fb7a7cf81934f5e
++			pfnFree		= (prc_Free_t)DFR_Free;
++			pfnGetNext	= (prc_GetNext_t)DFR_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)DFR_GetNextN;
+@hunk at=5196 del=1 sha256=6df06a9b165c65e627f578026a7f807e00ad058d9fb157cb1bda854d01efebfc prev=4544df6da2deeabe352f8f83ad57523287010b19c831210973ce01517dedb474 next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=5b58e46c4df859a34eb111eccace0d22d2a0ea1e71d399a7afcc03c7c790fce4 cprev=2fffcd848970b01df8eb0a3a338ee8d1ad6265004c09cb309fb7a7cf81934f5e cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)DFR_Mod;
+@hunk at=5199 del=3 sha256=d2b2d45578b76ac3c3ed4fe4e71ef9493add19fad80c291fb08ec38a282e3b6b prev=1cbda54710097ad8f0d41af228a69f7e057871ac785eb656d25b2730418e329c next=5cb506c808aa3f9a28c37692aa98db3115a649bf760eb28fd2895fe20fdcda6e csha256=a1469e817f7db7b053b32fb8c198846f6d79fb6794eb9e37224a9a91fa2789c1 cprev=49400f99d45624084d7fd9e9eb34aba759e96b974c4bb550be1a643e6cb092b0 cnext=9b54c08177d85b6ddf60845bd863459c54a1e7b52e832870c8c50701d5d24728
++			pfnFree		= (prc_Free_t)AMP_Free;
++			pfnGetNext	= (prc_GetNext_t)AMP_GetNext;
++			pfnGetNextN	= (prc_GetNextN_t)AMP_GetNextN;
+@hunk at=5203 del=1 sha256=0b5f910dbbf70f709fbde4f53be2648a07d7ee10c32c32accee5a4d0c3565b53 prev=5cb506c808aa3f9a28c37692aa98db3115a649bf760eb28fd2895fe20fdcda6e next=bed3b85a416e60ae3921674d55d687e9e8a002a5c1b2389e2c1732c065050c6b csha256=a4aa9c56e478c1c86215bb828d4430bd24b6d3cb78f1cc424f6a1a845b7b6eef cprev=9b54c08177d85b6ddf60845bd863459c54a1e7b52e832870c8c50701d5d24728 cnext=3ff0663621069d35c121614f2ca7814bed24699160b4d05a778978983891d052
++			pfnMod		= (prc_Mod_t)AMP_Mod;
+@file src_main/engine/audio/private/snd_mix.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_mp3_source.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_sentence_mixer.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_wave_data.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_wave_mixer.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_wave_mixer_adpcm.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_wave_mixer_mp3.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@hunk at=71 del=1 sha256=7d2e686dfde1ee28c4a618ea966d800b56857f12ceb031be883a42a0d7bd84ae prev=e59eb8831895520d07a852d3f1e9efa406af7ece155b8b376aa8575ac58c4875 next=0f587955e8d343696bf97bb511a31ef0e56fa37f1206be24272c6550fd230184 csha256=f7a590d76edfd00403d8e1917e7243b5c919b7745ea7256cda323d8b3467e799 cprev=0234d8fa8e368a7ee4e1b7a9ac55efdb5c91e89d72eaa1ee22eb739ddc0ecc83 cnext=1efa180f60ea818a601aea7aef4ce88f1750cf0a704d4249bd092589bf675b03
++	m_pStream = vaudio ? vaudio->CreateMP3StreamDecoder( static_cast<IAudioStreamEvent *>(this) ) : NULL;
+@file src_main/engine/audio/private/snd_wave_source.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_wave_temp.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/snd_win.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/voice.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/voice_gain.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/voice_mixer_controls.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/voice_record_dsound.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/voice_sound_engine_interface.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/voice_wavefile.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/audio/private/vox.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/baseautocompletefilelist.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/baseclient.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/baseclientstate.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/baseserver.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/bitbuf_errorhandler.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/bugreporter.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/buildcubemaps.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/buildnum.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cbenchmark.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cdll_engine_int.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/changeframelist.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cheatcodes.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/checksum_engine.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_bounded_cvars.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_demo.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_demoaction.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_demoaction_types.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_demoactioneditors.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_demoactionmanager.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_demoeditorpanel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_demosmootherpanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/cl_demouipanel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_entityreport.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_ents_parse.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_localnetworkbackdoor.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_main.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/cl_null.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_parse_event.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_pluginhelpers.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/cl_pred.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_rcon.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/cl_steamauth.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cl_texturelistpanel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/client.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/client_pch.cpp
+@hunk at=0 del=1 sha256=7c912bc92891243c95ad1235ddaa83c3754f51b799412bd6962c4c4116b4d8f9 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2631000d729b64eac234580053564ed2863446ac5e6dcda64afcdcf7cc126400 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/clientframe.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/clockdriftmgr.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cmd.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/cmodel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cmodel_bsp.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cmodel_disp.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/colorcorrectionpanel.cpp
+@hunk at=0 del=1 sha256=a177b4d9c551bf1d127bc02301eac5587217a187c188150efad262be559718f4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=843534ef6e82224629a542a0606ea7a4200b68d468260345ce96ae0574ba2905 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2003, Valve Corporation, All rights reserved. =======
+@file src_main/engine/common.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/console.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/cvar.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/debug_leafvis.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/debugoverlay.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/decal_clip.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/decals.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/demofile.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/disp.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/disp_defs.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/disp_helpers.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/disp_interface.cpp
+@hunk at=0 del=1 sha256=7c912bc92891243c95ad1235ddaa83c3754f51b799412bd6962c4c4116b4d8f9 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2631000d729b64eac234580053564ed2863446ac5e6dcda64afcdcf7cc126400 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/disp_mapload.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/download.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/downloadthread.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_common_eng.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_encode.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_instrumentation.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_instrumentation_server.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_localtransfer.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_recv_decoder.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_recv_eng.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_send_eng.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_stack.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/dt_test.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/enginesingleuserfilter.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/enginestats.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/enginethreads.cpp
+@hunk at=0 del=1 sha256=cdc8ff0dca8493737d6eaee40349d03b782aac2456eccc98b7257607a8136e70 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7178c920d8857d1eac110f9ac244221389cb4ac0e1103ea6c39338034a55bd10 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========== Copyright (c) 2005, Valve Corporation, All rights reserved. ========
+@file src_main/engine/enginetool.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/engine/enginetrace.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/engsoundservice.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/filesystem_engine.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/filetransfermgr.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/gametrace_engine.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/gl_draw.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/gl_drawlights.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/gl_lightmap.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/gl_matsysiface.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/gl_rlight.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/gl_rmain.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/gl_rmisc.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/gl_rsurf.cpp
+@hunk at=0 del=1 sha256=54367a31f6fee0043cf17787eedce9b2c6e9a94f669c2c2ff8e051b14b712775 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=6e8d728be40aa26fe1aa7391fd9273e570781bdd0cb485a748ac1ac37ef40879 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/gl_screen.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/gl_shader.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/gl_warp.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/hltvclient.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/hltvclientstate.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/hltvdemo.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/hltvserver.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/hltvtest.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/host.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/host_cmd.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@hunk at=949 del=1 sha256=97b2aca9be7ad3846779f83d030ada56cefa52249f5d42b287fae747739ce1f6 prev=fb094d5cbaf5ca866474536efb040d296b951774d29bf374964030847c83cdc1 next=e22faa535bd2ea3d52e741ed454435b7fe49e83586e943d98d82bbfb24d1f5c5 csha256=754484f9a34af6f1d00f5bda8cb906988c5afca57ae16fbd6022b9e87a7fd5a2 cprev=519f5809bd9bc6ca640c6a9e1d73b9a005a8ac9f044e25a5b1b8fa95efe773fe cnext=412ca345ccf75bf9c0806bce695be8de808b79984251a7a54d202cf6101dd451
++	ConMsg( "Exe build: " __TIME__ " " __DATE__ " (%i)\n", build_number() );
+@file src_main/engine/host_listmaps.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/host_phonehome.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/host_saverestore.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/host_state.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/initmathlib.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/keys.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/l_studio.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/lightcache.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/matchmakingclient.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/matchmakinghost.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/matchmakingmigrate.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/matchmakingshared.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/materialproxyfactory.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/matsys_interface.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/mem_fgets.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/mod_vis.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/modelloader.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/net_chan.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/net_synctags.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/net_ws.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/net_ws_queued_packet_sender.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/engine/networkstringtable.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/networkstringtableclient.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/networkstringtableserver.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/packed_entity.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/perfuipanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/pr_edict.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/precache.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/pure_server.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/quakedef.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/r_areaportal.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/r_decal.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/r_efx.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/r_linefile.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/randomstream.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/render_pch.cpp
+@hunk at=0 del=1 sha256=7c912bc92891243c95ad1235ddaa83c3754f51b799412bd6962c4c4116b4d8f9 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2631000d729b64eac234580053564ed2863446ac5e6dcda64afcdcf7cc126400 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/rpt_engine.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/saverestore_filesystem.cpp
+@hunk at=0 del=1 sha256=96a78604161a74c28f9b459f63c5cb3141eb6b2d032e5b768c6cfd5758dec065 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=835330e16f2949ba5fc6c421a540e9299eabc142c025a79238098cec9b0b74e0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/server_pch.cpp
+@hunk at=0 del=1 sha256=7c912bc92891243c95ad1235ddaa83c3754f51b799412bd6962c4c4116b4d8f9 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2631000d729b64eac234580053564ed2863446ac5e6dcda64afcdcf7cc126400 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2007, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/servermsghandler.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/shadowmgr.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/snd_io.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/socketcreator.cpp
+@hunk at=0 del=1 sha256=7448fdef15faac9d89729566e85946b16436acb6a97a8309aa465867f897851f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=8fce5a6f950dad33f78065ecabfacc505c72d628f020fcda656cb763027d5b25 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sound_shared.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/spatialpartition.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/staticpropmgr.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sv_client.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sv_ents_write.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_filter.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sv_framesnapshot.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_ipratelimit.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_log.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_main.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sv_master.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_master_legacy.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_packedentities.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_plugin.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sv_precache.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_rcon.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sv_redirect.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_remoteaccess.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sv_steamauth.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sv_uploaddata.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sv_uploadgamestats.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sys_dll.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/sys_dll2.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sys_engine.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sys_getmodes.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/sys_mainwind.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/testscriptmgr.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/tmessage.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/toolframework.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/engine/traceinit.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/vengineserver_impl.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/vgui_DebugSystemPanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/vgui_askconnectpanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/engine/vgui_basepanel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/vgui_baseui_interface.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/vgui_budgetpanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/vgui_drawtreepanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/vgui_helpers.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/vgui_texturebudgetpanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/vgui_vprofgraphpanel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/vgui_vprofpanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/view.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/voiceserver_impl.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/vprof_engine.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/vprof_record.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/world.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/engine/xboxsystem.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/engine/zone.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/XUnzip.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/XZip.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/blockingudpsocket.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/bsptreedata.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/builddisp.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/collisionutils.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/crtmemdebug.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/disp_common.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/disp_powerinfo.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/dispcoll_common.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/dt_recv.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/dt_send.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/dt_utlvector_common.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/dt_utlvector_recv.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/dt_utlvector_send.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/editor_sendcommand.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/lumpfiles.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/public/networkvar.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/registry.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/public/scratchpad3d.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/vallocator.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/vgui_controls/vgui_controls.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@newfile src_main/utils/jpeglib/CMakeLists.txt lines=74
++cmake_minimum_required(VERSION 3.20)
++project(jpeglib C)
++
++# Rebuilt from the in-tree libjpeg sources (utils/jpeglib) so modern
++# consumers link a current-CRT jpeglib.lib instead of the prebuilt
++# lib/common/jpeglib.lib (whose objects reference the removed
++# __iob_func CRT symbol).
++add_library(jpeglib STATIC
++    jcapimin.c
++    jcapistd.c
++    jccoefct.c
++    jccolor.c
++    jcdctmgr.c
++    jchuff.c
++    jcinit.c
++    jcmainct.c
++    jcmarker.c
++    jcmaster.c
++    jcomapi.c
++    jcparam.c
++    jcphuff.c
++    jcprepct.c
++    jcsample.c
++    jctrans.c
++    jdapimin.c
++    jdapistd.c
++    jdatadst.c
++    jdatasrc.c
++    jdcoefct.c
++    jdcolor.c
++    jddctmgr.c
++    jdhuff.c
++    jdinput.c
++    jdmainct.c
++    jdmarker.c
++    jdmaster.c
++    jdmerge.c
++    jdphuff.c
++    jdpostct.c
++    jdsample.c
++    jdtrans.c
++    jerror.c
++    jfdctflt.c
++    jfdctfst.c
++    jfdctint.c
++    jidctflt.c
++    jidctfst.c
++    jidctint.c
++    jidctred.c
++    jmemmgr.c
++    jmemnobs.c
++    jquant1.c
++    jquant2.c
++    jutils.c
++)
++
++target_include_directories(jpeglib PUBLIC
++    ${CMAKE_CURRENT_SOURCE_DIR}
++    ${CMAKE_CURRENT_SOURCE_DIR}/../../public/jpeglib
++)
++
++target_compile_definitions(jpeglib PRIVATE
++    _CRT_SECURE_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG>
++)
++
++set_property(TARGET jpeglib PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++set_target_properties(jpeglib PROPERTIES
++    OUTPUT_NAME jpeglib
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public"
++)
+@end

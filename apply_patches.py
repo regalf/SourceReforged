@@ -71,6 +71,8 @@ PATCHES = [
      "c95f538ef6288ae3fbedd592a482c24881401391a75567615b057ae14b3914bd"),
     ("basic/vs2022-steam-fake.pdiff",
      "be63824b5986ccbb43953ab385534031aedbf001244016efbe63a66e12b7ecb5"),
+    ("basic/vs2022-engine.pdiff",
+     "fcab7a0d1d600b958a2c235f3cbfc55b67dcd173adc2ac9f7a4576f8d9a8f3ce"),
 ]
 
 
