@@ -38,6 +38,8 @@ PATCHES = [
      "c849bc2e2f75d92b1fd1d8ecff34d779781c7d7dad39c0e947c3cdb801bb522e"),
     ("basic/vs2022-bitmap.pdiff",
      "03685341398c1f0c2e3ff2bd65bc398ba1680d8651bdd06ea11976b545cac917"),
+    ("basic/vs2022-memoverride.pdiff",
+     "36952210cb8c14eee41de5690783ba7c1ba978d8cb1afce2f532bf16513fe0bd"),
 ]
 
 

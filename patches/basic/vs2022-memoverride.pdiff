@@ -1,0 +1,264 @@
+PRIVATEDIFF/1 sha256
+@file src_main/public/tier0/memoverride.cpp
+@hunk at=0 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=START next=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=START cnext=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9
++//-----------------------------------------------------------------------------
++// Modern (MSVC >= 19.0 / VS2022) implementation of the malloc override.
++//
++// The original implementation in the #else branch below reimplements
++// private entry points of the VS2005 CRT (_calloc_base, *_dbg helpers,
++// __p__crtDbgFlag, ...). Those internals do not exist in the modern
++// UCRT, so for current compilers memoverride is rebuilt on public CRT
++// entry points only: malloc/calloc/realloc/free/_strdup/_wcsdup,
++// aligned allocation and the global operator new/delete
++// are routed to tier0's IMemAlloc (g_pMemAlloc), exactly as the original
++// routed user code. Call-site redirection is unchanged:
++// public/tier0/memdbgon.h already maps malloc/new/etc. in other
++// translation units directly to g_pMemAlloc (in Release and in Debug,
++// with file/line), so the CRT *_dbg entry points are not needed here.
++//
++// Deliberately not provided (CRT-internal, not overridable any more):
++// _*_base, *_dbg and __p__crt* helpers. _recalloc and _msize are
++// also left to the CRT: libucrt startup objects define them, so
++// defining them here is a duplicate-symbol link error (LNK2005)
++// with VS2022. Call sites are unaffected: memdbgon.h maps _msize
++// to g_pMemAlloc->GetSize() and _recalloc has no call sites. The _aligned_offset_* family and
++// _aligned_recalloc keep the original PC behaviour (stub: NULL).
++// _wcsdup is implemented for real here instead of the original
++// assert-and-return-NULL stub.
++//
++// Older toolchains and non-Win32/non-MSVC platforms still compile the
++// untouched original implementation in the #else branch.
++//-----------------------------------------------------------------------------
++#if defined(_MSC_VER) && _MSC_VER >= 1900 && defined(_WIN32) && !defined(_X360)
++
++#if !defined(STEAM) && !defined(NO_MALLOC_OVERRIDE)
++
++#define WIN32_LEAN_AND_MEAN
++#include <windows.h>
++
++#include "tier0/dbg.h"
++#include "tier0/memalloc.h"
++#include <stddef.h>
++#include <string.h>
++#include <wchar.h>
++#include "memdbgoff.h"
++
++// Tags this DLL as debug
++#if defined(_DEBUG) && !defined(_X360)
++DLL_EXPORT void BuiltDebug() {}
++#endif
++
++// Same module-attribution helper as the original implementation, using
++// only public Win32 APIs. Like the original, this requires g_pMemAlloc
++// to be connected before allocations happen.
++static const char *MakeModuleFileName()
++{
++	if ( g_pMemAlloc->IsDebugHeap() )
++	{
++		char *pszModuleName = (char *)HeapAlloc( GetProcessHeap(), 0, MAX_PATH ); // small leak, debug only
++
++		MEMORY_BASIC_INFORMATION mbi;
++		static int dummy;
++		VirtualQuery( &dummy, &mbi, sizeof(mbi) );
++
++		GetModuleFileName( reinterpret_cast<HMODULE>(mbi.AllocationBase), pszModuleName, MAX_PATH );
++		char *pDot = strrchr( pszModuleName, '.' );
++		if ( pDot )
++		{
++			char *pSlash = strrchr( pszModuleName, '\\' );
++			if ( pSlash )
++			{
++				pszModuleName = pSlash + 1;
++				*pDot = 0;
++			}
++		}
++
++		return pszModuleName;
++	}
++	return NULL;
++}
++
++static void *AllocUnattributed( size_t nSize )
++{
++	static const char *pszOwner = MakeModuleFileName();
++
++	if ( !pszOwner )
++		return g_pMemAlloc->Alloc(nSize);
++	else
++		return g_pMemAlloc->Alloc(nSize, pszOwner, 0);
++}
++
++static void *ReallocUnattributed( void *pMem, size_t nSize )
++{
++	static const char *pszOwner = MakeModuleFileName();
++
++	if ( !pszOwner )
++		return g_pMemAlloc->Realloc(pMem, nSize);
++	else
++		return g_pMemAlloc->Realloc(pMem, nSize, pszOwner, 0);
++}
++
++//-----------------------------------------------------------------------------
++// Standard CRT entry points, routed to tier0's allocator
++//-----------------------------------------------------------------------------
++extern "C"
++{
++
++__declspec(restrict) void *malloc( size_t nSize )
++{
++	return AllocUnattributed( nSize );
++}
++
++void free( void *pMem )
++{
++	g_pMemAlloc->Free(pMem);
++}
++
++__declspec(restrict) void *realloc( void *pMem, size_t nSize )
++{
++	return ReallocUnattributed( pMem, nSize );
++}
++
++__declspec(restrict) void *calloc( size_t nCount, size_t nElementSize )
++{
++	if ( nElementSize && nCount > ((size_t)-1) / nElementSize )
++		return NULL;
++	void *pMem = AllocUnattributed( nElementSize * nCount );
++	if ( pMem )
++		memset(pMem, 0, nElementSize * nCount);
++	return pMem;
++}
++
++void *_expand( void *pMem, size_t nSize )
++{
++	return g_pMemAlloc->Expand_NoLongerSupported( pMem, nSize );
++}
++
++char *_strdup( const char *pString )
++{
++	if ( !pString )
++		return NULL;
++	size_t nSize = strlen(pString) + 1;
++	char *pCopy = (char *)AllocUnattributed( nSize );
++	if ( pCopy )
++		memcpy( pCopy, pString, nSize );
++	return pCopy;
++}
++
++wchar_t *_wcsdup( const wchar_t *pString )
++{
++	if ( !pString )
++		return NULL;
++	size_t nSize = ( wcslen(pString) + 1 ) * sizeof(wchar_t);
++	wchar_t *pCopy = (wchar_t *)AllocUnattributed( nSize );
++	if ( pCopy )
++		memcpy( pCopy, pString, nSize );
++	return pCopy;
++}
++
++__declspec(restrict) void *_aligned_malloc( size_t nSize, size_t nAlign )
++{
++	return MemAlloc_AllocAligned( nSize, nAlign );
++}
++
++__declspec(restrict) void *_aligned_realloc( void *pMem, size_t nSize, size_t nAlign )
++{
++	return MemAlloc_ReallocAligned( pMem, nSize, nAlign );
++}
++
++__declspec(restrict) void *_aligned_recalloc( void *pMem, size_t nCount, size_t nElementSize, size_t nAlign )
++{
++	// Unsupported, matching the original PC implementation.
++	(void)pMem; (void)nCount; (void)nElementSize; (void)nAlign;
++	return NULL;
++}
++
++void _aligned_free( void *pMem )
++{
++	MemAlloc_FreeAligned( pMem );
++}
++
++// _aligned_offset_malloc and friends were stubs returning NULL on PC in
++// the original implementation; keep that behaviour.
++__declspec(restrict) void *_aligned_offset_malloc( size_t nSize, size_t nAlign, size_t nOffset )
++{
++	(void)nSize; (void)nAlign; (void)nOffset;
++	return NULL;
++}
++
++__declspec(restrict) void *_aligned_offset_realloc( void *pMem, size_t nSize, size_t nAlign, size_t nOffset )
++{
++	(void)pMem; (void)nSize; (void)nAlign; (void)nOffset;
++	return NULL;
++}
++
++__declspec(restrict) void *_aligned_offset_recalloc( void *pMem, size_t nCount, size_t nElementSize, size_t nAlign, size_t nOffset )
++{
++	(void)pMem; (void)nCount; (void)nElementSize; (void)nAlign; (void)nOffset;
++	return NULL;
++}
++
++} // extern "C"
++
++//-----------------------------------------------------------------------------
++// Global allocation operators, routed to tier0's allocator. Like the
++// original, operator new returns whatever the allocator returns (Valve's
++// allocator reports failure through its fail handler).
++//-----------------------------------------------------------------------------
++#ifndef NO_MEMOVERRIDE_NEW_DELETE
++void *__cdecl operator new( size_t nSize )
++{
++	return AllocUnattributed( nSize );
++}
++
++void *__cdecl operator new( size_t nSize, int nBlockUse, const char *pFileName, int nLine )
++{
++	(void)nBlockUse;
++	return g_pMemAlloc->Alloc(nSize, pFileName, nLine);
++}
++
++void __cdecl operator delete( void *pMem )
++{
++	g_pMemAlloc->Free( pMem );
++}
++
++void *__cdecl operator new[]( size_t nSize )
++{
++	return AllocUnattributed( nSize );
++}
++
++void *__cdecl operator new[]( size_t nSize, int nBlockUse, const char *pFileName, int nLine )
++{
++	(void)nBlockUse;
++	return g_pMemAlloc->Alloc(nSize, pFileName, nLine);
++}
++
++void __cdecl operator delete[]( void *pMem )
++{
++	g_pMemAlloc->Free( pMem );
++}
++
++// Placement deletes matching the debug placement new above (no-op: an
++// allocation whose constructor throws is leaked, as in the original,
++// which defined no placement delete at all).
++void __cdecl operator delete( void *pMem, int nBlockUse, const char *pFileName, int nLine )
++{
++	(void)pMem; (void)nBlockUse; (void)pFileName; (void)nLine;
++}
++
++void __cdecl operator delete[]( void *pMem, int nBlockUse, const char *pFileName, int nLine )
++{
++	(void)pMem; (void)nBlockUse; (void)pFileName; (void)nLine;
++}
++#endif // NO_MEMOVERRIDE_NEW_DELETE
++
++#endif // !STEAM && !NO_MALLOC_OVERRIDE
++
++#else // Original implementation (older toolchains / other platforms)
++
+@hunk at=1385 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=3b06a595540a1e504c050977abd1494e074cb71cee3fc160b8d97484e52df055 next=EOF csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=18bc50ac9c37062747511b800f7655c2a103ae0f5bbf9033c9c6ea6e14ccae85 cnext=EOF
++#endif // Modern (MSVC >= 19.0, Win32) vs original memoverride implementation
+@file src_main/vstdlib/CMakeLists.txt
+@hunk at=10 del=3 sha256=db91a0c74db1a8f39ddab44cb8637cb8badf78254fb5af862ffe153654196686 prev=c7a4309c15c16a7dd10c24d212b36a48be7b34c51c7a93176e82e03720c86427 next=6b8bc1aa0fff5c5a0da52ab1bddde5819a91c391129030617aec485a7cd3d41d csha256=b906fdc4ebb286a612d16667c1c03057df2201374e7b44121469a2e487a03b68 cprev=d502ea651e27a45c21d6c8b88be5f11a1c7323a1372d3f381f76184632d60cfc cnext=4ccab2fcae184d282f443e4df9e7592bea210a98ec82e27c464888fd339e1719
++    ../public/tier0/memoverride.cpp
+@end
