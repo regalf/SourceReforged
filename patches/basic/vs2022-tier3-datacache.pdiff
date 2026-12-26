@@ -1,0 +1,211 @@
+PRIVATEDIFF/1 sha256
+@file src_main/appframework/AppSystemGroup.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@newfile src_main/appframework/CMakeLists.txt lines=51
++cmake_minimum_required(VERSION 3.20)
++project(appframework CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(appframework STATIC
++    AppSystemGroup.cpp
++    ../public/filesystem_init.cpp
++    VguiMatSysApp.cpp
++    WinApp.cpp
++)
++
++target_include_directories(appframework PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(appframework PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(appframework PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET appframework PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++set_target_properties(appframework PROPERTIES
++    OUTPUT_NAME appframework
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++)
+@file src_main/appframework/WinApp.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/common/studiobyteswap.cpp
+@hunk at=0 del=1 sha256=84b36af370c8cb7e9476cfa67502dd30accdb90b389f950fe6313f32c08a43d2 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=1b2cceaaf7fefc8643c5ed8898d05e11e09983c2ab7d29096aae6b28a0f3a483 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ============//
+@newfile src_main/datacache/CMakeLists.txt lines=60
++cmake_minimum_required(VERSION 3.20)
++project(datacache CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(datacache SHARED
++    datacache.cpp
++    mdlcache.cpp
++    ../public/tier0/memoverride.cpp
++    ../public/studio.cpp
++    ../public/studio_virtualmodel.cpp
++    ../common/studiobyteswap.cpp
++)
++
++target_include_directories(datacache PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(datacache PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    MDLCACHE_DLL_EXPORT
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(datacache PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET datacache PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++target_link_directories(datacache PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public/$<CONFIG>")
++target_link_libraries(datacache PRIVATE tier0 tier1 tier2 tier3 vstdlib)
++
++set_target_properties(datacache PROPERTIES
++    OUTPUT_NAME datacache
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/datacache/datacache.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/datacache/mdlcache.cpp
+@hunk at=0 del=1 sha256=56c70229c79cb76c6509a5c6b05fbb62e88338911440a9952bbc00200c56cdc4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=a875606217efd1e7bd4aa774087dce2eb7d94758f94bb1134efdc67e31b7987d cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/public/filesystem_init.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@file src_main/public/studio.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/public/studio_virtualmodel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@newfile src_main/tier3/CMakeLists.txt lines=51
++cmake_minimum_required(VERSION 3.20)
++project(tier3 CXX)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(tier3 STATIC
++    choreoutils.cpp
++    scenetokenprocessor.cpp
++    studiohdrstub.cpp
++    tier3.cpp
++)
++
++target_include_directories(tier3 PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++)
++
++target_compile_definitions(tier3 PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(tier3 PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET tier3 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++
++set_target_properties(tier3 PROPERTIES
++    OUTPUT_NAME tier3
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../lib/public"
++)
+@file src_main/tier3/choreoutils.cpp
+@hunk at=0 del=1 sha256=a3b39cbe09133d0fdf4e000d9a4bce8abf72c46f5df420a6353b0f7341032c16 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2cbe875c256313fc401d0e0ab7f045137ed43612b4c5d37b425e40e06d7c1fa6 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 2005-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/tier3/scenetokenprocessor.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tier3/studiohdrstub.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@hunk at=29 del=1 sha256=e4e3fec5b4f1c0347a83ebad3ba5670067b90e2ef9300bdaf91d3c124b3ab248 prev=83eae7e6a4d3c71bcc96328c519fba2941ee486968a6d6322fb08ceb44e3efd6 next=e22faa535bd2ea3d52e741ed454435b7fe49e83586e943d98d82bbfb24d1f5c5 csha256=a4588fb176fb371c0f2c091046142bb11dad1f5c7e956b5cf338cad548dc4d93 cprev=a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c cnext=412ca345ccf75bf9c0806bce695be8de808b79984251a7a54d202cf6101dd451
++	return g_pMDLCache->GetVirtualModel( (MDLHandle_t)(intptr_t)virtualModel );
+@hunk at=34 del=1 sha256=c78891fe1b4239ce4f5429bb45d8aa8d152d0426af634e0b9fc76350539885dd prev=83eae7e6a4d3c71bcc96328c519fba2941ee486968a6d6322fb08ceb44e3efd6 next=e22faa535bd2ea3d52e741ed454435b7fe49e83586e943d98d82bbfb24d1f5c5 csha256=047eda19af3ab0ff21a79ca883480f633c4dc713543a531a488d96344cf95118 cprev=a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c cnext=412ca345ccf75bf9c0806bce695be8de808b79984251a7a54d202cf6101dd451
++	return g_pMDLCache->GetAnimBlock( (MDLHandle_t)(intptr_t)virtualModel, i );
+@hunk at=39 del=1 sha256=1d0572349d013799652ea268f59265d4847b31d970daacb956d66c70e0c627f8 prev=83eae7e6a4d3c71bcc96328c519fba2941ee486968a6d6322fb08ceb44e3efd6 next=e22faa535bd2ea3d52e741ed454435b7fe49e83586e943d98d82bbfb24d1f5c5 csha256=c6fadeaa6c7702c07da08c3119e8e3bd03ec953882963133721cb2efc44e520d cprev=a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c cnext=412ca345ccf75bf9c0806bce695be8de808b79984251a7a54d202cf6101dd451
++	return g_pMDLCache->GetAutoplayList( (MDLHandle_t)(intptr_t)virtualModel, pOut );
+@hunk at=44 del=1 sha256=b63e3feca0deb6033194970afa029bb7f78f6c19e883c3432576345ccdb9ed9d prev=83eae7e6a4d3c71bcc96328c519fba2941ee486968a6d6322fb08ceb44e3efd6 next=e22faa535bd2ea3d52e741ed454435b7fe49e83586e943d98d82bbfb24d1f5c5 csha256=76a1b85c340691cb32469b5cf97ae02d024d9fe7a4153f41b410fd1757b34013 cprev=a6fb08fda1acb957b6116bd37811a1fe41a01611c0631edbf786d6889a27a55c cnext=412ca345ccf75bf9c0806bce695be8de808b79984251a7a54d202cf6101dd451
++	return g_pMDLCache->GetStudioHdr( (MDLHandle_t)(intptr_t)cache );
+@file src_main/tier3/tier3.cpp
+@hunk at=0 del=1 sha256=a3b39cbe09133d0fdf4e000d9a4bce8abf72c46f5df420a6353b0f7341032c16 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2cbe875c256313fc401d0e0ab7f045137ed43612b4c5d37b425e40e06d7c1fa6 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 2005-2005, Valve Corporation, All rights reserved. ======//
+@end

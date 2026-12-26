@@ -45,6 +45,7 @@ only organization — the order they are applied in is defined by the
 | `patches/basic/vs2022-bitmap.pdiff` | `c290a4a` | `8d0f52c` | `03685341398c1f0c2e3ff2bd65bc398ba1680d8651bdd06ea11976b545cac917` | VS2022 CMake for the bitmap static lib (dx9sdk include omitted; prebuilt ATI/S3TC codecs propagated as PUBLIC link deps) |
 | `patches/basic/vs2022-memoverride.pdiff` | `4dacfcc` | `0a4df3d` | `ae8b34879242769cd64260654b3cb50bdcd7c295d8095e285ecef24fd8c314b2` | memoverride rewritten on public CRT APIs for MSVC>=19/Win32 (original kept for older toolchains); reintegrated in vstdlib; touched sources converted to pure ASCII (copyright as `(c)`) |
 | `patches/basic/vs2022-filesystem_stdio.pdiff` | `3bfab50` | `6af7963` | `c70e1e49480a696b6efa299f95fccadbc772299c8e84231e2f23570e83dc5702` | VS2022 CMake for filesystem_stdio.dll; VS2005 FILE::_bufsiz hack kept only for _MSC_VER<1900; touched sources converted to pure ASCII (copyright as `(c)`) |
+| `patches/basic/vs2022-tier3-datacache.pdiff` | `cb75350` | `b114e73` | `35f6e7c628f32c6791cb6a75c8a7e46f1d229b4e0d7a6df20377e5f4cfaaf00f` | VS2022 CMake for tier3 + appframework + datacache (datacache exports 1/1); touched sources converted to pure ASCII (copyright as `(c)`, one file already UTF-8 normalized); studiohdrstub handle casts via intptr_t (C4302 cleanup) |
 
 ## Applying a patch
 

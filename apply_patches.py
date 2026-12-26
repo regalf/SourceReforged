@@ -48,6 +48,8 @@ PATCHES = [
      "ae8b34879242769cd64260654b3cb50bdcd7c295d8095e285ecef24fd8c314b2"),
     ("basic/vs2022-filesystem_stdio.pdiff",
      "c70e1e49480a696b6efa299f95fccadbc772299c8e84231e2f23570e83dc5702"),
+    ("basic/vs2022-tier3-datacache.pdiff",
+     "35f6e7c628f32c6791cb6a75c8a7e46f1d229b4e0d7a6df20377e5f4cfaaf00f"),
 ]
 
 
