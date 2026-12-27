@@ -127,6 +127,13 @@ $Modules = @(
     "utils/paginate",
     "utils/sptconvert",
     "utils/Texturesynth",
+    "launcher",
+    "dedicated",
+    "scenefilecache",
+    "soundemittersystem",
+    "serverbrowser",
+    "avi",
+    "unicode",
     "fgdlib",
     "hammer",
     "hammer_launcher"

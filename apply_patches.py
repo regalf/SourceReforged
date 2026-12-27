@@ -171,6 +171,8 @@ PATCHES = [
      "61c443a32173d0061b6df92e5f34ef0745dffc9e64ee320dec6b2f50730032fc"),
     ("tool/hammer/vs2022-hammer.pdiff",
      "c04603523489939f85499cd4eea447f887b5ed394eebfae4401f32234dc4586a"),
+    ("basic/vs2022-libs.pdiff",
+     "497e851a206a3aade16ab399cf8750d5b6afd1c342d6417973a02ae4a94e629c"),
 ]
 
 
