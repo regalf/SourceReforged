@@ -259,3 +259,26 @@ Generic improvements may be offered upstream as PRs.
 
 **Status:** decided; implementation deferred until the tree-wide
 modern-compiler build (GUI/tools waves) is complete.
+
+## D15. Box3D kept as a modular second physics backend option
+
+**Context.** D14 selects Jolt (via forked VPhysics-Jolt) because the
+adapter glue already exists. An alternative open physics engine is
+[Box3D](https://github.com/erincatto/Box3D) by Erin Catto (MIT,
+C library) — the engine Facepunch adopted in s&box in July 2025,
+replacing Valve's closed Rubikon (s&box itself open-sourced its layer
+in 2026 over proprietary Source 2 binaries). Box3D is not Valve-gated
+in any way; it simply has no Source VPhysics adapter today.
+
+**Decision.** Keep Box3D as the documented second option behind the
+same configure-time backend switch as D14 (e.g.
+`VPHYSICS_BACKEND=jolt|box3d`), so the backend stays modular: the
+2007 `public/vphysics` adapter interface is the seam, and swapping
+the engine underneath is a CMake option, not a tree-wide change.
+Jolt remains the primary path (Volt glue exists); Box3D would need a
+fresh adapter written clean-room against the same parity criteria
+(breakable constraints, raycast vehicles, EP1 behavior vs retail).
+
+**Status:** decided as a future option; no work scheduled unless the
+Jolt spike (D14) hits a blocker or a Box3D adapter effort is chosen
+deliberately.
