@@ -78,9 +78,13 @@ PATCHES = [
     ("basic/vs2022-vgui-dll.pdiff",
      "c07299334bbfd9177f594771658e37e06b63d57619a41000d06f2a9e7fbe1693"),
     ("basic/vs2022-games.pdiff",
-     "30229586f4720d07eb05597eb07a5ca18e10a485fc230b7f0746519848dff2cc"),
+     "a08edd7991123f3011df70a43ec459523ce44bcd42f2a66d2b9fcce21f3c0d4c"),
     ("tool/bspzip/vs2022-bspzip.pdiff",
-     "899db3d62244e9aa5ce555eb509faea31f6250472e6280b2bcf447d3f40c8916"),
+     "95042a85b5b2131100df9ef16b7a779d22303a967f3f93a7b1f5c7f3cb8f66e9"),
+    ("tool/vbspinfo/vs2022-vbspinfo.pdiff",
+     "b76dfdb15a8a1bd778eb51a41e76fdf33b4036dfd669be1bef06f28b7558cd5e"),
+    ("tool/vbsp/vs2022-vbsp.pdiff",
+     "bf31d1bbe707cc93610b71095f1bbe6737cabfb6dbef1bd355d1a1b5bebd2d52"),
 ]
 
 

@@ -74,7 +74,9 @@ $Modules = @(
     "game/client",
     "game/server",
     "dedicated_main",
-    "utils/bspzip"
+    "utils/bspzip",
+    "utils/vbspinfo",
+    "utils/vbsp"
 )
 
 if ($Clean) {

@@ -1,7 +1,4 @@
 PRIVATEDIFF/1 sha256
-@file .git
-@hunk at=0 del=1 sha256=f145883af702c7af14e72213cbc208080017df50c17db0327456b45a358e8716 prev=START next=EOF csha256=f145883af702c7af14e72213cbc208080017df50c17db0327456b45a358e8716 cprev=START cnext=EOF
-+gitdir: C:/Users/RegalDragoon200/Documents/se2007_src/.git/worktrees/target_a75651e
 @newfile src_main/choreoobjects/CMakeLists.txt lines=54
 +cmake_minimum_required(VERSION 3.20)
 +project(choreoobjects CXX)
