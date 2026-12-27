@@ -126,7 +126,10 @@ $Modules = @(
     "utils/newdat",
     "utils/paginate",
     "utils/sptconvert",
-    "utils/Texturesynth"
+    "utils/Texturesynth",
+    "fgdlib",
+    "hammer",
+    "hammer_launcher"
 )
 
 if ($Clean) {

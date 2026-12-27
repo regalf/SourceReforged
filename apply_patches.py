@@ -169,6 +169,8 @@ PATCHES = [
      "03a491734102e5a80e1dc08907724eb70f21978720393f8b73e53684afb01ef7"),
     ("tool/Texturesynth/vs2022-Texturesynth.pdiff",
      "61c443a32173d0061b6df92e5f34ef0745dffc9e64ee320dec6b2f50730032fc"),
+    ("tool/hammer/vs2022-hammer.pdiff",
+     "c04603523489939f85499cd4eea447f887b5ed394eebfae4401f32234dc4586a"),
 ]
 
 
