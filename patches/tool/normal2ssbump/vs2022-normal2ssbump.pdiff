@@ -1,0 +1,64 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/normal2ssbump/CMakeLists.txt lines=61
++cmake_minimum_required(VERSION 3.20)
++project(normal2ssbump C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(normal2ssbump
++    ./normal2ssbump.cpp
++)
++
++target_include_directories(normal2ssbump PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../common
++)
++
++target_compile_definitions(normal2ssbump PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(normal2ssbump PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET normal2ssbump PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(normal2ssbump PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(normal2ssbump PRIVATE
++    bitmap mathlib tier0 tier1 tier2 vstdlib
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/ati_compress_mt_vc8.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/nvtc.lib"
++)
++
++# nvtc.lib (via bitmap) also carries /DEFAULTLIB:LIBC from the VC6 era.
++target_link_options(normal2ssbump PRIVATE /NODEFAULTLIB:LIBC)
++
++set_target_properties(normal2ssbump PROPERTIES
++    OUTPUT_NAME normal2ssbump
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end

@@ -1,0 +1,70 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/paginate/CMakeLists.txt lines=67
++cmake_minimum_required(VERSION 3.20)
++project(paginate C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(paginate
++    ../../game/shared/interval.cpp
++    ../../public/tier0/memoverride.cpp
++    ./paginate.cpp
++    ./StdAfx.cpp
++)
++
++target_include_directories(paginate PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../../utils/paginate
++    ../../game/shared/
++    ../common
++)
++
++target_compile_definitions(paginate PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(paginate PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET paginate PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(paginate PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(paginate PRIVATE
++    tier0 tier1 tier2 vstdlib
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(paginate PRIVATE /FORCE:MULTIPLE)
++
++set_target_properties(paginate PROPERTIES
++    OUTPUT_NAME paginate
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end

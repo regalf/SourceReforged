@@ -1,0 +1,65 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/demoinfo/CMakeLists.txt lines=62
++cmake_minimum_required(VERSION 3.20)
++project(demoinfo C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(demoinfo
++    ../../public/filesystem_helpers.cpp
++    ../../public/filesystem_init.cpp
++    ../../tier1/characterset.cpp
++    ../../tier1/interface.cpp
++    ../../tier1/KeyValues.cpp
++    ../../tier1/utlbuffer.cpp
++    ../../tier1/utlsymbol.cpp
++    ../common/cmdlib.cpp
++    ../common/filesystem_tools.cpp
++    demoinfo.cpp
++    tooldemofile.cpp
++)
++
++target_include_directories(demoinfo PRIVATE
++    ../../cmake_compat
++    ../common
++    ../../public
++    ../../public/tier1
++    ../../public/tier0
++)
++
++target_compile_definitions(demoinfo PRIVATE
++    WIN32
++    _CONSOLE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(demoinfo PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET demoinfo PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(demoinfo PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(demoinfo PRIVATE
++    tier0 tier1 tier2 vstdlib
++)
++
++set_target_properties(demoinfo PROPERTIES
++    OUTPUT_NAME demoinfo
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end

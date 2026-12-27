@@ -1,0 +1,55 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/xwad/CMakeLists.txt lines=52
++cmake_minimum_required(VERSION 3.20)
++project(xwad C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(xwad
++    goldsrc_standin.cpp
++    lbmlib.cpp
++    wadlib.cpp
++    xwad.cpp
++)
++
++target_include_directories(xwad PRIVATE
++    ../../cmake_compat
++
++)
++
++target_compile_definitions(xwad PRIVATE
++    WIN32
++    _CONSOLE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(xwad PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET xwad PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(xwad PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(xwad PRIVATE
++    
++)
++
++set_target_properties(xwad PROPERTIES
++    OUTPUT_NAME xwad
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end

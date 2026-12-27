@@ -1,0 +1,70 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/vtf2tga/CMakeLists.txt lines=67
++cmake_minimum_required(VERSION 3.20)
++project(vtf2tga C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(vtf2tga
++    ../../public/tier0/memoverride.cpp
++    ./vtf2tga.cpp
++)
++
++target_include_directories(vtf2tga PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++)
++
++target_compile_definitions(vtf2tga PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(vtf2tga PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET vtf2tga PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(vtf2tga PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(vtf2tga PRIVATE
++    bitmap mathlib tier0 tier1 tier2 vstdlib vtf
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/ati_compress_mt_vc8.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/nvtc.lib"
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(vtf2tga PRIVATE /FORCE:MULTIPLE)
++
++# nvtc.lib (via bitmap) also carries /DEFAULTLIB:LIBC from the VC6 era.
++target_link_options(vtf2tga PRIVATE /NODEFAULTLIB:LIBC)
++
++set_target_properties(vtf2tga PROPERTIES
++    OUTPUT_NAME vtf2tga
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end

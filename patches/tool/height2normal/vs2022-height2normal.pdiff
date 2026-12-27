@@ -1,0 +1,62 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/height2normal/CMakeLists.txt lines=59
++cmake_minimum_required(VERSION 3.20)
++project(height2normal C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(height2normal
++    ./height2normal.cpp
++)
++
++target_include_directories(height2normal PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../common
++)
++
++target_compile_definitions(height2normal PRIVATE
++    _DEBUG
++    _WIN32
++    _CONSOLE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(height2normal PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET height2normal PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(height2normal PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(height2normal PRIVATE
++    bitmap mathlib tier0 tier1 tier2 vstdlib
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/ati_compress_mt_vc8.lib"
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/nvtc.lib"
++)
++
++# nvtc.lib (via bitmap) also carries /DEFAULTLIB:LIBC from the VC6 era.
++target_link_options(height2normal PRIVATE /NODEFAULTLIB:LIBC)
++
++set_target_properties(height2normal PROPERTIES
++    OUTPUT_NAME height2normal
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end

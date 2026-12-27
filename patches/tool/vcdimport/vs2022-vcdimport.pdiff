@@ -1,0 +1,69 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/vcdimport/CMakeLists.txt lines=66
++cmake_minimum_required(VERSION 3.20)
++project(vcdimport C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(vcdimport
++    ../../movieobjects/importintovcd.cpp
++    ../../public/interpolatortypes.cpp
++    ../../public/tier0/memoverride.cpp
++    ./vcdimport.cpp
++)
++
++target_include_directories(vcdimport PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../../game/shared
++)
++
++target_compile_definitions(vcdimport PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(vcdimport PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET vcdimport PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(vcdimport PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(vcdimport PRIVATE
++    appframework choreoobjects datamodel dmserializers mathlib tier0 tier1 tier2 tier3 vstdlib
++    Rpcrt4
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(vcdimport PRIVATE /FORCE:MULTIPLE)
++
++set_target_properties(vcdimport PROPERTIES
++    OUTPUT_NAME vcdimport
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end

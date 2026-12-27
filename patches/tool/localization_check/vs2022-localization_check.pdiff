@@ -1,0 +1,85 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/localization_check/CMakeLists.txt lines=82
++cmake_minimum_required(VERSION 3.20)
++project(localization_check C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(localization_check
++    ../../game/shared/interval.cpp
++    ../../public/filesystem_helpers.cpp
++    ../../public/filesystem_init.cpp
++    ../../public/interpolatortypes.cpp
++    ../../public/sentence.cpp
++    ../../public/soundcombiner.cpp
++    ../../public/tier0/memoverride.cpp
++    ../../public/UnicodeFileHelpers.cpp
++    ../common/cmdlib.cpp
++    ../common/filesystem_tools.cpp
++    ../common/pacifier.cpp
++    ../common/scriplib.cpp
++    ../hlfaceposer/snd_audio_source.cpp
++    ../hlfaceposer/snd_wave_mixer.cpp
++    ../hlfaceposer/snd_wave_mixer_adpcm.cpp
++    ../hlfaceposer/snd_wave_source.cpp
++    ./faceposersound_simple.cpp
++    ./localization_check.cpp
++)
++
++target_include_directories(localization_check PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../../utils/localization_check
++    ../../game/shared
++    ../common
++    ../hlfaceposer
++)
++
++target_compile_definitions(localization_check PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(localization_check PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET localization_check PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(localization_check PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(localization_check PRIVATE
++    appframework choreoobjects mathlib tier0 tier1 tier2 tier3 vstdlib winmm.lib odbc32.lib odbccp32.lib
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(localization_check PRIVATE /FORCE:MULTIPLE)
++
++set_target_properties(localization_check PROPERTIES
++    OUTPUT_NAME localization_check
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end
