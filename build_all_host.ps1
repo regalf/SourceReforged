@@ -76,7 +76,22 @@ $Modules = @(
     "dedicated_main",
     "utils/bspzip",
     "utils/vbspinfo",
-    "utils/vbsp"
+    "utils/vbsp",
+    "datamodel",
+    "dmserializers",
+    "movieobjects",
+    "utils/nvtristriplib",
+    "utils/studiomdl",
+    "utils/bsppack",
+    "utils/texturecompile",
+    "utils/texturecompile_launcher",
+    "utils/shadercompile",
+    "utils/shadercompile_launcher",
+    "utils/vvis",
+    "utils/vvis_launcher",
+    "utils/vrad",
+    "utils/vrad_launcher",
+    "utils/vtex"
 )
 
 if ($Clean) {

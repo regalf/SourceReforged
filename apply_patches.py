@@ -85,6 +85,20 @@ PATCHES = [
      "b76dfdb15a8a1bd778eb51a41e76fdf33b4036dfd669be1bef06f28b7558cd5e"),
     ("tool/vbsp/vs2022-vbsp.pdiff",
      "bf31d1bbe707cc93610b71095f1bbe6737cabfb6dbef1bd355d1a1b5bebd2d52"),
+    ("tool/studiomdl/vs2022-studiomdl.pdiff",
+     "80a0546c54a9b460692ced6e1bfb137344d28e22451c9d7fc01ee5debbc4f3a0"),
+    ("tool/bsppack/vs2022-bsppack.pdiff",
+     "5f050d98da35f79e64d1983c176a4b04fbd4d1e4a1900791ea5af53b956f983d"),
+    ("tool/texturecompile/vs2022-texturecompile.pdiff",
+     "75d758cd462ecd49c1cb5eeb2aa634b95a3d3960119a5f3ac1189a5a21885f7e"),
+    ("tool/shadercompile/vs2022-shadercompile.pdiff",
+     "63c267d1d7b98ddb1786146572b77d11a9c733995223bc58d43e9ef1301c05a7"),
+    ("tool/vvis/vs2022-vvis.pdiff",
+     "22282cbe590ce0ae8f9e13a14a3e94aa03051a9a331aca9865a170b50a0f78e3"),
+    ("tool/vrad/vs2022-vrad.pdiff",
+     "3ef647de1bf31d81b85aa9ba32eaf4a08ec3dfc965341f449046002e9b90a99a"),
+    ("tool/vtex/vs2022-vtex.pdiff",
+     "1200300dad74e717f066c528e0b026222da635efc008fbda4c3841085ba4f47c"),
 ]
 
 
