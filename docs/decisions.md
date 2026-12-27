@@ -226,3 +226,36 @@ maximum fidelity.
 **Status:** decided; implementation deferred to the Linux/x64 client
 round (a dedicated server never plays movies, so nothing blocks on
 this before then).
+
+## D14. Havok replacement via forked VPhysics-Jolt on latest Jolt (future phase)
+
+**Context.** The modern track needs a Havok replacement (the Win32
+`basic` build keeps the retail `vphysics.dll` as oracle). Options
+considered: write a Bullet backend from scratch (the original
+assumption), or adapt
+[VPhysics-Jolt](https://github.com/misyltoad/VPhysics-Jolt) ("Volt":
+MIT glue over [Jolt Physics](https://github.com/jrouwe/JoltPhysics/),
+itself MIT), which already implements most of the IVPhysics surface
+for Source 2013. Its two known gaps are breakable constraints and
+raycast vehicles (README feature table). Its pinned Jolt submodule
+(`bbdece36`, 2025-03-08) predates Jolt 5.0; upstream Jolt is at
+v5.7.x, so porting to their old Jolt first and upgrading later would
+be wasted work.
+
+**Decision.** When the whole tree builds with modern compilers, fork
+VPhysics-Jolt and vendor the *latest* Jolt (pinned via `prepare.py`)
+directly: port the glue once, against both the 2007
+`public/vphysics` interfaces and current Jolt APIs, as an isolated
+`/std:c++20` target whose Jolt headers never leak into the 2007 public
+headers. Spike first (build + EP1 boot with the two features still
+stubbed), then close the gaps clean-room: a breakable-constraint
+manager over Jolt constraints, and raycast-vehicle tuning against the
+2007 vehicle controller — behavior modeled from the public
+interfaces, the game-side vehicle/breakable code in this tree, and
+observed retail behavior. Proprietary reference material, if consulted
+at all, stays outside every repository: no Havok code is copied into
+the tree or into `.pdiff` files; what ships is our own adapter code.
+Generic improvements may be offered upstream as PRs.
+
+**Status:** decided; implementation deferred until the tree-wide
+modern-compiler build (GUI/tools waves) is complete.
