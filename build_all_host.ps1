@@ -1,16 +1,16 @@
 <#
 .SYNOPSIS
-    Build every VS2022/CMake module of a patched Source 2007 tree, in
+    Build every VS2026/CMake module of a patched Source 2007 tree, in
     dependency order.
 
 .DESCRIPTION
     Each module is configured and built standalone (per-module
-    CMakeLists.txt, Visual Studio 17 2022 generator, Win32, Release).
+    CMakeLists.txt, Visual Studio 18 2026 generator, Win32, Release).
     Modules link earlier modules by name from src_main/lib/public/Release,
     so the order below matters and the build stops at the first failure.
 
     Run prepare.py and apply_patches.py first. Use -Clean to wipe every
-    build2022 directory and src_main/lib/public/Release/*.lib first,
+    build2026 directory and src_main/lib/public/Release/*.lib first,
     proving the tree builds from scratch.
 
 .EXAMPLE
@@ -138,6 +138,8 @@ $Modules = @(
     "hammer",
     "hammer_launcher",
     "utils/qc_eyes",
+    "sdklauncher",
+    "utils/qc_eyes",
     "sdklauncher"
 )
 
@@ -151,12 +153,12 @@ if ($Clean) {
 
 foreach ($module in $Modules) {
     $dir = Join-Path $Src $module
-    $build = Join-Path $dir "build2022"
+    $build = Join-Path $dir "build2026"
     if ($Clean -and (Test-Path $build)) {
         Remove-Item $build -Recurse -Force
     }
     Write-Host "=== $module ==="
-    cmake -S $dir -B $build -G "Visual Studio 17 2022" -A Win32 | Out-Host
+    cmake -S $dir -B $build -G "Visual Studio 18 2026" -A Win32 | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "configure failed: $module" }
     cmake --build $build --config Release --parallel 20 | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "build failed: $module" }
