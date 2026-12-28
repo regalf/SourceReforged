@@ -1,0 +1,499 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/sdklauncher/CMakeLists.txt lines=78
++cmake_minimum_required(VERSION 3.20)
++project(sdklauncher C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(sdklauncher WIN32
++    ../common/ConfigManager.cpp
++    ../common/SourceAppInfo.cpp
++    ../public/filesystem_init.cpp
++    ../public/registry.cpp
++    ../public/tier0/memoverride.cpp
++    ../public/vgui_controls/vgui_controls.cpp
++    ./configs.cpp
++    ./CreateModWizard.cpp
++    ./Main.cpp
++    ./min_footprint_files.cpp
++    ./ModConfigsHelper.cpp
++    ./ModWizard_CopyFiles.cpp
++    ./ModWizard_Finished.cpp
++    ./ModWizard_GetModInfo.cpp
++    ./ModWizard_Intro.cpp
++    ./script1.rc
++    ./SDKLauncherDialog.cpp
++)
++
++target_include_directories(sdklauncher PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++    ../utils/common
++)
++
++target_compile_definitions(sdklauncher PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(sdklauncher PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET sdklauncher PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(sdklauncher PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(sdklauncher PRIVATE
++    appframework tier0 tier1 tier2 tier3 vgui_controls vstdlib odbc32.lib odbccp32.lib ws2_32.lib
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(sdklauncher PRIVATE /FORCE:MULTIPLE)
++
++set_target_properties(sdklauncher PROPERTIES
++    OUTPUT_NAME SDKLauncher
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/sdklauncher/CreateModWizard.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/sdklauncher/Main.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/sdklauncher/ModWizard_CopyFiles.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@file src_main/sdklauncher/ModWizard_Finished.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/sdklauncher/ModWizard_GetModInfo.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/sdklauncher/ModWizard_Intro.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/sdklauncher/SDKLauncherDialog.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/sdklauncher/configs.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/sdklauncher/min_footprint_files.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@newfile src_main/sdklauncher/resource/sdklauncher_scheme.res lines=386
++// SDKLauncher VGUI scheme (original, compact).
++// Defines the colors, fonts and borders the SDKLauncher panels query,
++// in the muted green-grey palette of the original launcher UI.
++
++Scheme
++{
++	Colors
++	{
++		"White"				"255 255 255 255"
++		"OffWhite"			"221 221 221 255"
++		"DullWhite"			"211 211 211 255"
++		"TransparentBlack"	"0 0 0 128"
++		"Black"				"0 0 0 255"
++		"Blank"				"0 0 0 0"
++
++		"BaseText"			"216 222 211 255"
++		"BrightBaseText"	"255 255 255 255"
++		"SelectedText"		"255 255 255 255"
++		"DimBaseText"		"160 170 149 255"
++		"LabelDimText"		"160 170 149 255"
++		"ControlText"		"216 222 211 255"
++		"BrightControlText"	"196 181 80 255"
++		"DisabledText1"		"117 128 111 255"
++		"DisabledText2"		"40 46 34 255"
++		"DimListText"		"117 134 102 255"
++
++		"ControlBG"			"76 88 68 255"
++		"ControlDarkBG"		"90 106 80 255"
++		"WindowBG"			"62 70 55 255"
++		"SelectionBG"		"149 136 49 255"
++		"SelectionBG2"		"40 46 34 255"
++		"ListBG"			"62 70 55 255"
++
++		"TitleText"			"255 255 255 255"
++		"TitleDimText"		"136 145 128 255"
++		"TitleBG"			"76 88 68 0"
++		"TitleDimBG"		"76 88 68 0"
++
++		"SliderTickColor"	"127 140 127 255"
++		"SliderTrackColor"	"31 31 31 255"
++
++		"BorderBright"		"136 145 128 255"
++		"BorderDark"		"40 46 34 255"
++		"BorderSelection"	"0 0 0 255"
++	}
++
++	BaseSettings
++	{
++		Border.Bright						"BorderBright"
++		Border.Dark							"BorderDark"
++		Border.Selection					"BorderSelection"
++
++		Button.TextColor					"ControlText"
++		Button.BgColor						"ControlBG"
++		Button.ArmedTextColor				"BrightBaseText"
++		Button.ArmedBgColor					"SelectionBG"
++		Button.DepressedTextColor			"DimBaseText"
++		Button.DepressedBgColor				"ControlDarkBG"
++		Button.FocusBorderColor				"TransparentBlack"
++
++		CheckButton.TextColor				"BaseText"
++		CheckButton.SelectedTextColor		"BrightControlText"
++		CheckButton.BgColor					"ListBG"
++		CheckButton.Border1					"Border.Dark"
++		CheckButton.Border2					"Border.Bright"
++		CheckButton.Check					"BrightControlText"
++
++		ComboBoxButton.ArrowColor			"DimBaseText"
++		ComboBoxButton.ArmedArrowColor		"BrightBaseText"
++		ComboBoxButton.BgColor				"ListBG"
++		ComboBoxButton.DisabledBgColor		"ControlBG"
++
++		Frame.TitleTextInsetX				30
++		Frame.ClientInsetX					20
++		Frame.ClientInsetY					6
++		Frame.BgColor						"ControlBG"
++		Frame.OutOfFocusBgColor				"ControlBG"
++		Frame.FocusTransitionEffectTime		"0.3"
++		Frame.TransitionEffectTime			"0.3"
++		Frame.AutoSnapRange					"0"
++		FrameGrip.Color1					"BorderBright"
++		FrameGrip.Color2					"BorderSelection"
++		FrameTitleButton.FgColor			"BorderBright"
++		FrameTitleButton.BgColor			"ControlBG"
++		FrameTitleButton.DisabledFgColor	"TitleDimText"
++		FrameSystemButton.FgColor			"TitleBG"
++		FrameSystemButton.BgColor			"TitleBG"
++		FrameTitleBar.TextColor				"TitleText"
++		FrameTitleBar.DisabledTextColor		"TitleText"
++
++		GraphPanel.FgColor					"White"
++		GraphPanel.BgColor					"TransparentBlack"
++
++		Label.TextDullColor					"DimBaseText"
++		Label.TextColor						"ControlText"
++		Label.TextBrightColor				"BrightBaseText"
++		Label.SelectedTextColor				"BrightControlText"
++		Label.BgColor						"ControlBG"
++		Label.DisabledFgColor1				"DisabledText1"
++		Label.DisabledFgColor2				"DisabledText2"
++
++		ListPanel.TextColor					"BaseText"
++		ListPanel.BgColor					"ListBG"
++		ListPanel.SelectedTextColor			"BrightBaseText"
++		ListPanel.SelectedBgColor			"SelectionBG"
++		ListPanel.SelectedOutOfFocusBgColor	"SelectionBG2"
++		ListPanel.EmptyListInfoTextColor	"DimBaseText"
++
++		Menu.TextInset						"6"
++		Menu.FgColor						"DimBaseText"
++		Menu.BgColor						"ControlBG"
++		Menu.ArmedFgColor					"BrightBaseText"
++		Menu.ArmedBgColor					"SelectionBG"
++		Menu.DividerColor					"BorderDark"
++
++		Panel.FgColor						"BorderSelection"
++
++		ProgressBar.FgColor					"Label.FgColor"
++		ProgressBar.BgColor					"Label.BgColor"
++
++		PropertySheet.TextColor				"ControlText"
++		PropertySheet.SelectedTextColor		"BrightControlText"
++		PropertySheet.TransitionEffectTime	"0"
++
++		RadioButton.TextColor				"ToggleButton.TextColor"
++		RadioButton.SelectedTextColor		"ToggleButton.SelectedTextColor"
++
++		RichText.TextColor					"TextEntry.TextColor"
++		RichText.BgColor					"TextEntry.BgColor"
++		RichText.SelectedTextColor			"TextEntry.SelectedTextColor"
++		RichText.SelectedBgColor			"SelectionBG"
++
++		ScrollBar.Wide						17
++		ScrollBarButton.FgColor				"ControlText"
++		ScrollBarButton.BgColor				"ControlDarkBG"
++		ScrollBarButton.ArmedFgColor		"BrightBaseText"
++		ScrollBarButton.ArmedBgColor		"ControlDarkBG"
++		ScrollBarButton.DepressedFgColor	"BrightBaseText"
++		ScrollBarButton.DepressedBgColor	"ControlDarkBG"
++		ScrollBarSlider.BgColor				"ControlDarkBG"
++		ScrollBarSlider.FgColor				"ControlBG"
++
++		SectionedListPanel.HeaderTextColor				"BrightControlText"
++		SectionedListPanel.HeaderBgColor				"Blank"
++		SectionedListPanel.DividerColor					"BorderDark"
++		SectionedListPanel.TextColor					"BaseText"
++		SectionedListPanel.BrightTextColor				"White"
++		SectionedListPanel.BgColor						"WindowBG"
++		SectionedListPanel.SelectedTextColor			"SelectedText"
++		SectionedListPanel.SelectedBgColor				"SelectionBG"
++		SectionedListPanel.OutOfFocusSelectedTextColor	"SelectedText"
++		SectionedListPanel.OutOfFocusSelectedBgColor	"SelectionBG2"
++
++		Slider.NobColor						"ControlDarkBG"
++		Slider.TextColor					"ControlBG"
++		Slider.TrackColor					"ControlDarkBG"
++
++		TextEntry.TextColor					"ControlText"
++		TextEntry.BgColor					"ListBG"
++		TextEntry.CursorColor				"Label.CursoColor"
++		TextEntry.DisabledTextColor			"DimBaseText"
++		TextEntry.DisabledBgColor			"ControlBG"
++		TextEntry.SelectedTextColor			"SelectedText"
++		TextEntry.SelectedBgColor			"SelectionBG"
++		TextEntry.OutOfFocusSelectedBgColor	"SelectionBG2"
++		TextEntry.FocusEdgeColor			"SelectionBG"
++
++		ToggleButton.SelectedTextColor		"Label.SelectedTextColor"
++
++		TreeView.BgColor					"WindowBG"
++
++		WizardSubPanel.BgColor				"ControlBG"
++	}
++
++	Fonts
++	{
++		"Default"
++		{
++			"1"
++			{
++				"name"		"Tahoma"
++				"tall"		"16"
++				"weight"	"500"
++			}
++		}
++		"DefaultBold"
++		{
++			"1"
++			{
++				"name"		"Tahoma"
++				"tall"		"16"
++				"weight"	"1000"
++			}
++		}
++		"DefaultSmall"
++		{
++			"1"
++			{
++				"name"		"Tahoma"
++				"tall"		"13"
++				"weight"	"0"
++			}
++		}
++		"DefaultLarge"
++		{
++			"1"
++			{
++				"name"		"Tahoma"
++				"tall"		"18"
++				"weight"	"0"
++			}
++		}
++		"MenuLarge"
++		{
++			"1"
++			{
++				"name"		"Verdana"
++				"tall"		"16"
++				"weight"	"600"
++				"antialias"	"1"
++			}
++		}
++		"DefaultFixed"
++		{
++			"1"
++			{
++				"name"		"Lucida Console"
++				"tall"		"10"
++				"weight"	"0"
++			}
++		}
++		"Marlett"
++		{
++			"1"
++			{
++				"name"		"Marlett"
++				"tall"		"14"
++				"weight"	"0"
++				"symbol"	"1"
++			}
++		}
++	}
++
++	Borders
++	{
++		BaseBorder						InsetBorder
++		ButtonBorder					RaisedBorder
++		ComboBoxBorder					InsetBorder
++		MenuBorder						RaisedBorder
++		BrowserBorder					InsetBorder
++		PropertySheetBorder				RaisedBorder
++		TabBorder						RaisedBorder
++		CheckBorder						InsetBorder
++		FrameBorder						RaisedBorder
++		TitleButtonBorder				RaisedBorder
++		TitleButtonDepressedBorder		InsetBorder
++		TitleButtonDisabledBorder
++		{
++			"backgroundtype" "0"
++		}
++		ScrollBarButtonBorder
++		{
++			"inset" "1 0 0 0"
++			Left
++			{
++				"1" { "color" "BorderBright" "offset" "0 1" }
++			}
++			Right
++			{
++				"1" { "color" "BorderDark" "offset" "1 0" }
++			}
++			Top
++			{
++				"1" { "color" "BorderBright" "offset" "0 0" }
++			}
++			Bottom
++			{
++				"1" { "color" "BorderDark" "offset" "0 0" }
++			}
++		}
++		InsetBorder
++		{
++			"inset" "0 0 1 1"
++			Right
++			{
++				"1" { "color" "Border.Bright" "offset" "0 1" }
++			}
++			Left
++			{
++				"1" { "color" "Border.Dark" "offset" "1 0" }
++			}
++			Top
++			{
++				"1" { "color" "Border.Dark" "offset" "0 0" }
++			}
++			Bottom
++			{
++				"1" { "color" "Border.Bright" "offset" "0 0" }
++			}
++		}
++		DepressedBorder
++		{
++			"inset" "0 0 1 1"
++			Left
++			{
++				"1" { "color" "Border.Bright" "offset" "0 1" }
++			}
++			Right
++			{
++				"1" { "color" "Border.Dark" "offset" "1 0" }
++			}
++			Top
++			{
++				"1" { "color" "Border.Bright" "offset" "0 0" }
++			}
++			Bottom
++			{
++				"1" { "color" "Border.Dark" "offset" "0 0" }
++			}
++		}
++		RaisedBorder
++		{
++			"inset" "0 0 1 1"
++			Right
++			{
++				"1" { "color" "Border.Dark" "offset" "0 1" }
++			}
++			Left
++			{
++				"1" { "color" "Border.Bright" "offset" "0 0" }
++			}
++			Top
++			{
++				"1" { "color" "Border.Bright" "offset" "0 1" }
++			}
++			Bottom
++			{
++				"1" { "color" "Border.Dark" "offset" "0 0" }
++			}
++		}
++		ButtonKeyFocusBorder
++		{
++			"inset" "0 0 1 1"
++			Right
++			{
++				"1" { "color" "Border.Selection" "offset" "0 0" }
++				"2" { "color" "Border.Dark" "offset" "1 1" }
++			}
++			Bottom
++			{
++				"1" { "color" "Border.Selection" "offset" "0 0" }
++				"2" { "color" "Border.Dark" "offset" "1 1" }
++			}
++			Left
++			{
++				"1" { "color" "Border.Selection" "offset" "0 0" }
++				"2" { "color" "Border.Bright" "offset" "1 0" }
++			}
++			Top
++			{
++				"1" { "color" "Border.Selection" "offset" "0 0" }
++				"2" { "color" "Border.Bright" "offset" "1 0" }
++			}
++		}
++		ButtonDepressedBorder
++		{
++			"inset" "2 1 1 1"
++			Right
++			{
++				"1" { "color" "Border.Bright" "offset" "1 1" }
++			}
++			Left
++			{
++				"1" { "color" "Border.Dark" "offset" "1 0" }
++			}
++			Bottom
++			{
++				"1" { "color" "Border.Bright" "offset" "0 0" }
++			}
++			Top
++			{
++				"1" { "color" "Border.Dark" "offset" "0 0" }
++			}
++		}
++	}
++}
+@file src_main/vgui2/vgui_controls/Menu.cpp
+@hunk at=1126 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=70ad8a74221fba68131818d50b63f92784a3d87d61b303ca92ac7a928d41e6fd next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=177442474df386ca0bb703f085164892830681ead49a9793d0065d98c8aea7b0 cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++	if ( !pScheme )
++		return;
+@end

@@ -136,7 +136,9 @@ $Modules = @(
     "unicode",
     "fgdlib",
     "hammer",
-    "hammer_launcher"
+    "hammer_launcher",
+    "utils/qc_eyes",
+    "sdklauncher"
 )
 
 if ($Clean) {

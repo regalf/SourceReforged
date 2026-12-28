@@ -173,6 +173,12 @@ PATCHES = [
      "c04603523489939f85499cd4eea447f887b5ed394eebfae4401f32234dc4586a"),
     ("basic/vs2022-libs.pdiff",
      "497e851a206a3aade16ab399cf8750d5b6afd1c342d6417973a02ae4a94e629c"),
+    ("tool/qc_eyes/vs2022-qc_eyes.pdiff",
+     "d14af16ae73d9abd584268b8f7ef7dc818b35f788e194a28bd2ca6900d9d558f"),
+    ("tool/sdklauncher/vs2022-sdklauncher.pdiff",
+     "fdb6f289e68f70a5c9fe3d955406a830806931e5f1d95a6b97e24a66567a64e8"),
+    ("tool/shadercompile/vs2022-shadercompile-stl-fix.pdiff",
+     "76089ea5c5fa0cee9ef8411c290de1fc1b17987baca557813252c5e4cb5e5224"),
 ]
 
 
