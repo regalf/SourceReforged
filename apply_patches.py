@@ -243,6 +243,8 @@ PATCHES = [
      "3b5ebe643e85a4f8910f012f62bbb45ae4a7a42b58a51665d828de9753fbbfcd"),
     ("games/lostcoast/vs2026-lostcoast.pdiff",
      "f96bd48b88882287ab6d8800368e63340b5a1695b98e9108b22baab322af003b"),
+    ("basic/vs2026-packedentity-free-fix.pdiff",
+     "89d4ba47981c9b20526f12fd8de598632735aaa52dda64e69f734d24788379fe"),
 ]
 
 
