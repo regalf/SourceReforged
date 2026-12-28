@@ -1,0 +1,278 @@
+PRIVATEDIFF/1 sha256
+@file src_main/public/movieobjects/movieobjects.cpp
+@hunk at=0 del=1 sha256=418b78b7b2b54c5389819f0a6aeaf283e1f8914a23424e068987612a47a8e7b4 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ef0c7f7afd32909f36537ea48c46ab5fc2964dd62554126385df3098840fcbe2 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2004, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/AssetBuilder.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/AttributeBasePickerPanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeBoolChoicePanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeColorPickerPanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeElementPanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeElementPickerPanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeFilePickerPanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeIntChoicePanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeInterpolatorChoicePanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeMDLPickerPanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeSequencePickerPanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeSoundPickerPanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeStringChoicePanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeTextEntry.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeTextPanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/AttributeWidgetFactory.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/BaseAnimSetAttributeSliderPanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/BaseAnimSetControlGroupPanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/BaseAnimSetPresetFaderPanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/BaseAnimationSetEditor.cpp
+@hunk at=0 del=1 sha256=f16a4cc9f6e0f45cdf2a8d41a74c86f1721967bafd56e2b51d275b8db5868cbe prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=878711bf5f139e76a9482fa192f982a76537fb235095d7ddf9aedc54bb92dc38 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2006, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/BaseAttributeChoicePanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/BaseAttributeDoubleChoicePanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/BaseAttributePanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@newfile src_main/vgui2/dme_controls/CMakeLists.txt lines=110
++cmake_minimum_required(VERSION 3.20)
++project(dme_controls C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(dme_controls STATIC
++    ../../public/phonemeconverter.cpp
++    ./AssetBuilder.cpp
++    ./attributeassetpickerpanel.cpp
++    ./AttributeBasePickerPanel.cpp
++    ./AttributeBoolChoicePanel.cpp
++    ./AttributeColorPickerPanel.cpp
++    ./attributedetailtypepickerpanel.cpp
++    ./AttributeElementPanel.cpp
++    ./AttributeElementPickerPanel.cpp
++    ./AttributeFilePickerPanel.cpp
++    ./AttributeIntChoicePanel.cpp
++    ./AttributeInterpolatorChoicePanel.cpp
++    ./AttributeMDLPickerPanel.cpp
++    ./AttributeSequencePickerPanel.cpp
++    ./attributeshaderpickerpanel.cpp
++    ./attributeslider.cpp
++    ./AttributeSoundPickerPanel.cpp
++    ./AttributeStringChoicePanel.cpp
++    ./attributesurfacepropertypickerpanel.cpp
++    ./AttributeTextEntry.cpp
++    ./AttributeTextPanel.cpp
++    ./AttributeWidgetFactory.cpp
++    ./BaseAnimationSetEditor.cpp
++    ./BaseAnimSetAttributeSliderPanel.cpp
++    ./BaseAnimSetControlGroupPanel.cpp
++    ./BaseAnimSetPresetFaderPanel.cpp
++    ./BaseAttributeChoicePanel.cpp
++    ./BaseAttributeDoubleChoicePanel.cpp
++    ./BaseAttributePanel.cpp
++    ./ChannelGraphPanel.cpp
++    ./dmecombinationsystemeditorpanel.cpp
++    ./dmecontrols.cpp
++    ./dmedageditpanel.cpp
++    ./dmedagrenderpanel.cpp
++    ./dmelogeditpanel.cpp
++    ./dmepanel.cpp
++    ./dmepicker.cpp
++    ./dmepresetgroupeditorpanel.cpp
++    ./DmeSourceDCCFilePanel.cpp
++    ./DmeSourceSkinPanel.cpp
++    ./ElementPropertiesTree.cpp
++    ./FileListManager.cpp
++    ./filtercombobox.cpp
++    ./manipulator.cpp
++    ./mdlpanel.cpp
++    ./mdlpicker.cpp
++    ./mdlsequencepicker.cpp
++    ./particlesystempanel.cpp
++    ./particlesystempropertiespanel.cpp
++    ./presetpicker.cpp
++    ./sequencepicker.cpp
++    ./simplepotterywheelpanel.cpp
++    ./soundpicker.cpp
++    ./soundrecordpanel.cpp
++    ./vmtpanel.cpp
++)
++
++target_include_directories(dme_controls PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++)
++
++target_compile_definitions(dme_controls PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    DMECONTROLS_LIB
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(dme_controls PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET dme_controls PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(dme_controls PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(dme_controls PRIVATE
++    
++)
++
++set_target_properties(dme_controls PROPERTIES
++    OUTPUT_NAME dme_controls
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/vgui2/dme_controls/ChannelGraphPanel.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/vgui2/dme_controls/DmeSourceDCCFilePanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/DmeSourceSkinPanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/ElementPropertiesTree.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/FileListManager.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/attributeassetpickerpanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/attributedetailtypepickerpanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/attributeshaderpickerpanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/attributeslider.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/attributesurfacepropertypickerpanel.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/vgui2/dme_controls/dmecombinationsystemeditorpanel.cpp
+@hunk at=0 del=1 sha256=91a4da4ec9d3e369fac2121157bce357e9c8aaabd41ffd6854d90da41ba2f1e8 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2c54752d91629ed519fbafb80c7c67ccea90a6d111b0ade104728aff31aba6e0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2001, Valve LLC, All rights reserved. ============
+@file src_main/vgui2/dme_controls/dmecontrols.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/vgui2/dme_controls/dmedageditpanel.cpp
+@hunk at=0 del=1 sha256=91a4da4ec9d3e369fac2121157bce357e9c8aaabd41ffd6854d90da41ba2f1e8 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2c54752d91629ed519fbafb80c7c67ccea90a6d111b0ade104728aff31aba6e0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2001, Valve LLC, All rights reserved. ============
+@file src_main/vgui2/dme_controls/dmedagrenderpanel.cpp
+@hunk at=0 del=1 sha256=91a4da4ec9d3e369fac2121157bce357e9c8aaabd41ffd6854d90da41ba2f1e8 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2c54752d91629ed519fbafb80c7c67ccea90a6d111b0ade104728aff31aba6e0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2001, Valve LLC, All rights reserved. ============
+@file src_main/vgui2/dme_controls/dmelogeditpanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/vgui2/dme_controls/dmepanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/dmepicker.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/dmepresetgroupeditorpanel.cpp
+@hunk at=0 del=1 sha256=91a4da4ec9d3e369fac2121157bce357e9c8aaabd41ffd6854d90da41ba2f1e8 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2c54752d91629ed519fbafb80c7c67ccea90a6d111b0ade104728aff31aba6e0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2001, Valve LLC, All rights reserved. ============
+@file src_main/vgui2/dme_controls/filtercombobox.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/manipulator.cpp
+@hunk at=0 del=1 sha256=91a4da4ec9d3e369fac2121157bce357e9c8aaabd41ffd6854d90da41ba2f1e8 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2c54752d91629ed519fbafb80c7c67ccea90a6d111b0ade104728aff31aba6e0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2001, Valve LLC, All rights reserved. ============
+@file src_main/vgui2/dme_controls/mdlpanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/mdlpicker.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/mdlsequencepicker.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/particlesystempanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/vgui2/dme_controls/particlesystempropertiespanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/vgui2/dme_controls/presetpicker.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@file src_main/vgui2/dme_controls/sequencepicker.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/simplepotterywheelpanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/soundpicker.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/soundrecordpanel.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/vgui2/dme_controls/vmtpanel.cpp
+@hunk at=0 del=1 sha256=82fe06f33b39c7e160c5ad27b3acdb55bccf19bad150c5203f1f9f37200a6eed prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=ffe764c0b0f8dab5688f1f5df2cdd1cd7b5ad12af4e5ef6aeaf0db5b0298fac7 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ======//
+@end

@@ -1,0 +1,140 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/p4lib/CMakeLists.txt lines=65
++cmake_minimum_required(VERSION 3.20)
++project(p4lib C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(p4lib SHARED
++    ./p4compat_shim.cpp
++    ../public/tier0/memoverride.cpp
++    ./p4.cpp
++)
++
++target_include_directories(p4lib PRIVATE
++    ../cmake_compat
++    ../common
++    ../public
++    ../public/tier0
++    ../public/tier1
++    ../common/p4api
++)
++
++target_compile_definitions(p4lib PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _USRDLL
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(p4lib PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET p4lib PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(p4lib PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(p4lib PRIVATE
++    ${CMAKE_CURRENT_SOURCE_DIR}/../lib/common/libclient.lib ${CMAKE_CURRENT_SOURCE_DIR}/../lib/common/librpc.lib ${CMAKE_CURRENT_SOURCE_DIR}/../lib/common/libsupp.lib tier0 tier1 vstdlib wsock32.lib
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(p4lib PRIVATE /FORCE:MULTIPLE)
++
++set_target_properties(p4lib PROPERTIES
++    OUTPUT_NAME p4lib
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/p4lib/p4.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@newfile src_main/p4lib/p4compat_shim.cpp lines=68
++// Compatibility shims for the prebuilt Perforce SDK libraries linked by
++// p4lib (libclient.lib / librpc.lib / libsupp.lib), whose objects reference
++// plain pre-UCRT CRT symbols that modern import libraries no longer
++// provide as plain thunks: _printf/_fprintf/_fscanf, the __iob stream
++// array, and __tzname (both the data symbol and its __imp_ pointer).
++#include <stdio.h>
++#include <stdarg.h>
++
++// COFF symbol mapping. Defining C functions literally named _printf etc.
++// yields COFF __printf, while the old objects reference COFF _printf, so
++// alias the COFF names they use (same approach as dmxedit's Lua shim).
++#pragma comment(linker, "/alternatename:_printf=__printf")
++#pragma comment(linker, "/alternatename:_fprintf=__fprintf")
++#pragma comment(linker, "/alternatename:_fscanf=__fscanf")
++#pragma comment(linker, "/alternatename:__imp___tzname=_p4_tzname_ptr")
++
++extern "C" int _printf(const char *fmt, ...)
++{
++	va_list ap;
++	va_start(ap, fmt);
++	int r = vprintf(fmt, ap);
++	va_end(ap);
++	return r;
++}
++
++extern "C" int _fprintf(FILE *f, const char *fmt, ...)
++{
++	va_list ap;
++	va_start(ap, fmt);
++	int r = vfprintf(f, fmt, ap);
++	va_end(ap);
++	return r;
++}
++
++extern "C" int _fscanf(FILE *f, const char *fmt, ...)
++{
++	va_list ap;
++	va_start(ap, fmt);
++	int r = vfscanf(f, fmt, ap);
++	va_end(ap);
++	return r;
++}
++
++// Pre-VC7 stdio exposed the standard streams as the extern FILE _iob[]
++// array (COFF __iob). Populate copies of the real UCRT stream structs.
++extern "C"
++{
++	FILE _iob[3];
++}
++
++namespace
++{
++	struct CIobInit
++	{
++		CIobInit()
++		{
++			_iob[0] = *stdin;
++			_iob[1] = *stdout;
++			_iob[2] = *stderr;
++		}
++	};
++	CIobInit g_iobInit;
++}
++
++// Pre-UCRT tzname data (COFF __tzname) plus the import-pointer alias the
++// old objects dereference to reach it.
++extern "C" char *_tzname[2] = { "", "" };
++extern "C" char **p4_tzname_ptr = _tzname;
+@end

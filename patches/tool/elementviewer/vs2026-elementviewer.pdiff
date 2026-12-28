@@ -1,0 +1,75 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/elementviewer/CMakeLists.txt lines=69
++cmake_minimum_required(VERSION 3.20)
++project(elementviewer C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(elementviewer WIN32
++    ../../public/interpolatortypes.cpp
++    ../../public/movieobjects/movieobjects.cpp
++    ../../public/tier0/memoverride.cpp
++    ../../public/vgui_controls/vgui_controls.cpp
++    ./elementviewer.cpp
++    ./elementviewerpanel.cpp
++)
++
++target_include_directories(elementviewer PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../../vgui2/include
++    ../../vgui2/controls
++    ../common
++)
++
++target_compile_definitions(elementviewer PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(elementviewer PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET elementviewer PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(elementviewer PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(elementviewer PRIVATE
++    appframework datamodel dme_controls dmserializers mathlib matsys_controls movieobjects ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/sfmobjects.lib tier0 tier1 tier2 tier3 vgui_controls vstdlib comctl32.lib odbc32.lib odbccp32.lib Rpcrt4.lib
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(elementviewer PRIVATE /FORCE:MULTIPLE)
++
++set_target_properties(elementviewer PROPERTIES
++    OUTPUT_NAME elementviewer
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/utils/elementviewer/elementviewerpanel.cpp
+@hunk at=0 del=1 sha256=91a4da4ec9d3e369fac2121157bce357e9c8aaabd41ffd6854d90da41ba2f1e8 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2c54752d91629ed519fbafb80c7c67ccea90a6d111b0ade104728aff31aba6e0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2001, Valve LLC, All rights reserved. ============
+@end

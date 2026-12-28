@@ -1,0 +1,90 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/mxtk/CMakeLists.txt lines=87
++cmake_minimum_required(VERSION 3.20)
++project(mxtoolkitwin32 C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(mxtoolkitwin32 STATIC
++    ./mx.cpp
++    ./mxbmp.cpp
++    ./mxbutton.cpp
++    ./mxcheckbox.cpp
++    ./mxchoice.cpp
++    ./mxchoosecolor.cpp
++    ./mxfiledialog.cpp
++    ./mxglwindow.cpp
++    ./mxgroupbox.cpp
++    ./mxlabel.cpp
++    ./mxlineedit.cpp
++    ./mxlistbox.cpp
++    ./mxlistview.cpp
++    ./mxmatsyswindow.cpp
++    ./mxmenu.cpp
++    ./mxmenubar.cpp
++    ./mxmessagebox.cpp
++    ./mxpath.cpp
++    ./mxpcx.cpp
++    ./mxpopupmenu.cpp
++    ./mxprogressbar.cpp
++    ./mxradiobutton.cpp
++    ./mxscrollbar.cpp
++    ./mxslider.cpp
++    ./mxstring.cpp
++    ./mxtab.cpp
++    ./mxtga.cpp
++    ./mxtooltip.cpp
++    ./mxtreeview.cpp
++    ./mxwidget.cpp
++    ./mxwindow.cpp
++)
++
++target_include_directories(mxtoolkitwin32 PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../../public
++)
++
++target_compile_definitions(mxtoolkitwin32 PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    _CRT_SECURE_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(mxtoolkitwin32 PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET mxtoolkitwin32 PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(mxtoolkitwin32 PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(mxtoolkitwin32 PRIVATE
++    
++)
++
++set_target_properties(mxtoolkitwin32 PROPERTIES
++    OUTPUT_NAME mxtoolkitwin32
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end

@@ -1,0 +1,119 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/dmxedit/CMakeLists.txt lines=67
++cmake_minimum_required(VERSION 3.20)
++project(dmxedit C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(dmxedit
++    ../../public/interpolatortypes.cpp
++    ../../public/movieobjects/movieobjects.cpp
++    ../../public/tier0/memoverride.cpp
++    ./dmxedit.cpp
++    ./luamain.cpp
++    ./lua_compat_shim.cpp
++)
++
++target_include_directories(dmxedit PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++)
++
++target_compile_definitions(dmxedit PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(dmxedit PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET dmxedit PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(dmxedit PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(dmxedit PRIVATE
++    appframework datamodel dmserializers ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/common/lua.lib mathlib movieobjects tier0 tier1 tier2 tier3 vstdlib
++    Rpcrt4
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(dmxedit PRIVATE /FORCE:MULTIPLE)
++
++set_target_properties(dmxedit PROPERTIES
++    OUTPUT_NAME dmxedit
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@newfile src_main/utils/dmxedit/lua_compat_shim.cpp lines=45
++// Compatibility shims for the prebuilt lua.lib (lib/common/lua.lib), whose
++// objects reference plain pre-UCRT CRT symbols that modern import
++// libraries no longer provide as plain thunks.
++#include <stdio.h>
++#include <stdarg.h>
++
++#pragma comment(linker, "/alternatename:_fprintf=__fprintf")
++#pragma comment(linker, "/alternatename:_fscanf=__fscanf")
++#pragma comment(linker, "/alternatename:___iob_func=____iob_func")
++
++extern "C" FILE *___iob_func(void)
++{
++	// Old MSVC stdio: stdin/stdout/stderr were &__iob_func()[0..2].
++	// Modern UCRT exposes them as separate FILE* globals, so hand back
++	// an array holding copies of the real stream structs. Only the Lua
++	// io library's std streams take this path.
++	static FILE files[3];
++	static int initialized = 0;
++	if (!initialized)
++	{
++		files[0] = *stdin;
++		files[1] = *stdout;
++		files[2] = *stderr;
++		initialized = 1;
++	}
++	return files;
++}
++
++extern "C" int _fprintf(FILE *f, const char *fmt, ...)
++{
++	va_list ap;
++	va_start(ap, fmt);
++	int r = vfprintf(f, fmt, ap);
++	va_end(ap);
++	return r;
++}
++
++extern "C" int _fscanf(FILE *f, const char *fmt, ...)
++{
++	va_list ap;
++	va_start(ap, fmt);
++	int r = vfscanf(f, fmt, ap);
++	va_end(ap);
++	return r;
++}
+@file src_main/utils/dmxedit/luamain.cpp
+@hunk at=401 del=1 sha256=73bb493e699aba51f31b60115d3cbf427e60dd80147a270671dec12168861c9e prev=df1a8100dbe08908526267b0ef567b652f45379a3d05c2587a06d8e55f2c9b2a next=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 csha256=24ad0f0876b89cace45740de65fb439545c5242c7399854d5481606a4ad69273 cprev=270c52d9ae6af5678fd212a2a6bffe731e556294097b461d804ff6e9e5668bae cnext=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
++	Msg( "    Lua Copyright (c) 1994-2006 Lua.org, PUC-Rio.\n ");
+@end

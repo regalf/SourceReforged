@@ -1,0 +1,71 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/modelbrowser/CMakeLists.txt lines=68
++cmake_minimum_required(VERSION 3.20)
++project(modelbrowser C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(modelbrowser WIN32
++    ../../public/interpolatortypes.cpp
++    ../../public/movieobjects/movieobjects.cpp
++    ../../public/tier0/memoverride.cpp
++    ../../public/vgui_controls/vgui_controls.cpp
++    ./modelbrowser.cpp
++)
++
++target_include_directories(modelbrowser PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++    ../../vgui2/include
++    ../../vgui2/controls
++    ../common
++)
++
++target_compile_definitions(modelbrowser PRIVATE
++    WIN32
++    _WIN32
++    _WINDOWS
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(modelbrowser PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET modelbrowser PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(modelbrowser PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(modelbrowser PRIVATE
++    appframework datamodel dme_controls dmserializers mathlib matsys_controls movieobjects ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/sfmobjects.lib tier0 tier1 tier2 tier3 vgui_controls vstdlib comctl32.lib odbc32.lib odbccp32.lib Rpcrt4.lib
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(modelbrowser PRIVATE /FORCE:MULTIPLE)
++
++set_target_properties(modelbrowser PROPERTIES
++    OUTPUT_NAME modelbrowser
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@end

@@ -1,0 +1,129 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/utils/voice_tweak/CMakeLists.txt lines=104
++cmake_minimum_required(VERSION 3.20)
++project(voice_tweak C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_executable(voice_tweak WIN32
++    ../../engine/audio/private/circularbuffer.cpp
++    ../../engine/audio/private/voice_gain.cpp
++    ../../engine/audio/private/voice_mixer_controls.cpp
++    ../../engine/audio/private/voice_record_dsound.cpp
++    ../../engine/audio/private/voice_wavefile.cpp
++    ../../public/tier0/memoverride.cpp
++    StdAfx.cpp
++    voice_tweak.cpp
++    voice_tweak.rc
++    voice_tweakDlg.cpp
++    waveout.cpp
++    win_idle.cpp
++)
++
++# src_main/engine/filter.h (Valve's copy) shadows the SDK <Filter.h> for
++# angle-bracket includes, leaving STAT_CHUNK undefined for MFC's
++# atlhandler.h. Forward <Filter.h> to the SDK one (same pattern as hammer).
++set(VOICE_TWEAK_SDK_DIR "")
++file(GLOB _voice_sdk_shared_candidates
++    "C:/Program Files (x86)/Windows Kits/10/Include/*/shared"
++    "C:/Program Files/Windows Kits/10/Include/*/shared")
++list(SORT _voice_sdk_shared_candidates)
++foreach(_voice_candidate IN LISTS _voice_sdk_shared_candidates)
++    if(EXISTS "${_voice_candidate}/rpcsal.h")
++        set(VOICE_TWEAK_SDK_DIR "${_voice_candidate}")
++    endif()
++endforeach()
++if(VOICE_TWEAK_SDK_DIR)
++    get_filename_component(VOICE_TWEAK_SDK_UM_DIR "${VOICE_TWEAK_SDK_DIR}/.." ABSOLUTE)
++    file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/compat")
++    file(WRITE "${CMAKE_BINARY_DIR}/compat/Filter.h"
++         "#pragma once\n#include \"${VOICE_TWEAK_SDK_UM_DIR}/um/Filter.h\"\n")
++endif()
++
++target_include_directories(voice_tweak PRIVATE
++    "${CMAKE_BINARY_DIR}/compat"
++    ../../public
++    ../../public/tier1
++    ../../public/tier0
++    ../../engine
++    ../../common
++    ./dxsdk
++    ../../engine/audio
++    ../../engine/audio/private
++    ../../engine/audio/public
++)
++
++target_compile_definitions(voice_tweak PRIVATE
++    WIN32
++    _WINDOWS
++    VOICE_TWEAK_APP
++    _AFXDLL
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(voice_tweak PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET voice_tweak PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(voice_tweak PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(voice_tweak PRIVATE
++    tier0 tier1 vstdlib ${CMAKE_CURRENT_SOURCE_DIR}/dxsdk/dxguid.lib winmm.lib dxguid.lib mfc140.lib mfcm140.lib
++)
++
++# memoverride.cpp defines malloc/free/etc. locally; the UCRT import
++# library also defines plain _malloc/_free alias thunks, so a TU
++# that references the dllimport pointers pulls a duplicate.
++# /FORCE:MULTIPLE keeps the local (tier0-routing) definitions.
++target_link_options(voice_tweak PRIVATE /FORCE:MULTIPLE)
++
++
++# PCH over StdAfx.h like the .vcproj; several TUs rely on the forced
++# include order (Filter.h/STAT_CHUNK fix lives in StdAfx.h).
++target_precompile_headers(voice_tweak PRIVATE StdAfx.h)
++set_source_files_properties(
++    ../../public/tier0/memoverride.cpp
++    PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
++
++set_target_properties(voice_tweak PROPERTIES
++    OUTPUT_NAME voice_tweak
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/utils/voice_tweak/StdAfx.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/utils/voice_tweak/StdAfx.h
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@hunk at=21 del=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 prev=7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6 next=2b309c5068bc19a37adb0f00fefbf956f9e84b7fb58f5fcf15e0c69a294902ce csha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 cprev=01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b cnext=24a985828740e51d539d1251bdc06843b6fde3cd1da14eaf55c5fbbe11fc3729
++#include <winsock2.h>
++#include <Filter.h> // STAT_CHUNK for MFC atlhandler.h on modern SDKs
++#include "tier0/platform.h" // abstract_class for the voice interface headers
+@file src_main/utils/voice_tweak/voice_tweak.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/utils/voice_tweak/voice_tweakDlg.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/utils/voice_tweak/waveout.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@file src_main/utils/voice_tweak/win_idle.cpp
+@hunk at=0 del=1 sha256=907450fe7cfae2ed2275170cf823b37df528bbbdf566f1d346b087e4104f66d1 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=7ac4a63e42860f1021f812bfd8bad7ed9e92fa1f97b50b09e22887b806d2bfe9 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2005, Valve Corporation, All rights reserved. ============//
+@end
