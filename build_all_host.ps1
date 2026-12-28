@@ -138,8 +138,6 @@ $Modules = @(
     "hammer",
     "hammer_launcher",
     "utils/qc_eyes",
-    "sdklauncher",
-    "utils/qc_eyes",
     "sdklauncher"
 )
 
