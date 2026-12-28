@@ -9,6 +9,15 @@ from the original sources — it stores SHA-256 hashes of the pristine segments
 plus the newly added lines only. That makes the patches safe to share and
 publish here, while the original tree itself stays private.
 
+## ⚠️ Security warning
+
+**Never expose a server built from this 2007 codebase to the Internet or any
+untrusted network, and never connect a client built from it to an untrusted
+server.** This tree predates years of upstream security fixes; its
+network-facing code contains known vulnerability classes that can lead to
+remote code execution on both servers and clients. Local, offline,
+sandboxed use only — see [SECURITY.md](SECURITY.md).
+
 ## Before you start
 
 - **The original sources are not provided here.** This repository does not
@@ -155,6 +164,16 @@ Also included, from sources vendored in the original tree or fetched by
 header). The ATI texture-compression and S3TC/nvtc codec libraries are
 linked as-is from prebuilt binaries shipped in the original tree; they
 are not redistributed by this repository.
+
+## Contributing
+
+Contributions are welcome under the rules in
+[CONTRIBUTING.md](CONTRIBUTING.md): apply all patches first, one issue per
+problem, one pull request per problem solved, and always share the fix as a
+hash-based `.pdiff` (validated and merged by a maintainer). Participation is
+governed by the [Code of Conduct](CODE_OF_CONDUCT.md). For suspected
+vulnerabilities, follow [SECURITY.md](SECURITY.md) and report privately —
+do not publish exploit details.
 
 ## License
 
