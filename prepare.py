@@ -20,8 +20,10 @@ fetched without downloading anything, add --dry-run.
 
 import argparse
 import hashlib
+import io
 import os
 import sys
+import tarfile
 import urllib.request
 
 # Each entry: destination relative to the tree root, pinned source URL,
@@ -35,6 +37,18 @@ DEPENDENCIES = [
         "sha256": "fd0653dd2fc64a508013bf1069259a1d83dd225ebbebc2971295f1249603bd4e",
         "dest": "src_main/engine/voice_codecs/minimp3/minimp3.h",
     },
+    {
+        # Open-source Lua 5.1.1 (lua/lua on GitHub, MIT). Replaces the
+        # prebuilt lib/common/lua.lib (2007-era objects referencing plain
+        # pre-UCRT CRT symbols) for dmxedit. Headers match the in-tree
+        # 5.1.1 headers in src_main/common (lua.h/luaconf.h/lualib.h).
+        "name": "Lua 5.1.1",
+        "url": "https://codeload.github.com/lua/lua/tar.gz/refs/tags/v5.1.1",
+        "sha256": "df4fedfa18332e21784b8ef197be49296a90ac17d6187cdb8fb3588c28e227ef",
+        "dest": "src_main/thirdparty/lua-5.1.1",
+        "archive": "tar.gz",
+        "sentinel": "lapi.c",
+    },
 ]
 
 
@@ -42,7 +56,40 @@ def sha256_hex(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def fetch_archive(dep, tree, dry_run=False):
+    dest = os.path.join(tree, dep["dest"])
+    sentinel = os.path.join(dest, dep.get("sentinel", ""))
+    if os.path.isfile(sentinel):
+        print(f"ok (already present): {dep['dest']}")
+        return True
+    print(f"fetch: {dep['dest']}")
+    print(f"  from {dep['url']}")
+    if dry_run:
+        return True
+    req = urllib.request.Request(dep["url"],
+                                 headers={"User-Agent": "SourceReforged-prepare"})
+    with urllib.request.urlopen(req) as resp:  # noqa: S310 (pinned URL above)
+        data = resp.read()
+    digest = sha256_hex(data)
+    if digest != dep["sha256"]:
+        print(f"error: {dep['name']}: SHA-256 mismatch "
+              f"(got {digest}, expected {dep['sha256']})", file=sys.stderr)
+        return False
+    os.makedirs(dest, exist_ok=True)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
+        for member in tf.getmembers():
+            parts = member.name.split("/", 1)
+            if len(parts) < 2 or not parts[1]:
+                continue
+            member.name = parts[1]
+            tf.extract(member, dest)
+    print(f"  installed ({len(data)} bytes, sha256 verified)")
+    return True
+
+
 def fetch_one(dep, tree, dry_run=False):
+    if dep.get("archive"):
+        return fetch_archive(dep, tree, dry_run)
     dest = os.path.join(tree, dep["dest"])
     if os.path.isfile(dest):
         with open(dest, "rb") as f:

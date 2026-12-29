@@ -1,0 +1,143 @@
+PRIVATEDIFF/1 sha256
+@file src_main/tools/actbusy/CMakeLists.txt
+@hunk at=54 del=1 sha256=655b7775acdb00cec84319aa64b88d422b89766e7ecf4a7022c95bddb56b39b5 prev=0ef12d4d7d1329bb4103bedb7093d33a1911a16647ce7a555c71042feecb5313 next=5f94000fbdd23c0f8d029d2c8e1d3013ff6dd293bba80f69c44de3571d509158 csha256=b37166f4854d56a51603695def09d4bce07c502f83ce09365d53f19a19d7525e cprev=d8aa776246fa81f38f61a0d0b83dff0d345940e088280229d7973be023c8056d cnext=ba23a18ee91e05a940d075819f5140449a05c50cfe702c6cb5aaf093457916f1
++    datamodel dme_controls dmserializers mathlib matsys_controls movieobjects ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/sfmobjects.lib tier0 tier1 tier2 tier3 toolutils vgui_controls vstdlib Psapi.lib
+@file src_main/tools/commedit/CMakeLists.txt
+@hunk at=60 del=1 sha256=655b7775acdb00cec84319aa64b88d422b89766e7ecf4a7022c95bddb56b39b5 prev=e3d601fa838d6cbd455658b419173275b177c325db4f118a303bfbb4ca4fa1ca next=5f94000fbdd23c0f8d029d2c8e1d3013ff6dd293bba80f69c44de3571d509158 csha256=b37166f4854d56a51603695def09d4bce07c502f83ce09365d53f19a19d7525e cprev=02fff8c410e27336e013d7ca19a6f5385df7c9eda83437ed35d2e1b3c55418b5 cnext=ba23a18ee91e05a940d075819f5140449a05c50cfe702c6cb5aaf093457916f1
++    datamodel dme_controls dmserializers mathlib matsys_controls movieobjects tier0 tier1 tier2 tier3 toolutils vgui_controls vstdlib Psapi.lib
+@file src_main/tools/foundry/CMakeLists.txt
+@hunk at=58 del=1 sha256=655b7775acdb00cec84319aa64b88d422b89766e7ecf4a7022c95bddb56b39b5 prev=6ee90458c59baef0a3e2c7c7686511455cf021b74bcf9554f9eaf70515c73b5f next=5f94000fbdd23c0f8d029d2c8e1d3013ff6dd293bba80f69c44de3571d509158 csha256=b37166f4854d56a51603695def09d4bce07c502f83ce09365d53f19a19d7525e cprev=fba93636711c961bb8b687d4df5ef1704fb12b89530e9741b9688560ba38605f cnext=ba23a18ee91e05a940d075819f5140449a05c50cfe702c6cb5aaf093457916f1
++    datamodel dme_controls dmserializers mathlib matsys_controls movieobjects ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/sfmobjects.lib tier0 tier1 tier2 tier3 toolutils vgui_controls vstdlib Psapi.lib
+@file src_main/tools/pet/CMakeLists.txt
+@hunk at=58 del=1 sha256=1a998530cdd5d4dc872a4b4dbb0a7f2d678392fb6cd3adbba4106ca4c7b1cd13 prev=54d3272dec9eab3c56af4dfb246b5502f1ff4d803023b207a16b246ffc1d07a1 next=5f94000fbdd23c0f8d029d2c8e1d3013ff6dd293bba80f69c44de3571d509158 csha256=f5e739e8450f4ae47b04ff565b7c253c2f3004b8c59e75e16c18ab2246c9baec cprev=16e74bb8a01002e60623cfbdcc4c831f8334e0f551c9c3528742f1b3d68a0492 cnext=ba23a18ee91e05a940d075819f5140449a05c50cfe702c6cb5aaf093457916f1
++    datamodel dme_controls dmserializers dmxloader mathlib matsys_controls movieobjects ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/sfmobjects.lib particles tier0 tier1 tier2 tier3 toolutils vgui_controls vstdlib Psapi.lib
+@file src_main/tools/toolutils/BaseToolSystem.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@newfile src_main/tools/toolutils/CMakeLists.txt lines=71
++cmake_minimum_required(VERSION 3.20)
++project(toolutils C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++add_library(toolutils STATIC
++    ./attributeelementchoicelist.cpp
++    ./basepropertiescontainer.cpp
++    ./basestatusbar.cpp
++    ./BaseToolSystem.cpp
++    ./ConsolePage.cpp
++    ./miniviewport.cpp
++    ./recentfilelist.cpp
++    ./savewindowpositions.cpp
++    ./tool_main.cpp
++    ./tooleditmenubutton.cpp
++    ./ToolFileMenuButton.cpp
++    ./ToolHelpMenuButton.cpp
++    ./toolmenubar.cpp
++    ./ToolMenuButton.cpp
++    ./ToolSwitchMenuButton.cpp
++    ./ToolUI.cpp
++    ./vgui_tools.cpp
++)
++
++target_include_directories(toolutils PRIVATE
++    ../../cmake_compat
++    ../../common
++    ../../public
++    ../../public/tier0
++    ../../public/tier1
++)
++
++target_compile_definitions(toolutils PRIVATE
++    WIN32
++    _WIN32
++    _LIB
++    _CRT_SECURE_NO_DEPRECATE
++    _CRT_NONSTDC_NO_DEPRECATE
++    $<$<CONFIG:Release>:NDEBUG>
++    $<$<CONFIG:Debug>:_DEBUG;DEBUG>
++)
++
++target_compile_options(toolutils PRIVATE
++    /O2
++    /Ob2
++    /Oi
++    /Ot
++    /GF
++    /fp:fast
++    /GS-
++    /EHsc
++    /GR
++    /W4
++)
++
++set_property(TARGET toolutils PROPERTY MSVC_RUNTIME_LIBRARY
++    "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
++
++target_link_directories(toolutils PRIVATE
++    "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public/$<CONFIG>")
++target_link_libraries(toolutils PRIVATE
++    
++)
++
++set_target_properties(toolutils PROPERTIES
++    OUTPUT_NAME toolutils
++    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake_compat/../lib/public"
++    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
++)
+@file src_main/tools/toolutils/ConsolePage.cpp
+@hunk at=0 del=1 sha256=96a78604161a74c28f9b459f63c5cb3141eb6b2d032e5b768c6cfd5758dec065 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=835330e16f2949ba5fc6c421a540e9299eabc142c025a79238098cec9b0b74e0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//===== Copyright (c) 1996-2006, Valve Corporation, All rights reserved. ======//
+@file src_main/tools/toolutils/ToolFileMenuButton.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/ToolHelpMenuButton.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/ToolMenuButton.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/ToolSwitchMenuButton.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/ToolUI.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/attributeelementchoicelist.cpp
+@hunk at=0 del=1 sha256=da4a979717e7875f1851b3c2abdc7b7ceafa565ceb0312968723a20e6dba263f prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=d4299f4b56a772cfd0330964ccee622c06e70dfd7961f51a4d7b32a7a0cc38bd cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======//
+@file src_main/tools/toolutils/basepropertiescontainer.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/basestatusbar.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/miniviewport.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/recentfilelist.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/savewindowpositions.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/tool_main.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/tooleditmenubutton.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/toolmenubar.cpp
+@hunk at=0 del=1 sha256=f1bb07b8e24be0cefe3b60cba3ed37912bf0b32dc55b7e9b24ed0bc293eb6e15 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=08ba4c6149f6a94c9505bc274e39a0e2207e1ac8177c94c0fdd904b0d65ff067 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//====== Copyright (c) 1996-2005, Valve Corporation, All rights reserved. =======
+@file src_main/tools/toolutils/vgui_tools.cpp
+@hunk at=0 del=1 sha256=91a4da4ec9d3e369fac2121157bce357e9c8aaabd41ffd6854d90da41ba2f1e8 prev=START next=aa0c292b18bdff8b7e90764b19acd5ade0348a738129a00fa0352412f706540e csha256=2c54752d91629ed519fbafb80c7c67ccea90a6d111b0ade104728aff31aba6e0 cprev=START cnext=101ead936a2281d53dcc064b7e2a2ab0d53b92ef3ef7b34b668673007895c860
++//========= Copyright (c) 1996-2001, Valve LLC, All rights reserved. ============
+@file src_main/tools/vcdblock/CMakeLists.txt
+@hunk at=60 del=1 sha256=81081945fc14798e8d48a3c46a84581766a741eb988cce935d08576fe01720e0 prev=8d1cb61b759935a409715bfde45d48ef1ecd2f3719aa374f27537f5580349cfa next=5f94000fbdd23c0f8d029d2c8e1d3013ff6dd293bba80f69c44de3571d509158 csha256=cf87d3929ef947506999ce17634495fbbaf8bdc84e00d550b1af5d44f3a45695 cprev=f1650c9a2b61457ca8107a54ccfe36610f595ef235554a5ac7a81cde7d0d1f89 cnext=ba23a18ee91e05a940d075819f5140449a05c50cfe702c6cb5aaf093457916f1
++    datamodel dme_controls dmserializers mathlib matsys_controls movieobjects tier0 tier1 tier2 tier3 toolutils vgui_controls vstdlib Psapi.lib
+@file src_main/tools/vmt/CMakeLists.txt
+@hunk at=55 del=1 sha256=655b7775acdb00cec84319aa64b88d422b89766e7ecf4a7022c95bddb56b39b5 prev=bb34db92efb677c076ab5a3a69bba60daf20d5dc4d11394d11a068ccc57da369 next=5f94000fbdd23c0f8d029d2c8e1d3013ff6dd293bba80f69c44de3571d509158 csha256=b37166f4854d56a51603695def09d4bce07c502f83ce09365d53f19a19d7525e cprev=604e33a4914349b1208ae8e98371a39954cb08ec86c72b6d148154160d6f6eed cnext=ba23a18ee91e05a940d075819f5140449a05c50cfe702c6cb5aaf093457916f1
++    datamodel dme_controls dmserializers mathlib matsys_controls movieobjects ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/public/sfmobjects.lib tier0 tier1 tier2 tier3 toolutils vgui_controls vstdlib Psapi.lib
+@end

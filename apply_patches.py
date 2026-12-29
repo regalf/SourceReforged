@@ -245,6 +245,16 @@ PATCHES = [
      "f96bd48b88882287ab6d8800368e63340b5a1695b98e9108b22baab322af003b"),
     ("basic/vs2026-packedentity-free-fix.pdiff",
      "89d4ba47981c9b20526f12fd8de598632735aaa52dda64e69f734d24788379fe"),
+    ("basic/vs2026-lzma.pdiff",
+     "6d88bf07df480ea436a5ea0fe2ba55f634f0d68dfed89e6132eeb747ee2494fa"),
+    ("basic/vs2026-lua.pdiff",
+     "45389c3e783329736e9818f843e91c114d2b80f820dccc81e12e47aedfc3906e"),
+    ("tool/dmxedit/vs2026-dmxedit-lua.pdiff",
+     "88d3e795792c2086c7fb87a8d6b752fc43bb07786f820a2b72f9abb88265de5c"),
+    ("basic/vs2026-toolutils.pdiff",
+     "7a0eabf0eabbf8e0d687c2872512fc90e6b30db7941b93e2a474d71d291a8e42"),
+    ("tool/vlocalize/vs2026-vlocalize.pdiff",
+     "2ed87910797b2261b83e74d470e23184cdd62e219b56ad762bffe76ac8a8fc9b"),
 ]
 
 
