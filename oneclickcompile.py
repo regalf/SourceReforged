@@ -790,6 +790,11 @@ def main(argv=None):
     ok, built = build_modules(tui, src, modules, generator, jobs)
     if not ok:
         print(f"\n  {C.RED}Build stopped at module {built + 1}/{len(modules)}.{C.RESET}")
+        # Deploy whatever built successfully so the partial tree stays usable.
+        os.makedirs(compilati, exist_ok=True)
+        n_deploy = deploy_binaries(src, modules[:built], compilati)
+        print(f"  {C.YELLOW}Deployed {n_deploy} binaries from the {built} completed modules "
+              f"to {compilati} (fix the failing module and re-run to complete).{C.RESET}")
         return 1
     print(f"  {C.GREEN}✓ built {built} modules{C.RESET}")
 
