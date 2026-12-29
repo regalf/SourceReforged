@@ -370,29 +370,32 @@ def ensure_vpkedit(tree, tui):
 # Orange Box extraction
 # ---------------------------------------------------------------------------
 
-# (gcf filename, [(internal prefix, output dir relative to compilati), ...])
-# Output dir "" means the contents land directly in compilati/.
+# (gcf filename, group, [(internal prefix, output dir relative to compilati), ...])
+# Output dir "" means the contents land directly in the output root.
+# The "shared" group (HL2 base + platform + resources) is always extracted
+# when an Orange Box directory is given; per-game packs are extracted only
+# when that game is selected.
 GCF_MAP = [
     # shared packs
-    ("half-life 2 content.gcf", [("hl2/", "")]),
-    ("source 2007 shared materials.gcf", [("hl2/", "")]),
-    ("source 2007 shared models.gcf", [("hl2/", "")]),
-    ("source 2007 shared sounds.gcf", [("hl2/", "")]),
-    ("source engine.gcf", [("platform/", "")]),
-    ("source 2007 binaries.gcf", [("hl2/resource/", "hl2/resource")]),
-    ("episode 1 shared.gcf", [("episodic/", "")]),
-    ("half-life 2 episode one.gcf", [("episodic/", "")]),
-    ("episodic 2007 shared.gcf", [("episodic/", "")]),
+    ("half-life 2 content.gcf", "shared", [("hl2/", "")]),
+    ("source 2007 shared materials.gcf", "shared", [("hl2/", "")]),
+    ("source 2007 shared models.gcf", "shared", [("hl2/", "")]),
+    ("source 2007 shared sounds.gcf", "shared", [("hl2/", "")]),
+    ("source engine.gcf", "shared", [("platform/", "")]),
+    ("source 2007 binaries.gcf", "shared", [("hl2/resource/", "hl2/resource")]),
+    ("episode 1 shared.gcf", "shared", [("episodic/", "")]),
+    ("half-life 2 episode one.gcf", "shared", [("episodic/", "")]),
+    ("episodic 2007 shared.gcf", "shared", [("episodic/", "")]),
     # Portal
-    ("portal content.gcf", [("portal/", "portal")]),
-    ("portal english.gcf", [("portal/", "portal")]),
+    ("portal content.gcf", "portal", [("portal/", "portal")]),
+    ("portal english.gcf", "portal", [("portal/", "portal")]),
     # TF2
-    ("team fortress 2 content.gcf", [("tf/", "tf")]),
-    ("team fortress 2 materials.gcf", [("tf/", "tf")]),
+    ("team fortress 2 content.gcf", "tf", [("tf/", "tf")]),
+    ("team fortress 2 materials.gcf", "tf", [("tf/", "tf")]),
     # Episode Two
-    ("episode two content.gcf", [("ep2/", "ep2")]),
-    ("episode two maps.gcf", [("ep2/", "ep2")]),
-    ("episode two materials.gcf", [("ep2/", "ep2")]),
+    ("episode two content.gcf", "ep2", [("ep2/", "ep2")]),
+    ("episode two maps.gcf", "ep2", [("ep2/", "ep2")]),
+    ("episode two materials.gcf", "ep2", [("ep2/", "ep2")]),
 ]
 
 MDLPICKER_EXTRA = {
@@ -466,17 +469,26 @@ def complete_mdlpicker_res(compilati, game):
         open(target, "w", encoding="utf-8", errors="surrogateescape", newline="").write(t)
 
 
-def extract_orange_box(tui, tob_dir, compilati, vpkedit):
+def extract_orange_box(tui, tob_dir, compilati, vpkedit, games_sel="all"):
     tui.section("Extracting Orange Box content")
+    selected = {s.strip().lower() for s in str(games_sel).split(",") if s.strip()}
+    if not selected:
+        selected = {"all"}
+
+    def included(group):
+        return group == "shared" or "all" in selected or group in selected
+
     jobs = []
-    for gcf, entries in GCF_MAP:
+    for gcf, group, entries in GCF_MAP:
+        if not included(group):
+            continue
         gcf_path = os.path.join(tob_dir, gcf)
         if os.path.isfile(gcf_path):
             for prefix, outrel in entries:
                 jobs.append((gcf_path, prefix, outrel))
     # TF2 reslists live at the GCF root but belong in tf/reslists
     tf2_content = os.path.join(tob_dir, "team fortress 2 content.gcf")
-    if os.path.isfile(tf2_content):
+    if included("tf") and os.path.isfile(tf2_content):
         jobs.append((tf2_content, "reslists/", "__reslists__"))
     if not jobs:
         print(f"  {C.YELLOW}No known GCF packs found in {tob_dir} — nothing to extract.{C.RESET}")
@@ -601,6 +613,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="One-click build for the modernized 2007 Source tree")
     ap.add_argument("--src", help="engine tree root (containing src_main/)")
     ap.add_argument("--tob", help="The Orange Box directory with .gcf packs (optional)")
+    ap.add_argument("--games", help="which games to extract from --tob: comma list of hl2,portal,tf,ep2 or 'all' (default: all)")
     ap.add_argument("--out", help="output folder name/path for deployed binaries + content (default: compiled)")
     ap.add_argument("--jobs", type=int, help="parallel build jobs")
     ap.add_argument("--profile", choices=["full", "sdk", "sdk-tools"])
@@ -646,8 +659,31 @@ def main(argv=None):
                 break
         tob = args.tob
         if not tob and not args.skip_extract:
-            tob = tui.prompt("The Orange Box directory with .gcf packs (blank = skip extraction)",
-                             default=tob_default or None) or ""
+            # Blank means SKIP (never auto-accept the guessed path on Enter);
+            # typing "default" accepts the detected Orange Box directory.
+            detected = f" (detected: {tob_default})" if tob_default else ""
+            while True:
+                try:
+                    ans = input(f"  {C.CYAN}?{C.RESET} Orange Box directory with .gcf packs{detected} "
+                                f"(blank = skip extraction, 'default' = use detected): ").strip()
+                except EOFError:
+                    ans = ""
+                if not ans:
+                    tob = ""
+                elif ans == "default":
+                    tob = tob_default
+                else:
+                    tob = ans
+                break
+        games_sel = args.games or "all"
+        if tob and not args.games:
+            print(f"  {C.BOLD}Which games to extract?{C.RESET} (shared HL2/platform packs are always included)")
+            print("    hl2    Half-Life 2 + Episode One base content")
+            print("    portal Portal")
+            print("    tf     Team Fortress 2")
+            print("    ep2    Episode Two")
+            print("    all    everything (default)")
+            games_sel = tui.prompt("Games (comma list)", default="all") or "all"
         out_name = args.out or tui.prompt("Output folder name for compiled binaries + content",
                                           default="compiled")
         profile = args.profile
@@ -671,6 +707,7 @@ def main(argv=None):
                     src = cand
                     break
         tob = args.tob or ""
+        games_sel = args.games or "all"
         out_name = args.out or "compiled"
         profile = args.profile or "sdk-tools"
         do_shaders = not args.skip_shaders and args.yes
@@ -704,6 +741,8 @@ def main(argv=None):
         print(f"    jobs        : {jobs}")
         print(f"    profile     : {profile} ({len(modules)} modules)")
         print(f"    orange box  : {tob or '(skipped)'}")
+        if tob:
+            print(f"    games       : {games_sel}")
         print(f"    output dir  : {compilati}")
         print(f"    shaders     : {'yes' if do_shaders else 'no'}")
         print(f"    steps       : prepare.py → PrivateDiff → apply patches "
@@ -758,7 +797,7 @@ def main(argv=None):
     if tob:
         vpkedit = ensure_vpkedit(src, tui)
         if vpkedit:
-            extract_orange_box(tui, tob, compilati, vpkedit)
+            extract_orange_box(tui, tob, compilati, vpkedit, games_sel)
             for game in ("hl2", "episodic", "portal", "tf", "ep2"):
                 patch_gameinfo(os.path.join(compilati, game))
             for game in ("episodic", "portal", "tf"):
