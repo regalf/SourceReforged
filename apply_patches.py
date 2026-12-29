@@ -255,6 +255,8 @@ PATCHES = [
      "7a0eabf0eabbf8e0d687c2872512fc90e6b30db7941b93e2a474d71d291a8e42"),
     ("tool/vlocalize/vs2026-vlocalize.pdiff",
      "2ed87910797b2261b83e74d470e23184cdd62e219b56ad762bffe76ac8a8fc9b"),
+    ("basic/vs2026-gamesdk.pdiff",
+     "2dc3cb7dd5d0d252590bbadc5a1af3e9cc0c2f4f70a8c6d7c7ea78c9ede51e91"),
 ]
 
 

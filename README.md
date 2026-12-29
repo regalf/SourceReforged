@@ -122,6 +122,20 @@ starting from the first round's baseline. The script verifies each
 `.pdiff` file's SHA-256 against the table above, then checks and applies
 it before moving to the next round, stopping at the first failure.
 
+### Game SDK build (subset only)
+
+If you only want to develop games/mods against the engine (without building
+the engine's development tools), build just the Game SDK subset — the modern
+equivalent of the original `Game_SDK.sln` (support layer + engine +
+launchers + per-game client/server):
+
+```sh
+cmake -S <tree>/src_main -B build-gamesdk -G "Visual Studio 18 2026" -A Win32
+cmake --build build-gamesdk --config Release
+```
+
+or with the host script: `build_all_host.ps1 -SdkOnly`.
+
 ### Whole-tree UTF-8 conversion (after the patches)
 
 The pristine 2007 tree is Windows-1252 encoded, and the `.pdiff` hashes

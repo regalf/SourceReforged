@@ -18,7 +18,8 @@
 #>
 param(
     [string]$Tree = "",
-    [switch]$Clean
+    [switch]$Clean,
+    [switch]$SdkOnly
 )
 
 $ErrorActionPreference = Stop
@@ -183,6 +184,81 @@ $Modules = @(
     "tools/vcdblock",
     "tools/vmt"
 )
+
+# Game SDK subset (modern equivalent of the original Game_SDK.sln):
+# support layer + engine + launchers + the per-game client/server
+# modules. Kept in sync with src_main/CMakeLists.txt.
+$SdkModules = @(
+    "utils/bzip2",
+    "utils/jpeglib",
+    "tier0",
+    "tier1",
+    "mathlib",
+    "vstdlib",
+    "tier2",
+    "bitmap",
+    "tier3",
+    "filesystem",
+    "appframework",
+    "p4lib",
+    "datacache",
+    "dmxloader",
+    "particles",
+    "choreoobjects",
+    "vgui2/vgui_controls",
+    "vgui2/matsys_controls",
+    "vgui2/vgui_surfacelib",
+    "materialsystem/shaderlib",
+    "vtf",
+    "materialsystem/shaderapiempty",
+    "materialsystem/shaderapidx9",
+    "materialsystem",
+    "materialsystem/stdshaders",
+    "studiorender",
+    "inputsystem",
+    "soundsystem",
+    "engine/voice_codecs/minimp3",
+    "engine/voice_codecs/speex",
+    "engine/steam_fake",
+    "launcher_main",
+    "engine",
+    "vgui2/src",
+    "vguimatsurface",
+    "gameui",
+    "game/client",
+    "game/server",
+    "dedicated_main",
+    "datamodel",
+    "dmserializers",
+    "movieobjects",
+    "vgui2/dme_controls",
+    "launcher",
+    "dedicated",
+    "scenefilecache",
+    "soundemittersystem",
+    "serverbrowser",
+    "avi",
+    "unicode",
+    "game/client_portal",
+    "game/server_portal",
+    "game/client_tf",
+    "game/server_tf",
+    "game/client_cstrike",
+    "game/server_cstrike",
+    "game/client_dod",
+    "game/server_dod",
+    "game/client_hl1",
+    "game/server_hl1",
+    "game/client_hl2",
+    "game/server_hl2",
+    "game/client_hl2mp",
+    "game/server_hl2mp"
+)
+
+if ($SdkOnly) {
+    $Modules = $SdkModules
+    Write-Host "SdkOnly: building Game SDK subset ($($Modules.Count) modules)"
+}
 
 if ($Clean) {
     $releaseLibs = Join-Path $Src "lib/public/Release"

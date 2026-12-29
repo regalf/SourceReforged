@@ -1,0 +1,90 @@
+PRIVATEDIFF/1 sha256
+@newfile src_main/CMakeLists.txt lines=87
++cmake_minimum_required(VERSION 3.20)
++
++# Game SDK build (modern equivalent of the original Game_SDK.sln).
++#
++# Configuring this directory builds only what a game/mod developer
++# needs: the support layer, engine, launchers and the per-game
++# client/server modules for every game in the tree (cstrike, dod,
++# episodic, hl1, hl2, hl2mp, portal, tf). Development tools (Hammer,
++# CLI utilities, GUI editors) are intentionally not part of this
++# build; use build_all_host.ps1 at the SourceReforged repository root
++# (or its -SdkOnly switch, which selects the same module subset) for
++# the full tree.
++#
++# Each module keeps its own standalone CMakeLists.txt; this file only
++# adds the SDK subset in dependency order. The per-module standalone
++# builds (cmake -S <module>) remain supported and unaffected.
++
++project(Source2007GameSDK C CXX RC)
++
++set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
++
++add_subdirectory(utils/bzip2)
++add_subdirectory(utils/jpeglib)
++add_subdirectory(tier0)
++add_subdirectory(tier1)
++add_subdirectory(mathlib)
++add_subdirectory(vstdlib)
++add_subdirectory(tier2)
++add_subdirectory(bitmap)
++add_subdirectory(tier3)
++add_subdirectory(filesystem)
++add_subdirectory(appframework)
++add_subdirectory(p4lib)
++add_subdirectory(datacache)
++add_subdirectory(dmxloader)
++add_subdirectory(particles)
++add_subdirectory(choreoobjects)
++add_subdirectory(vgui2/vgui_controls)
++add_subdirectory(vgui2/matsys_controls)
++add_subdirectory(vgui2/vgui_surfacelib)
++add_subdirectory(materialsystem/shaderlib)
++add_subdirectory(vtf)
++add_subdirectory(materialsystem/shaderapiempty)
++add_subdirectory(materialsystem/shaderapidx9)
++add_subdirectory(materialsystem)
++add_subdirectory(materialsystem/stdshaders)
++add_subdirectory(studiorender)
++add_subdirectory(inputsystem)
++add_subdirectory(soundsystem)
++add_subdirectory(engine/voice_codecs/minimp3)
++add_subdirectory(engine/voice_codecs/speex)
++add_subdirectory(engine/steam_fake)
++add_subdirectory(launcher_main)
++add_subdirectory(engine)
++add_subdirectory(vgui2/src)
++add_subdirectory(vguimatsurface)
++add_subdirectory(gameui)
++add_subdirectory(game/client)
++add_subdirectory(game/server)
++add_subdirectory(dedicated_main)
++add_subdirectory(datamodel)
++add_subdirectory(dmserializers)
++add_subdirectory(movieobjects)
++add_subdirectory(vgui2/dme_controls)
++add_subdirectory(launcher)
++add_subdirectory(dedicated)
++add_subdirectory(scenefilecache)
++add_subdirectory(soundemittersystem)
++add_subdirectory(serverbrowser)
++add_subdirectory(avi)
++add_subdirectory(unicode)
++add_subdirectory(game/client_portal)
++add_subdirectory(game/server_portal)
++add_subdirectory(game/client_tf)
++add_subdirectory(game/server_tf)
++add_subdirectory(game/client_cstrike)
++add_subdirectory(game/server_cstrike)
++add_subdirectory(game/client_dod)
++add_subdirectory(game/server_dod)
++add_subdirectory(game/client_hl1)
++add_subdirectory(game/server_hl1)
++add_subdirectory(game/client_hl2)
++add_subdirectory(game/server_hl2)
++add_subdirectory(game/client_hl2mp)
++add_subdirectory(game/server_hl2mp)
+@end
