@@ -1,2 +1,6 @@
-# Keep .pdiff files byte-identical: their SHA-256 hashes are published in README.md.
-*.pdiff -text
+# .pdiff files are byte-exact artifacts: their SHA-256 hashes are pinned in
+# apply_patches.py and verified before applying. Git must never rewrite
+# their line endings in any distribution channel (clone with any
+# core.autocrlf setting, or the GitHub ZIP archive, which would otherwise
+# normalize CRLF to LF and break every pinned hash).
+*.pdiff binary

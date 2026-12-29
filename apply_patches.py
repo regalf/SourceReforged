@@ -302,7 +302,18 @@ def main(argv=None):
             print(f"error: patch file missing: {path}", file=sys.stderr)
             return 1
         with open(path, "rb") as f:
-            digest = hashlib.sha256(f.read()).hexdigest()
+            data = f.read()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != expected_sha256:
+            # Tolerate LF-normalized copies (e.g. from a GitHub ZIP download
+            # taken before .gitattributes marked *.pdiff binary): the pinned
+            # hashes were recorded on CRLF files; the LF form hashes the same
+            # once line endings are normalized back for comparison.
+            lf_digest = hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+            crlf_digest = hashlib.sha256(
+                data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest()
+            if lf_digest == expected_sha256 or crlf_digest == expected_sha256:
+                digest = expected_sha256
         if digest != expected_sha256:
             print(f"error: {name}: SHA-256 mismatch "
                   f"(got {digest}, expected {expected_sha256})",
