@@ -61,9 +61,16 @@ Place the `.pdiff` in the matching category folder under `patches/`:
 - `engine/` — engine behaviour changes (discuss in the issue first).
 
 Name it descriptively, e.g. `vs2026-tf-listen-spawn-crash.pdiff`. The PR
-description must state: the problem (link the issue), the baseline commit the
-patch was generated against, and how you verified the fix (build + smoke
-test). Normal unified diffs (`.patch` files) and engine-tree commits are
+description must state:
+
+- the problem (link the issue);
+- the **starting commit hash of this SourceReforged repository** — the commit
+  whose patch chain (`apply_patches.py` state) you applied to prepare the
+  base tree your `.pdiff` was generated against. This lets a maintainer
+  reproduce your exact starting point and test the patch exactly as you
+  created it, even if `master` has moved on since;
+- the engine-tree base commit your `.pdiff` was diffed against;
+- how you verified the fix (build + smoke test). Normal unified diffs (`.patch` files) and engine-tree commits are
 never accepted — they would expose original source text (see the README
 layout rules).
 
@@ -80,10 +87,13 @@ Conventions for the code you touch:
 
 A maintainer validates every PR before merging:
 
-1. the `.pdiff` SHA-256 is recorded and the patch is checked/applied against
-   the exact baseline state it was generated from;
-2. the patched tree is rebuilt (and smoke-tested where relevant);
-3. on merge, the patch is appended to the `PATCHES` list in
+1. SourceReforged is checked out at the starting commit stated in the PR
+   and its full patch chain is applied to a pristine tree, reproducing the
+   contributor's exact starting point;
+2. the `.pdiff` SHA-256 is recorded and the patch is checked/applied against
+   that baseline state;
+3. the patched tree is rebuilt (and smoke-tested where relevant);
+4. on merge, the patch is appended to the `PATCHES` list in
    `apply_patches.py` and to the index in `docs/patches.md`, so it becomes
    part of the cumulative chain every user applies with
    `apply_patches.py`.
