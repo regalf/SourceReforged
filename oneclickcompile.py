@@ -630,7 +630,8 @@ def main(argv=None):
             if os.path.isdir(os.path.join(cand, "src_main")):
                 default_src = cand
                 break
-        jobs_s = tui.prompt("Parallel build jobs (MSVC + shadercompile)",
+        jobs_s = tui.prompt("Parallel build jobs -- concurrent MSBuild projects "
+                            "(per-project cl batches use all cores via /MP)",
                             default=str(args.jobs or os.cpu_count()))
         try:
             jobs = max(1, int(jobs_s))
